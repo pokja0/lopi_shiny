@@ -8,7 +8,7 @@ Aplikasi hanya membaca tiga berkas RDS di folder ini. CSV, GeoJSON, dan dokumen 
 
 | Berkas | Isi | Baris/objek | Dibaca oleh |
 |---|---|---:|---|
-| `kecamatan.rds` | Tabel dasar 1.026 kecamatan: `prov`, `kab`, `kec`, `kode`, `desa`, `pus`, `asn`, `non`, `k26`–`k31`, `faskes`, `rs`, `baru`, `kbpp`, `modern`, `unmet`, `verifikasi` | 1.026 | `R/data.R`, seluruh menu |
+| `kecamatan.rds` | Tabel dasar 1.026 kecamatan: `prov`, `kab`, `kec`, `kode`, `desa`, `pus`, `asn`, `non`, `k26`-`k31`, `faskes`, `rs`, `baru`, `kbpp`, `modern`, `unmet`, `verifikasi`, `lon`, `lat` (centroid untuk preferensi jarak) | 1.026 | `R/data.R`, seluruh menu |
 | `konteks.rds` | Daftar 15 objek agregat pendukung: `rawan`, `non`, `jenjang`, `profil`, `pensiun`, `mutu`, `sdm`, `sdm_usia`, `capaian_kec`, `domisili`, `capaian`, `beban_kb`, `model`, `cpns`, `wilayah` | lihat tabel ekspor | `R/data.R`, `R/mod_*.R` |
 | `batas.rds` | Ringkasan batas wilayah: `kec` (`kode`, `path` SVG; 1.026 wilayah) dan `prov` (`PROVINSI`, `path` SVG; 6 provinsi) untuk validasi; peta runtime memakai GeoJSON di `data/geojson/` | 1.026 + 6 | `R/data.R` |
 
@@ -20,7 +20,7 @@ Dihasilkan ulang dari RDS dengan `Rscript --vanilla tools/ekspor_csv.R` (dari fo
 
 | Berkas | Asal | Baris | Isi pokok |
 |---|---|---:|---|
-| `csv/kecamatan_1026.csv` | `kecamatan.rds` | 1.026 | Tabel dasar kecamatan; `k26`–`k31` = jumlah ASN mencapai BUP pada 2026–2031; `verifikasi` tidak kosong untuk 19 kecamatan yang ditahan dari simulasi |
+| `csv/kecamatan_1026.csv` | `kecamatan.rds` | 1.026 | Tabel dasar kecamatan; `k26`-`k31` = jumlah ASN mencapai BUP pada 2026-2031; `lon`, `lat` = centroid; `verifikasi` tidak kosong untuk 19 kecamatan yang ditahan dari simulasi |
 | `csv/rawan_desa.csv` | `konteks$rawan` | 3.060 | `kode`, `tahun`, `rawan` (desa yang memerlukan petugas pengganti), `pus`, `prov`, `kab` |
 | `csv/desa_non_asn.csv` | `konteks$non` | 821 | `desa_non` (desa hanya dibina Non-ASN), `mandiri` (PUS), per kecamatan; cakupan 821 kecamatan Juni 2026 |
 | `csv/profil_petugas.csv` | `konteks$profil` | 1.101 | Rekap petugas per wilayah: `total`, `non`, `tanpa_kip`, `kosong`, `motor_non`, `android_non`, `motor`, `android`, `lintas`, `periksa` |

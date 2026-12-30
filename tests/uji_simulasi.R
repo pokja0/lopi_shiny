@@ -11,16 +11,16 @@ stopifnot(nrow(wilayah)==1026,uniqueN(wilayah$kode)==1026,nrow(basis)==1007,
 acuan <- hitung(basis,1000,5,3,2031)
 d <- acuan$d
 stopifnot(sum(d$perlu)==3490, sum(d$bup)==736, sum(d$tetap)==388, sum(d$alih)==348,
-          identical(tabulate(acuan$arus$tahap),c(80L,133L,135L)),
-          sum(d$awal>0)==341, sum(d$sisa>0)==204, sum(d$sisa)==245,
+          identical(tabulate(acuan$arus$tahap),c(75L,120L,153L)),
+          sum(d$awal>0)==341, sum(d$sisa>0)==134, sum(d$sisa)==245,
           all(colSums(acuan$kurang)==c(593,443,393,350,291,245)),
           all(d$akhir==d$asn-d$alih+d$masuk),sum(d$akhir)==3747,
           all(d$perlu<=d$desa), all(d$prioritas==(d$butuh_pus>d$desa)),
           sum(d$sisa[d$prioritas])==0)
-stopifnot(d[prov=="SULAWESI UTARA",sum(sisa)]==134,
+stopifnot(d[prov=="SULAWESI UTARA",sum(sisa)]==239,
           d[prov=="SULAWESI BARAT",sum(alih-masuk)]==34,
           d[kab=="WAJO",sum(alih)]==30, d[kab=="KOTA MAKASSAR",sum(masuk)]==18,
-          arus_kab(acuan,list(kab="WAJO"))[dari=="WAJO" & ke=="KOTA MAKASSAR",sum(formasi)]==1)
+          arus_kab(acuan,list(kab="WAJO"))[dari=="WAJO" & ke=="KOTA MAKASSAR",sum(formasi)]==6)
 stopifnot(nrow(keputusan(ringkas(d,c("prov","kab"))))==81,
           nrow(saring(konteks$non,list(kode=konteks$non$kode[1])))==1,
           sum(konteks$non$mandiri)==76591, sum(konteks$non$desa_non)==364,

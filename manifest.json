@@ -2101,7 +2101,7 @@
       "checksum": "83881039c995347b648c9e686f3da50c"
     },
     "data/kecamatan.rds": {
-      "checksum": "ba1e3544600e476c3caa2c086d00ab2f"
+      "checksum": "72d7c368031c7979021be63c401b9a9b"
     },
     "data/konteks.rds": {
       "checksum": "308dcf591aff88ee394d2cafce8fb828"
@@ -2110,7 +2110,7 @@
       "checksum": "4895c8181473359623a12a8e401fdc37"
     },
     "R/data.R": {
-      "checksum": "6fe324271823c80dd39616d6491d1d57"
+      "checksum": "831f5bb95f062deaab9ee124d1ce4863"
     },
     "R/mod_analisis.R": {
       "checksum": "20ccc6851bba60516fad61421995c9cd"
@@ -2176,7 +2176,7 @@
       "checksum": "83a2b98737ec456d39181a461d87510b"
     },
     "www/tema-visual.css": {
-      "checksum": "03e5032e0a96dcfc0f1c8c61ef080fa1"
+      "checksum": "2b0bc8af71635186ecaf3ff7e4c3cf8d"
     }
   },
   "users": null

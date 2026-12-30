@@ -51,6 +51,7 @@ hitung <- function(d, pus, desa, lingkup, tahun) {
   stok <- as.numeric(d$asn)
   kab <- match(paste(d$prov,d$kab), unique(paste(d$prov,d$kab)))
   prov <- match(d$prov,unique(d$prov))
+  lon <- d$lon; lat <- d$lat
   th <- 2027:tahun
   kurang <- matrix(0, n, length(th)+1, dimnames=list(NULL,2026:tahun))
   kurang[,1] <- pmax(0,butuh-stok)
@@ -74,12 +75,15 @@ hitung <- function(d, pus, desa, lingkup, tahun) {
         if (j == 2L) bisa <- bisa & prov == prov[s]
         k <- which(bisa)
         if (!length(k)) next
-        # Prioritaskan kecamatan yang kebutuhan PUS-nya melebihi kapasitas
-        # desa/kelurahan (satu kelurahan maksimal satu PKB).
-        if (any(prioritas[k])) k <- k[prioritas[k]]
+        # Utamakan kecamatan prioritas kapasitas PUS; di dalam kelompok itu
+        # pilih tujuan terdekat dari kecamatan asal, lalu rasio kebutuhan/stok,
+        # PUS terbesar, dan urutan data sumber.
+        dx <- (lon[k]-lon[s])*cos(lat[s]*pi/180)
+        dy <- lat[k]-lat[s]
+        jarak <- sqrt(dx*dx+dy*dy)
         rasio <- butuh[k]/pmax(stok[k],0.5)
-        seri <- k[rasio == max(rasio)]
-        r <- seri[which.max(d$pus[seri])]
+        ord <- order(!prioritas[k],jarak,-rasio,-d$pus[k],k)
+        r <- k[ord[1L]]
         tujuan[a] <- r
         tahap[a] <- j
         stok[r] <- stok[r]+1

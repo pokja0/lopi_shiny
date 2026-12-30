@@ -197,7 +197,20 @@ body.modal-open .popover:has(.ambang){visibility:hidden}
 .bacaan p{color:#33455e}
 .bacaan h4:first-child{margin-top:0}
 .tabel-geser .gt_table .gt_col_heading{white-space:normal;line-height:1.25;vertical-align:bottom}
+/* Kolom pertama tetap menempel saat tabel digeser horizontal. */
+.tabel-wilayah .rt-thead .rt-th:first-child,
+.tabel-wilayah .rt-tr.rt-tr-header .rt-th:first-child{
+  position:sticky!important;left:0!important;z-index:3!important;
+  background:var(--latar)!important;box-shadow:1px 0 var(--line)
+}
+.tabel-wilayah .rt-tbody .rt-td:first-child,
+.tabel-wilayah .rt-tr>.rt-td:first-child{
+  position:sticky!important;left:0!important;z-index:2!important;
+  background:var(--paper)!important;box-shadow:1px 0 var(--line)
+}
 .tabel-statis-wrap{overflow-x:auto;max-width:100%;border-radius:7px}
+.tabel-statis th:first-child,.tabel-statis td:first-child{position:sticky;left:0;z-index:1;background:var(--paper);box-shadow:1px 0 var(--line)}
+.tabel-statis th:first-child{background:var(--latar);z-index:2}
 .tabel-statis{width:100%;border-collapse:collapse;font:14px Rubik,Arial,sans-serif;color:var(--ink)}
 .tabel-statis th{background:var(--latar);color:#394e70;font-size:13px;font-weight:500;text-align:left;padding:9px 11px;border-bottom:1px solid var(--line);vertical-align:bottom;white-space:normal;line-height:1.25}
 .tabel-statis td{padding:9px 11px;border-bottom:1px solid var(--line);vertical-align:top}
