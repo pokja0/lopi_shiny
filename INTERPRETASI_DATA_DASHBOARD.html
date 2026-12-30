@@ -1,0 +1,1888 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interpretasi Data Dasbor: Penataan Formasi Kosong karena Pensiun PKB/PLKB</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --paper: #fcfbf8;
+  --ink: #181b20;
+  --ink-2: #363d47;
+  --muted: #5b6471;
+  --rule: #d4d0c7;
+  --rule-strong: #181b20;
+  --accent: #174d63;
+  --accent-soft: #e7eff1;
+  --serif: "Source Serif 4", Georgia, serif;
+  --sans: "IBM Plex Sans", Helvetica, Arial, sans-serif;
+  --mono: "IBM Plex Mono", "SFMono-Regular", Consolas, monospace;
+}
+@page {
+  size: A4;
+  margin: 20mm 20mm 22mm 20mm;
+  @bottom-left { content: "Interpretasi Data Dasbor"; font-family: "IBM Plex Sans", Arial, sans-serif; font-size: 7.5pt; color: #5b6471; }
+  @bottom-right { content: "Halaman " counter(page) " dari " counter(pages); font-family: "IBM Plex Sans", Arial, sans-serif; font-size: 7.5pt; color: #5b6471; }
+}
+* { box-sizing: border-box; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); font-size: 10.5pt; line-height: 1.55; }
+main { max-width: 190mm; margin: 0 auto; padding: 14mm 0 0; }
+h1 { font-family: var(--serif); font-weight: 600; font-size: 25pt; line-height: 1.08; letter-spacing: -0.015em; margin: 0 0 4mm; max-width: 24ch; }
+h2 { font-family: var(--serif); font-weight: 600; font-size: 16pt; line-height: 1.15; letter-spacing: -0.01em; margin: 10mm 0 2.5mm; padding-top: 2.5mm; border-top: 1.5pt solid var(--rule-strong); max-width: 36ch; break-after: avoid; }
+h3 { font-family: var(--sans); font-weight: 600; font-size: 10.5pt; line-height: 1.3; margin: 6mm 0 1.5mm; color: var(--ink); break-after: avoid; }
+p { margin: 0 0 3.2mm; max-width: 70ch; orphans: 2; widows: 2; }
+strong { font-weight: 600; }
+.meta { font-family: var(--mono); font-size: 8pt; color: var(--muted); line-height: 1.45; margin: 0 0 4mm; padding-bottom: 3mm; border-bottom: 0.6pt solid var(--rule); max-width: none; }
+.note { margin: 0 0 5mm; padding: 2.6mm 3.5mm; background: var(--accent-soft); border-left: 2pt solid var(--accent); font-size: 8.6pt; color: var(--ink-2); max-width: 70ch; }
+code { font-family: var(--mono); font-size: 8.6pt; background: #f0ede6; padding: 0 0.15em; }
+.table-title { font-weight: 600; font-size: 9pt; color: var(--ink); margin: 4mm 0 1.2mm; max-width: 70ch; break-after: avoid; }
+.table-wrap { margin: 0 0 1mm; }
+table { width: 100%; border-collapse: collapse; font-size: 8.6pt; line-height: 1.35; margin: 0 0 1.5mm; }
+thead th { font-weight: 600; text-align: left; border-top: 1.2pt solid var(--rule-strong); border-bottom: 0.7pt solid var(--rule-strong); padding: 1.4mm 1.6mm; color: var(--ink); }
+tbody td { border-bottom: 0.4pt solid var(--rule); padding: 1.25mm 1.6mm; vertical-align: top; }
+tbody tr:last-child td { border-bottom: 0.7pt solid var(--rule-strong); }
+th.num, td.num { text-align: right; font-family: var(--mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
+tbody td:first-child { font-weight: 500; }
+.source { font-family: var(--mono); font-size: 7.4pt; color: var(--muted); line-height: 1.45; margin: 0 0 4mm; max-width: 70ch; }
+figure { margin: 3mm 0 4.5mm; max-width: 100%; break-inside: avoid; }
+figure img { display: block; width: 100%; height: auto; border: 0.5pt solid var(--rule); border-radius: 1mm; }
+figcaption { font-family: var(--mono); font-size: 7.5pt; color: var(--muted); line-height: 1.4; margin-top: 1.4mm; }
+ol, ul { margin: 0 0 3.5mm; padding-left: 5.5mm; max-width: 70ch; }
+li { margin-bottom: 1.4mm; }
+a { color: var(--accent); text-decoration-thickness: 0.6pt; text-underline-offset: 0.15em; }
+h1 + .meta { margin-top: 0; }
+@media print {
+  main { padding-top: 0; max-width: none; }
+  h2 { break-before: auto; }
+  table, .table-wrap { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+<main>
+<h1>Interpretasi Data Dasbor: Penataan Formasi Kosong karena Pensiun PKB/PLKB</h1>
+<p>Dokumen ini menjelaskan seluruh data, angka, grafik, tabel, dan pesan yang ditampilkan pada dasbor R Shiny <code>dashboard-shiny/</code> untuk enam provinsi Sulawesi. Angka contoh memakai pengaturan bawaan: seluruh Sulawesi, batas tahun pensiun 2031, 1.250 PUS dan 3 desa/kelurahan per ASN, serta lingkup penempatan Antarprovinsi. Jika filter atau penggeser diubah, nilai mengikuti aturan yang sama.</p>
+<div class="note">Sumber utama: SIGA K/0 23 Desember 2026, data layanan Januari–November 2026, TAPIS PKB, olahan AGV, SSCASN per 28 Desember 2026, Peta Jabatan 2026 (203/KEP/B2/2026), dan batas wilayah berlisensi MIT. Semua tampilan adalah agregat wilayah; nama, NIP, NIK, dan tanggal lahir tidak pernah ditampilkan.</div>
+<h2>1. Kerangka dasbor dan aturan perhitungan</h2>
+<h3>1.1 Pembagian menu</h3>
+<p>Dasbor memiliki lima menu utama di bilah navigasi putih:</p>
+<ul>
+<li><strong>Ringkasan Formasi</strong>: empat kartu angka, grafik lingkup penempatan, tren tahunan, tabel kebutuhan menurut wilayah, rincian usulan penempatan, grafik divergen kekurangan–kelebihan kecamatan, dan diagram Sankey asal dan tujuan formasi.</li>
+<li><strong>Peta dan Rincian</strong>: peta kekurangan per kecamatan, panel rincian kecamatan, dan Lembar Keputusan dengan empat tampilan tabel.</li>
+<li><strong>Desa dan Petugas</strong>: desa yang memerlukan petugas pengganti menurut TAPIS, pensiun menurut jenjang, pelatihan dan perlengkapan, serta antrean data yang perlu verifikasi.</li>
+<li><strong>Layanan dan Data</strong>: empat kartu layanan, Peta Jabatan dan CPNS 2026, domisili, kategori CPNS, capaian KB menurut domisili, dan grafik KB baru menurut beban petugas.</li>
+<li><strong>Non-ASN</strong> membandingkan capaian layanan, usia, pendidikan, dan pelatihan Non-ASN dan ASN. Data ini mendukung usulan prioritas PPPK dan tidak mengubah perhitungan formasi.</li>
+</ul>
+<p>Tombol <strong>Panduan</strong> membuka ringkasan cara membaca simulasi. Tombol <strong>Atur ulang</strong> mengembalikan filter, tahun, lingkup, dan ambang ke bawaan. Bilah atas selalu menampilkan judul menu, cakupan wilayah yang sedang dipilih, dan jumlah kecamatan yang sesuai konteks menu.</p>
+<figure><img src="interpretasi-fig/00-header.png" alt="Gambar 1. Bilah atas, lima menu utama, tombol Atur ulang, Panduan, serta filter global dasbor."><figcaption>Gambar 1. Bilah atas, lima menu utama, tombol Atur ulang, Panduan, serta filter global dasbor.</figcaption></figure>
+<h3>1.2 Kontrol global</h3>
+<div class="table-wrap"><table>
+<thead><tr>
+<th>Kontrol</th>
+<th>Pilihan / rentang</th>
+<th class="num">Bawaan</th>
+<th>Yang dihitung</th>
+</tr></thead><tbody>
+<tr>
+<td>Provinsi</td>
+<td>Seluruh Sulawesi atau salah satu dari 6 provinsi</td>
+<td class="num">Seluruh Sulawesi</td>
+<td>Menyaring tampilan, bukan mengubah simulasi enam provinsi</td>
+</tr>
+<tr>
+<td>Kabupaten/kota</td>
+<td>Semua kabupaten/kota atau 81 kabupaten/kota</td>
+<td class="num">Semua kabupaten/kota</td>
+<td>Menyaring tampilan; pilihan berjenjang setelah provinsi</td>
+</tr>
+<tr>
+<td>Kecamatan</td>
+<td>Semua kecamatan atau salah satu dari 1.026 kecamatan</td>
+<td class="num">Semua kecamatan</td>
+<td>Menyaring tampilan; kode kecamatan menjadi penentu utama</td>
+</tr>
+<tr>
+<td>Batas tahun pensiun</td>
+<td>Hingga 2027, 2028, 2029, 2030, atau 2031</td>
+<td class="num">Hingga 2031</td>
+<td>Tahun terakhir dalam simulasi. Tahun 2027 mencakup catatan BUP hingga 2026.</td>
+</tr>
+<tr>
+<td>Lingkup penempatan</td>
+<td>Tetap di asal; Dalam kabupaten/kota; Dalam provinsi; Antarprovinsi</td>
+<td class="num">Antarprovinsi</td>
+<td>Menentukan batas tujuan pengalihan formasi</td>
+</tr>
+<tr>
+<td>PUS per ASN</td>
+<td>700–2.000, langkah 50</td>
+<td class="num">1.250</td>
+<td>Ambang PUS untuk kebutuhan minimum per kecamatan</td>
+</tr>
+<tr>
+<td>Desa/kelurahan per ASN</td>
+<td>3–33, langkah 1</td>
+<td class="num">3</td>
+<td>Ambang desa untuk kebutuhan minimum per kecamatan</td>
+</tr>
+<tr>
+<td>Atur ulang</td>
+<td>Tombol</td>
+<td class="num">—</td>
+<td>Mengembalikan semua kontrol ke nilai bawaan</td>
+</tr>
+</tbody></table></div>
+<p>Kontrol <strong>Atur Simulasi</strong>, <strong>Batas tahun pensiun</strong>, dan <strong>Lingkup penempatan</strong> hanya tampil pada kedua menu simulasi, yaitu <strong>Ringkasan Formasi</strong> dan <strong>Peta dan Rincian</strong>. Tiga menu pendukung hanya menampilkan filter <strong>Provinsi</strong>, <strong>Kabupaten/kota</strong>, dan <strong>Kecamatan</strong>.</p>
+<p>Di bilah atas, menu <strong>Ringkasan Formasi</strong> dan <strong>Peta dan Rincian</strong> menampilkan <code>6 provinsi · 1.007 kecamatan dalam simulasi · 1.250 PUS dan 3 desa/kelurahan per ASN</code>. Menu <strong>Desa dan Petugas</strong> dan <strong>Layanan dan Data</strong> menampilkan <code>6 provinsi · 1.026 kecamatan terpilih · Periode tercantum di tiap bagian</code>. Menu <strong>Non-ASN</strong> menampilkan <code>6 provinsi · 1.026 kecamatan terpilih · K/0 23 Desember 2026</code>. Perbedaan 1.007 dan 1.026 berasal dari 19 kecamatan yang perlu verifikasi dan tidak disimulasikan.</p>
+<figure style="max-width:40%"><img src="interpretasi-fig/00-atur-beban.png" alt="Gambar 2. Panel Beban per ASN yang dibuka tombol Atur Simulasi berisi penggeser PUS per ASN (700–2.000) dan Desa/kelurahan per ASN (3–33) beserta penjelasan asumsinya."><figcaption>Gambar 2. Panel Beban per ASN yang dibuka tombol Atur Simulasi berisi penggeser PUS per ASN (700–2.000) dan Desa/kelurahan per ASN (3–33) beserta penjelasan asumsinya.</figcaption></figure>
+<figure style="max-width:86%"><img src="interpretasi-fig/00-panduan.png" alt="Gambar 3. Jendela Panduan berisi ringkasan penempatan formasi kosong karena pensiun, cara membandingkan skenario, aturan pengalihan, dan catatan data termasuk menu Non-ASN."><figcaption>Gambar 3. Jendela Panduan berisi ringkasan penempatan formasi kosong karena pensiun, cara membandingkan skenario, aturan pengalihan, dan catatan data termasuk menu Non-ASN.</figcaption></figure>
+<h3>1.3 Rumus dasar</h3>
+<p>Untuk setiap kecamatan, kebutuhan minimum ASN dihitung dengan:</p>
+<p><code>kebutuhan = min(desa, max(1, ceil(PUS / ambang_PUS), ceil(desa / ambang_desa)))</code></p>
+<ul>
+<li><code>PUS</code> adalah jumlah pasangan usia subur di kecamatan.</li>
+<li><code>desa</code> adalah jumlah desa/kelurahan di kecamatan.</li>
+<li><code>ceil</code> berarti pembulatan ke atas ke bilangan bulat berikutnya.</li>
+<li><code>max(1, ...)</code> memastikan setiap kecamatan membutuhkan minimal satu ASN.</li>
+<li><code>min(desa, ...)</code> membatasi kebutuhan minimum hingga satu ASN per desa/kelurahan. Kecamatan mendapat <strong>prioritas pengisian</strong> jika kebutuhan ASN berdasarkan PUS melebihi jumlah desa/kelurahan.</li>
+</ul>
+<p>Kekurangan awal adalah <code>max(0, kebutuhan - ASN tercatat)</code> per kecamatan, lalu dijumlahkan. Karena dihitung per kecamatan, angka 1.014 bukan sekadar <code>4.136 - 3.747 = 389</code>; selisih total menyembunyikan kelebihan di sebagian kecamatan dan kekurangan di kecamatan lain. Kelebihan ASN di satu kecamatan tidak otomatis menutup kekurangan kecamatan lain kecuali melalui pengalihan formasi.</p>
+<p>Formasi kosong karena pensiun adalah formasi yang terbuka saat ASN mencapai batas usia pensiun (BUP) sampai tahun yang dipilih; ini bukan tambahan formasi baru. Untuk tiap tahun, sejumlah formasi yang “bebas” dapat dialihkan hanya jika kecamatan asal tetap memenuhi kebutuhan minimumnya setelah ASN pensiun:</p>
+<p><code>bebas = min(pensiun tahun itu, max(0, stok ASN - kebutuhan))</code></p>
+<p>Setelah kebutuhan minimum di kecamatan asal terpenuhi, simulasi mencari tujuan di kabupaten/kota yang sama, lalu di provinsi yang sama, lalu di provinsi lain sesuai lingkup penempatan. Di dalam lingkup yang sama, simulasi mendahulukan kecamatan yang mendapat prioritas pengisian; setelah itu dipilih kecamatan yang masih kurang dengan rasio <code>kebutuhan / max(stok, 0.5)</code> tertinggi, lalu PUS terbesar dan urutan data sumber. Sisa formasi yang tidak mendapat tujuan dikembalikan ke asal. Formasi yang tidak dialihkan disebut <strong>formasi tetap di asal</strong>; formasi yang diterima suatu kecamatan disebut <strong>formasi masuk</strong>.</p>
+<h3>1.4 Contoh penelusuran</h3>
+<ul>
+<li><strong>Kecamatan Mamuju</strong> (Kabupaten Mamuju, Sulawesi Barat): PUS 9.043 dibagi 1.250 menghasilkan 8 ASN setelah pembulatan ke atas; 8 desa dibagi 3 menghasilkan 3 ASN. Kebutuhan minimum 8 ASN, ASN tercatat 8, sehingga kekurangan awal 0.</li>
+<li><strong>Kecamatan Pagimana</strong> (Kabupaten Banggai, Sulawesi Tengah): PUS 3.359 ÷ 1.250 → 3 ASN; 33 desa ÷ 3 → 11 ASN. Kebutuhan minimum 11 ASN; ASN tercatat 2; kekurangan awal 9. Setelah menerima 2 formasi masuk, sisa kekurangan 7.</li>
+<li><strong>Kecamatan Kalumpang</strong> (Kabupaten Mamuju): ASN tercatat 3, kebutuhan 5, kekurangan awal 2. Dua formasi dialihkan ke Kalumpang: satu dari Kecamatan Simboro (Kabupaten Mamuju) dan satu dari Kecamatan Binuang (Kabupaten Polewali Mandar), keduanya masih memiliki kelebihan ASN di atas kebutuhan minimum. Setelah pengalihan, Kalumpang tidak lagi kurang dan kedua kecamatan asal tetap memenuhi kebutuhan minimumnya.</li>
+<li><strong>Kecamatan Biringkanaya</strong> (Kota Makassar, Sulawesi Selatan): PUS 26.449 ÷ 1.250 → 22 ASN; desa/kelurahan 11 ÷ 3 → 4 ASN. Karena satu kelurahan maksimal dipegang satu PKB, kebutuhan minimum dibatasi menjadi 11 ASN (bukan 22). Dengan ASN tercatat 10, kekurangan awal 1; sebagai kecamatan yang mendapat prioritas pengisian, Biringkanaya menerima 1 formasi masuk pada simulasi antarprovinsi.</li>
+</ul>
+<div class="note">Pengalihan tidak menambah kekurangan di daerah asal karena hanya memakai kelebihan ASN di atas kebutuhan minimum kecamatan asal. <strong>Sisa kekurangan</strong> menjadi dasar usulan formasi baru.</div>
+<h3>1.5 Skenario bawaan dan skenario pembanding</h3>
+<p>Dasbor dibuka dengan 1.250 PUS dan 3 desa/kelurahan per ASN. Proposal juga memakai skenario pembanding 1.000 PUS dan 5 desa/kelurahan per ASN. Tabel berikut merangkum hasil hingga 2031 untuk enam provinsi.</p>
+<div class="table-wrap"><table>
+<thead><tr>
+<th>Lingkup penempatan</th>
+<th class="num">Sisa kekurangan 1.250/3</th>
+<th class="num">Formasi dialihkan 1.250/3</th>
+<th class="num">Sisa kekurangan 1.000/5</th>
+<th class="num">Formasi dialihkan 1.000/5</th>
+</tr></thead><tbody>
+<tr>
+<td>Tetap di asal</td>
+<td class="num">1.014</td>
+<td class="num">0</td>
+<td class="num">593</td>
+<td class="num">0</td>
+</tr>
+<tr>
+<td>Dalam kabupaten/kota</td>
+<td class="num">905</td>
+<td class="num">109</td>
+<td class="num">497</td>
+<td class="num">96</td>
+</tr>
+<tr>
+<td>Dalam provinsi</td>
+<td class="num">858</td>
+<td class="num">156</td>
+<td class="num">380</td>
+<td class="num">213</td>
+</tr>
+<tr>
+<td>Antarprovinsi</td>
+<td class="num">715</td>
+<td class="num">299</td>
+<td class="num">245</td>
+<td class="num">348</td>
+</tr>
+</tbody></table></div>
+<p>Pada skenario 1.000/5, kebutuhan minimum turun menjadi 3.490 ASN, kekurangan awal 593 di 341 kecamatan, formasi kosong karena pensiun tetap 736, dan sisa kekurangan antarprovinsi 245 di 204 kecamatan. Pada skenario 1.250/3, kebutuhan minimum 4.136 ASN, kekurangan awal 1.014 di 472 kecamatan, sisa kekurangan antarprovinsi 715 di 388 kecamatan, dan 299 formasi berhasil dialihkan.</p>
+<h2>2. Menu Ringkasan Formasi</h2>
+<h3>2.1 Empat kartu indikator</h3>
+<figure><img src="interpretasi-fig/01-ikhtisar-angka.png" alt="Gambar 4. Ringkasan Formasi pada pengaturan awal menampilkan Kekurangan awal, Formasi dialihkan, Sisa kekurangan, dan Kekurangan yang teratasi."><figcaption>Gambar 4. Ringkasan Formasi pada pengaturan awal menampilkan Kekurangan awal, Formasi dialihkan, Sisa kekurangan, dan Kekurangan yang teratasi.</figcaption></figure>
+<div class="table-wrap"><table>
+<thead><tr>
+<th>Kartu</th>
+<th class="num">Nilai bawaan</th>
+<th>Satuan / subjudul</th>
+<th>Cara membaca dan sumber</th>
+</tr></thead><tbody>
+<tr>
+<td>Kekurangan awal</td>
+<td class="num">1.014</td>
+<td>472 kecamatan</td>
+<td>Jumlah formasi yang diperlukan agar setiap kecamatan mencapai kebutuhan minimum sebelum simulasi.</td>
+</tr>
+<tr>
+<td>Formasi dialihkan</td>
+<td class="num">299</td>
+<td>dari 736 formasi kosong karena pensiun</td>
+<td>Formasi yang dialihkan dari kecamatan asal ke kecamatan lain. Dihitung di kecamatan asal.</td>
+</tr>
+<tr>
+<td>Sisa kekurangan</td>
+<td class="num">715</td>
+<td>388 kecamatan</td>
+<td>Kekurangan awal dikurangi formasi masuk. Angka ini menjadi dasar usulan formasi baru.</td>
+</tr>
+<tr>
+<td>Kekurangan yang teratasi</td>
+<td class="num">29,5%</td>
+<td>299 dari 1.014 formasi</td>
+<td>Persentase kekurangan awal yang dapat dipenuhi oleh formasi masuk. Jika kekurangan awal nol, kartu menampilkan tanda —.</td>
+</tr>
+</tbody></table></div>
+<p>Pada pengaturan awal, 1.014 − 715 = 299 formasi. Persentase kekurangan yang teratasi adalah 299 ÷ 1.014 × 100% = <strong>29,5%</strong>. Perhitungan ini memakai kekurangan awal sebagai pembagi.</p>
+<div class="note"><strong>Contoh filter Sulawesi Barat.</strong> Sebanyak 38 formasi dialihkan dari kecamatan di Sulawesi Barat. Kecamatan di provinsi itu menerima 11 formasi masuk. Jumlah ini memenuhi seluruh kekurangan awal di Sulawesi Barat, yaitu 11 dari 11 formasi (100%). Filter wilayah menyaring hasil simulasi enam provinsi.</div>
+<h3>2.2 Grafik Sisa kekurangan menurut lingkup penempatan</h3>
+<figure><img src="interpretasi-fig/01-ikhtisar-lingkup.png" alt="Gambar 5. Grafik batang sisa kekurangan untuk empat lingkup penempatan. Batang biru menunjukkan lingkup penempatan yang dipilih."><figcaption>Gambar 5. Grafik batang sisa kekurangan untuk empat lingkup penempatan. Batang biru menunjukkan lingkup penempatan yang dipilih.</figcaption></figure>
+<p>Setiap batang menunjukkan sisa kekurangan pada satu lingkup penempatan. Seluruh batang mengikuti filter wilayah, batas tahun pensiun, dan beban per ASN. Tabel berikut menampilkan hasil pada pengaturan awal.</p>
+<div class="table-wrap"><table>
+<thead><tr>
+<th>Lingkup penempatan</th>
+<th class="num">Sisa kekurangan</th>
+<th class="num">Formasi tetap di asal</th>
+<th class="num">Formasi dialihkan</th>
+</tr></thead><tbody>
+<tr>
+<td>Tetap di asal</td>
+<td class="num">1.014</td>
+<td class="num">736</td>
+<td class="num">0</td>
+</tr>
+<tr>
+<td>Dalam kabupaten/kota</td>
+<td class="num">905</td>
+<td class="num">627</td>
+<td class="num">109</td>
+</tr>
+<tr>
+<td>Dalam provinsi</td>
+<td class="num">858</td>
+<td class="num">580</td>
+<td class="num">156</td>
+</tr>
+<tr>
+<td>Antarprovinsi</td>
+<td class="num">715</td>
+<td class="num">437</td>
+<td class="num">299</td>
+</tr>
+</tbody></table></div>
+<p>Batang yang lebih pendek menunjukkan sisa kekurangan lebih kecil. Mengklik batang atau memilih opsi di kontrol <code>Lingkup penempatan</code> mengubah skenario aktif untuk seluruh dasbor. Sumber nilai adalah <code>hitung()</code> untuk tiap <code>lingkup</code> 0–3 pada <code>R/data.R</code>. Jika filter wilayah aktif, nilai tiap batang adalah sisa kekurangan wilayah itu, bukan hanya arus di dalam wilayah.</p>
+<h3>2.3 Grafik Sisa kekurangan per tahun</h3>
+<figure><img src="interpretasi-fig/01-ikhtisar-tren.png" alt="Gambar 6. Grafik garis sisa kekurangan 2026–2031. Garis putus-putus adalah pembanding tetap di asal; garis biru adalah lingkup penempatan terpilih."><figcaption>Gambar 6. Grafik garis sisa kekurangan 2026–2031. Garis putus-putus adalah pembanding tetap di asal; garis biru adalah lingkup penempatan terpilih.</figcaption></figure>
+<p>Grafik garis membandingkan sisa kekurangan kumulatif dari 2026 sampai batas tahun yang dipilih. Garis putus-putus biru muda adalah pembanding “Tetap di asal”; garis biru adalah lingkup penempatan terpilih. Nilai bawaan (skenario antarprovinsi, batas 2031):</p>
+<div class="table-wrap"><table>
+<thead><tr>
+<th>Tahun</th>
+<th class="num">2026</th>
+<th class="num">2027</th>
+<th class="num">2028</th>
+<th class="num">2029</th>
+<th class="num">2030</th>
+<th class="num">2031</th>
+</tr></thead><tbody>
+<tr>
+<td>Tetap di asal (garis putus-putus)</td>
+<td class="num">1.014</td>
+<td class="num">1.014</td>
+<td class="num">1.014</td>
+<td class="num">1.014</td>
+<td class="num">1.014</td>
+<td class="num">1.014</td>
+</tr>
+<tr>
+<td>Lingkup penempatan terpilih (garis biru)</td>
+<td class="num">1.014</td>
+<td class="num">874</td>
+<td class="num">834</td>
+<td class="num">798</td>
+<td class="num">750</td>
+<td class="num">715</td>
+</tr>
+</tbody></table></div>
+<p>Cara membaca: tahun 2026 menunjukkan kekurangan awal. Setiap tahun, formasi kosong karena pensiun yang tidak dibutuhkan di asal dapat mengisi kekurangan di kecamatan lain sehingga garis biru turun. Tahun 2027 memuat 146 catatan BUP hingga 2026; karena itu penurunan terbesar biasanya terjadi di 2027. Garis putus-putus tetap datar karena semua formasi tetap di asal. Bila batas tahun diubah, sumbu x berhenti di tahun tersebut. Sumber: matriks <code>kurang</code> dari <code>hitung()</code>, dihitung dari kolom <code>k26</code>–<code>k31</code> pada <code>kecamatan.rds</code>.</p>
+<h3>2.4 Tabel Kebutuhan minimum dan kekurangan menurut wilayah</h3>
+<figure><img src="interpretasi-fig/01-ikhtisar-tabel.png" alt="Gambar 7. Tabel kebutuhan minimum dan kekurangan menurut wilayah pada filter seluruh Sulawesi, dengan enam baris provinsi dan baris total di bawah tabel."><figcaption>Gambar 7. Tabel kebutuhan minimum dan kekurangan menurut wilayah pada filter seluruh Sulawesi, dengan enam baris provinsi dan baris total di bawah tabel.</figcaption></figure>
+<p>Tabel menampilkan agregat wilayah sesuai filter. Bila provinsi masih “Seluruh Sulawesi”, baris adalah 6 provinsi; bila provinsi dipilih, baris adalah kabupaten/kota; bila kabupaten/kota dipilih, baris adalah kecamatan. Kolom yang ditampilkan: <code>Provinsi</code>, <code>Kekurangan awal</code>, <code>Formasi masuk</code>, <code>Sisa kekurangan</code>, <code>ASN tercatat</code>, <code>Kebutuhan minimum</code>. Kolom <code>Sisa kekurangan</code> berwarna jingga bila lebih dari nol. Tabel dapat dicari dengan kotak <strong>Cari</strong>, diurutkan dengan klik judul kolom, dan diatur jumlah barisnya.</p>
+<p>Nilai bawaan per provinsi hingga 2031 (skenario antarprovinsi):</p>
+<div class="table-wrap"><table>
+<thead><tr>
+<th>Provinsi</th>
+<th class="num">Kekurangan awal</th>
+<th class="num">Formasi masuk</th>
+<th class="num">Sisa kekurangan</th>
+<th class="num">ASN tercatat</th>
+<th class="num">Kebutuhan minimum</th>
+</tr></thead><tbody>
+<tr>
+<td>Sulawesi Utara</td>
+<td class="num">417</td>
+<td class="num">104</td>
+<td class="num">313</td>
+<td class="num">230</td>
+<td class="num">647</td>
+</tr>
+<tr>
+<td>Sulawesi Tengah</td>
+<td class="num">241</td>
+<td class="num">50</td>
+<td class="num">191</td>
+<td class="num">572</td>
+<td class="num">772</td>
+</tr>
+<tr>
+<td>Sulawesi Tenggara</td>
+<td class="num">176</td>
+<td class="num">49</td>
+<td class="num">127</td>
+<td class="num">788</td>
+<td class="num">838</td>
+</tr>
+<tr>
+<td>Gorontalo</td>
+<td class="num">94</td>
+<td class="num">10</td>
+<td class="num">84</td>
+<td class="num">186</td>
+<td class="num">278</td>
+</tr>
+<tr>
+<td>Sulawesi Selatan</td>
+<td class="num">75</td>
+<td class="num">75</td>
+<td class="num">0</td>
+<td class="num">1.565</td>
+<td class="num">1.323</td>
+</tr>
+<tr>
+<td>Sulawesi Barat</td>
+<td class="num">11</td>
+<td class="num">11</td>
+<td class="num">0</td>
+<td class="num">406</td>
+<td class="num">278</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td class="num"><strong>1.014</strong></td>
+<td class="num"><strong>299</strong></td>
+<td class="num"><strong>715</strong></td>
+<td class="num"><strong>3.747</strong></td>
+<td class="num"><strong>4.136</strong></td>
+</tr>
+</tbody></table></div>
+<p>Baris total di bawah tabel berbunyi <code>Kebutuhan minimum 4.136 ASN · 3.747 ASN tercatat</code>. Kolom <code>Formasi masuk</code> adalah formasi yang diterima wilayah dari kecamatan lain; kolom <code>Sisa kekurangan</code> adalah kekurangan setelah pengalihan. Karena itu <code>Kekurangan awal - Sisa kekurangan = Formasi masuk</code> berlaku pada tiap baris agregat. Tombol <strong>Buka peta</strong> memindahkan pengguna ke menu Peta dan Rincian. Sumber: <code>ringkas()</code> atas hasil <code>hitung()</code> dengan pengelompokan <code>prov</code>, <code>kab</code>, atau <code>kec</code> sesuai filter.</p>
+<h3>2.5 Panel Penempatan formasi kosong karena pensiun</h3>
+<figure style="max-width:72%"><img src="interpretasi-fig/01-ikhtisar-penempatan.png" alt="Gambar 8. Panel penempatan formasi kosong karena pensiun: total formasi kosong karena pensiun, komposisi tetap dan dialihkan, tujuan pengalihan menurut jalur, serta catatan kelebihan ASN asal."><figcaption>Gambar 8. Panel penempatan formasi kosong karena pensiun: total formasi kosong karena pensiun, komposisi tetap dan dialihkan, tujuan pengalihan menurut jalur, serta catatan kelebihan ASN asal.</figcaption></figure>
+<p>Panel ini merinci 736 formasi kosong karena pensiun pada 1.007 kecamatan analisis:</p>
+<ul>
+<li><strong>Formasi kosong karena pensiun di wilayah asal</strong>: 736 formasi.</li>
+<li><strong>Formasi tetap di asal</strong>: 437 formasi (736 − 299).</li>
+<li><strong>Formasi dialihkan</strong>: 299 formasi.</li>
+<li><strong>Formasi dialihkan menurut jalur</strong>: Satu kabupaten/kota 84; Lintas kabupaten/kota 72; Lintas provinsi 143. Total ketiganya 299.</li>
+<li><strong>Formasi masuk</strong> berjumlah 299 untuk seluruh Sulawesi.</li>
+</ul>
+<p>Setiap jalur menampilkan ikon informasi tentang pihak yang perlu berkoordinasi: Pemda dan OPD untuk satu kabupaten/kota; Perwakilan BKKBN provinsi dan Pemda untuk lintas kabupaten/kota dalam provinsi; Dua eselon II, koordinasi BKN dan KemenPANRB untuk lintas provinsi.</p>
+<div class="note">Formasi dialihkan dihitung di kecamatan asal. Formasi masuk dihitung di kecamatan tujuan. Keduanya mencakup pengalihan antarkecamatan dalam wilayah yang sama. Pengalihan hanya memakai kelebihan ASN di atas kebutuhan minimum sehingga tidak menambah kekurangan di kecamatan asal.</div>
+<h3>2.6 Kekurangan dan kelebihan menurut wilayah</h3>
+<figure><img src="interpretasi-fig/01-ikhtisar-divergen.png" alt="Gambar 9. Grafik divergen kekurangan dan kelebihan menurut kecamatan pada mode Sesudah: delapan kecamatan dengan sisa kekurangan terbesar di kiri dan delapan dengan kelebihan ASN terbesar di kanan, beserta total kekurangan dan kelebihan."><figcaption>Gambar 9. Grafik divergen kekurangan dan kelebihan menurut kecamatan pada mode Sesudah: delapan kecamatan dengan sisa kekurangan terbesar di kiri dan delapan dengan kelebihan ASN terbesar di kanan, beserta total kekurangan dan kelebihan.</figcaption></figure>
+<p>Pilih <strong>Tingkat wilayah</strong> untuk membandingkan provinsi, kabupaten/kota, atau kecamatan. <strong>Grafik</strong> menunjukkan wilayah dengan kekurangan dan kelebihan ASN terbesar. <strong>Tabel lengkap</strong> mencakup seluruh wilayah sesuai filter, dengan pencarian, pengurutan, dan pilihan halaman. Tabel memuat Wilayah, Kekurangan awal (Sebelum) atau Sisa kekurangan (Sesudah), Kelebihan ASN, Kebutuhan minimum, dan ASN tercatat. Mode <strong>Sesudah</strong> juga memuat ASN setelah simulasi.</p>
+<p>Pada pengaturan awal, tabel mencakup 6 provinsi, 81 kabupaten/kota, atau 1.007 kecamatan. Sisa kekurangan berjumlah 715 formasi di 4 provinsi dan 44 kabupaten/kota. Kelebihan ASN berjumlah 326 orang di 5 provinsi dan 48 kabupaten/kota.</p>
+<ul>
+<li><strong>Sesudah</strong> (bawaan) memakai hasil simulasi: Sisa kekurangan = Kekurangan awal − Formasi masuk. Kelebihan ASN = <code>max(0, ASN setelah simulasi - kebutuhan minimum)</code>. Pada pengaturan bawaan 1.250/3: total kekurangan 715 formasi di 388 kecamatan; kelebihan ASN berjumlah 326 orang di 181 kecamatan. Kekurangan terbesar: Pagimana (Banggai) 7; Bungku Selatan (Morowali), Bunta (Banggai), Toili (Banggai), dan Tabukan Utara (Kepulauan Sangihe) masing-masing 5; Belang (Minahasa Tenggara), Likupang Barat (Minahasa Utara), dan Pipikoro (Sigi) masing-masing 4. Kelebihan ASN terbesar: Pamboang (Majene) 7, Sendana (Majene) 7, Malangke (Luwu Utara) 6, Wangi-Wangi (Wakatobi) 6, Topoyo (Mamuju Tengah) 6, dan Maginti (Muna Barat) 6.</li>
+<li><strong>Sebelum</strong> memakai data K/0: Kekurangan awal = <code>max(0, kebutuhan minimum - ASN tercatat)</code> dan Kelebihan ASN = <code>max(0, ASN tercatat - kebutuhan minimum)</code>. Pada pengaturan bawaan: total kekurangan 1.014 formasi di 472 kecamatan; kelebihan ASN berjumlah 625 orang di 314 kecamatan. Kekurangan terbesar adalah Pagimana (Banggai) 9; Bungku Selatan (Morowali), Bunta (Banggai), dan Toili (Banggai) masing-masing 7; Bokan Kepulauan (Banggai Laut), Pipikoro (Sigi), Tabukan Utara (Kepulauan Sangihe), dan Tamako (Kepulauan Sangihe) masing-masing 6. Kelebihan ASN terbesar Pamboang 10 dan Malangke 9. Kecamatan Biringkanaya, yang sebelumnya tampak paling kurang karena kebutuhan ASN berdasarkan PUS mencapai 22, kini memiliki kebutuhan minimum 11 (batas kapasitas desa/kelurahan) dan kekurangan awal 1.</li>
+</ul>
+<p>Cara membaca: batang ke kiri dari garis nol adalah kekurangan formasi (merah); batang ke kanan adalah kelebihan ASN di atas kebutuhan minimum (hijau). Sumbu x memakai nilai absolut dengan skala simetris kiri–kanan, sehingga panjang batang langsung dapat dibandingkan. Arahkan kursor ke batang untuk melihat nama kecamatan, kabupaten/kota, provinsi, kebutuhan minimum, ASN tercatat, dan ASN setelah simulasi (pada mode Sesudah). Kecamatan yang seimbang (kekurangan dan kelebihan nol) tidak digambar. Bila filter berupa kecamatan yang perlu verifikasi atau tidak ada kekurangan/kelebihan, panel menampilkan pesan kosong yang sesuai. Sumber: <code>hasil()</code> dari <code>hitung()</code> pada <code>R/data.R</code>, dengan <code>akhir</code> sebagai ASN setelah simulasi.</p>
+<h3>2.7 Asal dan tujuan formasi (Sankey)</h3>
+<figure><img src="interpretasi-fig/01-ikhtisar-sankey.png" alt="Gambar 10. Diagram Sankey asal dan tujuan formasi dengan pilihan Tingkat wilayah Provinsi pada pengaturan bawaan: 299 formasi dialihkan, node asal di kiri dan node tujuan di kanan, dengan total formasi pada tiap node."><figcaption>Gambar 10. Diagram Sankey asal dan tujuan formasi dengan pilihan Tingkat wilayah Provinsi pada pengaturan bawaan: 299 formasi dialihkan, node asal di kiri dan node tujuan di kanan, dengan total formasi pada tiap node.</figcaption></figure>
+<p>Sankey menggambarkan bagaimana 299 formasi yang dialihkan bergerak dari provinsi asal (kiri) ke provinsi tujuan (kanan). Pilihan <strong>Tampilan</strong> menyediakan mode <strong>Sankey</strong> atau <strong>Tabel lengkap</strong> (bawaan Sankey). Pada mode Tabel lengkap, seluruh aliran ditampilkan sebagai tabel Asal/Tujuan/Formasi dengan pencarian, pengurutan, dan paginasi. Node Sankey diurutkan menurut hierarki wilayah (provinsi → kabupaten/kota → kecamatan) dan abjad agar mudah dipindai; pada tingkat provinsi urutannya Gorontalo, Sulawesi Barat, Sulawesi Selatan, Sulawesi Tengah, Sulawesi Tenggara, Sulawesi Utara. Pilihan <strong>Tingkat wilayah</strong> dapat diubah ke kabupaten/kota atau kecamatan. Karena tingkat yang lebih rinci dapat menjadi sangat padat untuk seluruh Sulawesi (misalnya tingkat kecamatan di seluruh Sulawesi memiliki 294 aliran dan 428 wilayah), dasbor menampilkan pesan untuk mempersempit filter, memilih Tabel lengkap, atau memilih tingkat yang lebih agregat bila terdapat lebih dari 45 wilayah atau 35 aliran. Contoh, dengan filter Kabupaten Mamuju pada tingkat Kecamatan, Sankey menampilkan 9 aliran, termasuk Simboro → Kalumpang 1 formasi dan Binuang → Kalumpang 1 formasi. Formasi yang <strong>tetap di asal</strong> (437 formasi pada pengaturan bawaan) tidak digambarkan. Teks di bawah grafik menyebutkan jumlah formasi yang dialihkan dan total formasi tetap di asal yang tidak digambar. Nilai pada node adalah jumlah formasi yang keluar dari provinsi asal atau masuk ke provinsi tujuan; lebar pita sebanding dengan jumlah formasi pada aliran itu. Arahkan kursor ke node atau pita untuk membaca angkanya.</p>
+<p>Pada pengaturan bawaan 1.250/3 dan 2031, aliran utamanya meliputi Sulawesi Selatan → Sulawesi Utara 82 formasi, Sulawesi Selatan → Sulawesi Selatan 75, Sulawesi Tenggara → Sulawesi Tenggara 49, Sulawesi Selatan → Sulawesi Tengah 26, Sulawesi Barat → Sulawesi Utara 22, Sulawesi Tengah → Sulawesi Tengah 21, Sulawesi Barat → Sulawesi Barat 11, Sulawesi Selatan → Gorontalo 8, Sulawesi Barat → Sulawesi Tengah 3, dan Sulawesi Barat → Gorontalo 2. Node tujuan Sulawesi Utara menerima 104 formasi; Sulawesi Selatan 75; Sulawesi Tengah 50; Sulawesi Tenggara 49; Sulawesi Barat 11; Gorontalo 10. Node asal Sulawesi Selatan mengeluarkan 191 formasi; Sulawesi Tenggara 49; Sulawesi Barat 38; Sulawesi Tengah 21.</p>
+<p>Diagram ini juga mengikuti filter wilayah: aliran yang ditampilkan adalah aliran yang berasal dari atau menuju wilayah terpilih. Contoh, dengan filter Provinsi Sulawesi Barat, Sankey menampilkan 38 dari 299 formasi yang melibatkan Sulawesi Barat. Diagram mengikuti lingkup penempatan dan batas tahun aktif. Sumber: <code>model()$arus</code> yang dibentuk <code>hitung()</code>; agregasi provinsi asal dan tujuan dilakukan langsung di server.</p>
+<h2>3. Menu Peta dan Rincian</h2>
+<p>Menu ini menampilkan peta kekurangan, rincian kecamatan, dan <strong>Lembar Keputusan</strong>. Cakupan atas menampilkan <code>6 provinsi · 1.007 kecamatan dalam simulasi · 1.250 PUS dan 3 desa/kelurahan per ASN</code> pada pengaturan bawaan.</p>
+<h3>3.1 Peta Kekurangan per kecamatan</h3>
+<figure><img src="interpretasi-fig/02-peta-kekurangan.png" alt="Gambar 11. Peta kekurangan per kecamatan mode Sesudah, lengkap dengan legenda enam kelas warna dan pilihan Sebelum/Sesudah."><figcaption>Gambar 11. Peta kekurangan per kecamatan mode Sesudah, lengkap dengan legenda enam kelas warna dan pilihan Sebelum/Sesudah.</figcaption></figure>
+<p>Peta memakai poligon batas kecamatan Sulawesi tanpa basemap internet. Warna poligon mengikuti jumlah formasi yang masih kurang menurut mode yang dipilih. Legenda berisi enam kelas:</p>
+<div class="table-wrap"><table>
+<thead><tr>
+<th>Warna / label</th>
+<th>Arti</th>
+</tr></thead><tbody>
+<tr>
+<td><code>0</code> (biru muda)</td>
+<td>Tidak ada kekurangan</td>
+</tr>
+<tr>
+<td><code>1</code> (kuning muda)</td>
+<td>Kurang 1 formasi</td>
+</tr>
+<tr>
+<td><code>2</code> (oranye muda)</td>
+<td>Kurang 2 formasi</td>
+</tr>
+<tr>
+<td><code>3</code> (oranye tua)</td>
+<td>Kurang 3 formasi</td>
+</tr>
+<tr>
+<td><code>≥4</code> (merah tua)</td>
+<td>Kurang 4 formasi atau lebih</td>
+</tr>
+<tr>
+<td><code>Perlu verifikasi</code> (abu-abu)</td>
+<td>Kecamatan belum disimulasikan karena data K/0 atau penugasan perlu verifikasi</td>
+</tr>
+</tbody></table></div>
+<p>Radio <strong>Sebelum / Sesudah</strong> mengganti peta antara kekurangan awal (<code>Sebelum</code>) dan sisa kekurangan (<code>Sesudah</code>, bawaan). Sebaran jumlah kecamatan pada pengaturan bawaan:</p>
+<div class="table-wrap"><table>
+<thead><tr>
+<th>Kelas kekurangan</th>
+<th class="num">Sebelum simulasi</th>
+<th class="num">Sesudah simulasi</th>
+</tr></thead><tbody>
+<tr>
+<td>0</td>
+<td class="num">535</td>
+<td class="num">619</td>
+</tr>
+<tr>
+<td>1</td>
+<td class="num">189</td>
+<td class="num">166</td>
+</tr>
+<tr>
+<td>2</td>
+<td class="num">124</td>
+<td class="num">143</td>
+</tr>
+<tr>
+<td>3</td>
+<td class="num">100</td>
+<td class="num">60</td>
+</tr>
+<tr>
+<td>≥4</td>
+<td class="num">59</td>
+<td class="num">19</td>
+</tr>
+<tr>
+<td>Perlu verifikasi</td>
+<td class="num">19</td>
+<td class="num">19</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td class="num"><strong>1.026</strong></td>
+<td class="num"><strong>1.026</strong></td>
+</tr>
+</tbody></table></div>
+<p>Label poligon saat disorot menampilkan <code>Kecamatan · Kabupaten — X formasi</code> atau <code>Perlu verifikasi</code>. Mengklik poligon memilih kecamatan itu untuk ditampilkan di panel <strong>Rincian kecamatan</strong>. Peta mengikuti filter wilayah: bila provinsi/kabupaten/kecamatan dipilih, poligon yang ditampilkan dan batas tampilan mengikuti pilihan itu. Sumber geometri: <code>peta/sulawesi_kec_ringkas.geojson</code> dan <code>peta/sulawesi_prov.geojson</code>, berasal dari <code>cahyadsn/wilayah_boundaries</code> dan <code>ardian28/GeoJson-Indonesia-38-Provinsi</code> (MIT). Catatan peta menyebut Toili Jaya dan Sombori Kepulauan belum tercakup di K/0.</p>
+<div class="note">Warna abu-abu bukan berarti tidak ada PKB. Warna itu menandai 19 kecamatan yang belum masuk simulasi karena enam kecamatan belum memiliki catatan petugas di K/0 dan 13 kecamatan memiliki petugas yang tercatat di lebih dari satu kecamatan. Data tercatatnya tetap ditampilkan, tetapi hasil simulasinya ditandai <code>—</code>.</div>
+<h3>3.2 Panel Rincian kecamatan</h3>
+<figure style="max-width:78%"><img src="interpretasi-fig/02-peta-rincian.png" alt="Gambar 12. Panel Rincian kecamatan untuk Pagimana, Kabupaten Banggai, dengan kekurangan awal dan sisa kekurangan, kebutuhan, ASN, formasi masuk, cara hitung, dan formasi kosong karena pensiun per tahun."><figcaption>Gambar 12. Panel Rincian kecamatan untuk Pagimana, Kabupaten Banggai, dengan kekurangan awal dan sisa kekurangan, kebutuhan, ASN, formasi masuk, cara hitung, dan formasi kosong karena pensiun per tahun.</figcaption></figure>
+<p>Panel kanan menampilkan kecamatan dengan sisa kekurangan terbesar (atau kecamatan yang dipilih lewat peta). Pada pengaturan bawaan, panel menampilkan <strong>Pagimana, Kabupaten Banggai, Sulawesi Tengah</strong>:</p>
+<ul>
+<li>Kekurangan awal → Sisa kekurangan <strong>9 → 7</strong>.</li>
+<li>Kebutuhan minimum: <strong>11</strong> ASN.</li>
+<li>ASN tercatat: <strong>2</strong>.</li>
+<li>Formasi masuk: <strong>2</strong>.</li>
+<li>Bagian <strong>Cara menghitung kebutuhan minimum</strong>: PUS 3.359 ÷ 1.250 → 3 ASN; Desa/kelurahan 33 ÷ 3 → 11 ASN; ambil angka terbesar setelah pembulatan ke atas, minimum 1 ASN, lalu batasi dengan jumlah desa/kelurahan (33). Untuk Pagimana batas ini tidak mengikat, sehingga kebutuhan minimum tetap 11 ASN.</li>
+<li>Bagian <strong>Formasi kosong karena pensiun</strong>: total 0 formasi untuk Pagimana, dirinci per tahun 2027–2031; di situ juga ditampilkan <code>Formasi tetap di asal</code> dan <code>Formasi dialihkan</code>.</li>
+</ul>
+<p>Contoh batas kapasitas: untuk <strong>Biringkanaya</strong> (Kota Makassar), panel menampilkan PUS 26.449 ÷ 1.250 → 22 ASN dan desa/kelurahan 11 ÷ 3 → 4 ASN; karena batas kapasitas 11 desa/kelurahan, kebutuhan minimum yang dipakai 11 ASN. Panel juga menampilkan keterangan bahwa kebutuhan ASN berdasarkan PUS melebihi kapasitas desa/kelurahan dan kecamatan ini menjadi prioritas pengisian.</p>
+<p>Tombol <strong>Tampilkan di tabel</strong> memindahkan tampilan Lembar Keputusan ke Rincian kecamatan dan mencari nama kecamatan tersebut. Untuk kecamatan yang perlu verifikasi, panel menampilkan label <code>Perlu verifikasi · [keterangan verifikasi]</code>, jumlah ASN tercatat, bagian Data wilayah (PUS dan desa), formasi kosong karena pensiun, serta tombol yang sama; angka kebutuhan, kekurangan, dan hasil simulasi tidak ditampilkan karena <code>—</code>. Sumber: <code>kecamatan.rds</code> dan hasil <code>hitung()</code>.</p>
+<h3>3.3 Lembar Keputusan: kontrol umum</h3>
+<p>Di bawah peta dan rincian terdapat panel <strong>Lembar Keputusan</strong> dengan:</p>
+<ul>
+<li><strong>Tampilan</strong>: empat pilihan, yaitu <code>Rekap kabupaten/kota</code>, <code>Rincian kecamatan</code>, <code>Asal dan tujuan formasi</code>, dan <code>Perlu verifikasi</code>.</li>
+<li><strong>Cari wilayah</strong>: pencarian teks tidak peka huruf besar/kecil pada nama provinsi, kabupaten/kota, kecamatan, atau nama asal/tujuan sesuai tampilan.</li>
+<li><strong>Halaman</strong>: tombol sebelumnya/berikutnya, teks <code>X baris</code>, dan indikator halaman. Setiap halaman menampilkan 10 baris tabel; unduhan CSV memuat seluruh baris tersaring, bukan hanya halaman yang terlihat.</li>
+<li><strong>Unduh CSV</strong>: mengunduh berkas <code>formasi_[tampilan]_[tahun]_[pus]_[desa]_lingkup[lingkup].csv</code> dengan pemisah koma, BOM UTF-8, dan nilai kosong ditulis <code>—</code>. Kolom tambahan di akhir CSV: <code>Tahun_akhir</code>, <code>Ambang_PUS</code>, <code>Ambang_desa</code>, dan <code>Lingkup</code>.</li>
+<li><strong>Catatan</strong> mengikuti tampilan yang dipilih. Empat formasi yang perlu verifikasi merupakan jumlah untuk seluruh Sulawesi hingga 2031.</li>
+</ul>
+<h3>3.4 Tampilan Rekap kabupaten/kota</h3>
+<figure><img src="interpretasi-fig/02-lembar-kab.png" alt="Gambar 13. Tampilan Rekap kabupaten/kota pada Lembar Keputusan: kontrol Tampilan, Cari wilayah, paginasi 81 baris, tombol Unduh CSV, dan tabel sepuluh kolom."><figcaption>Gambar 13. Tampilan Rekap kabupaten/kota pada Lembar Keputusan: kontrol Tampilan, Cari wilayah, paginasi 81 baris, tombol Unduh CSV, dan tabel sepuluh kolom.</figcaption></figure>
+<p>Menampilkan 81 baris kabupaten/kota pada filter seluruh Sulawesi. Kolom berurutan: <code>Provinsi</code>, <code>Kabupaten/kota</code>, <code>ASN tercatat</code>, <code>Kebutuhan minimum</code>, <code>Formasi kosong karena pensiun</code>, <code>Formasi tetap di asal</code>, <code>Formasi dialihkan</code>, <code>Formasi masuk</code>, <code>Kekurangan awal</code>, <code>Sisa kekurangan</code>. Semua angka berasal dari <code>ringkas()</code> hasil simulasi pada kabupaten/kota; urutan bawaan dari sisa kekurangan terbesar lalu kekurangan awal terbesar.</p>
+<p>Sepuluh kabupaten/kota dengan sisa kekurangan terbesar pada pengaturan bawaan:</p>
+<div class="table-wrap"><table>
+<thead><tr>
+<th>Provinsi</th>
+<th>Kabupaten/kota</th>
+<th class="num">Kekurangan awal</th>
+<th class="num">Formasi masuk</th>
+<th class="num">Sisa kekurangan</th>
+<th class="num">Kebutuhan minimum</th>
+</tr></thead><tbody>
+<tr>
+<td>Sulawesi Tengah</td>
+<td>Banggai</td>
+<td class="num">67</td>
+<td class="num">10</td>
+<td class="num">57</td>
+<td class="num">115</td>
+</tr>
+<tr>
+<td>Sulawesi Utara</td>
+<td>Minahasa</td>
+<td class="num">71</td>
+<td class="num">25</td>
+<td class="num">46</td>
+<td class="num">94</td>
+</tr>
+<tr>
+<td>Sulawesi Tenggara</td>
+<td>Konawe</td>
+<td class="num">46</td>
+<td class="num">8</td>
+<td class="num">38</td>
+<td class="num">124</td>
+</tr>
+<tr>
+<td>Sulawesi Utara</td>
+<td>Bolaang Mongondow</td>
+<td class="num">50</td>
+<td class="num">14</td>
+<td class="num">36</td>
+<td class="num">73</td>
+</tr>
+<tr>
+<td>Sulawesi Utara</td>
+<td>Minahasa Selatan</td>
+<td class="num">41</td>
+<td class="num">9</td>
+<td class="num">32</td>
+<td class="num">66</td>
+</tr>
+<tr>
+<td>Sulawesi Utara</td>
+<td>Kepulauan Sangihe</td>
+<td class="num">36</td>
+<td class="num">8</td>
+<td class="num">28</td>
+<td class="num">55</td>
+</tr>
+<tr>
+<td>Sulawesi Utara</td>
+<td>Kepulauan Talaud</td>
+<td class="num">33</td>
+<td class="num">5</td>
+<td class="num">28</td>
+<td class="num">53</td>
+</tr>
+<tr>
+<td>Sulawesi Utara</td>
+<td>Minahasa Tenggara</td>
+<td class="num">41</td>
+<td class="num">13</td>
+<td class="num">28</td>
+<td class="num">53</td>
+</tr>
+<tr>
+<td>Sulawesi Tengah</td>
+<td>Parigi Moutong</td>
+<td class="num">28</td>
+<td class="num">1</td>
+<td class="num">27</td>
+<td class="num">103</td>
+</tr>
+<tr>
+<td>Gorontalo</td>
+<td>Bone Bolango</td>
+<td class="num">26</td>
+<td class="num">3</td>
+<td class="num">23</td>
+<td class="num">60</td>
+</tr>
+</tbody></table></div>
+<p>Cara membaca: <code>Kebutuhan minimum</code> adalah jumlah kebutuhan minimum seluruh kecamatan dalam kabupaten/kota; <code>ASN tercatat</code> adalah jumlah ASN di K/0; <code>Kekurangan awal</code> adalah jumlah kekurangan per kecamatan sebelum pengalihan; <code>Formasi kosong karena pensiun</code> adalah formasi yang terbuka saat ASN mencapai BUP; <code>Formasi tetap di asal</code> dan <code>Formasi dialihkan</code> membagi formasi itu; <code>Formasi masuk</code> adalah jumlah formasi yang diterima kecamatan di kabupaten/kota tersebut, termasuk dari kecamatan lain di kabupaten/kota yang sama; <code>Sisa kekurangan</code> adalah kekurangan awal dikurangi formasi masuk. Rekap ini bekerja pada tingkat kabupaten/kota: bila filter provinsi dipilih, semua kabupaten/kota di provinsi itu tampil; bila filter kabupaten dipilih, tampil satu baris kabupaten itu; filter kecamatan tidak mempersempit rekap ini.</p>
+<h3>3.5 Tampilan Rincian kecamatan</h3>
+<figure><img src="interpretasi-fig/02-lembar-kec.png" alt="Gambar 14. Tampilan Rincian kecamatan pada Lembar Keputusan: 1.026 baris, termasuk kolom Verifikasi dan nilai — untuk wilayah yang perlu verifikasi."><figcaption>Gambar 14. Tampilan Rincian kecamatan pada Lembar Keputusan: 1.026 baris, termasuk kolom Verifikasi dan nilai — untuk wilayah yang perlu verifikasi.</figcaption></figure>
+<p>Menampilkan seluruh kecamatan pada wilayah terpilih; pada filter seluruh Sulawesi ada 1.026 baris (1.007 kecamatan analisis + 19 kecamatan yang perlu verifikasi). Kolom: <code>Provinsi</code>, <code>Kabupaten/kota</code>, <code>Kecamatan</code>, <code>ASN tercatat</code>, <code>Kebutuhan minimum</code>, <code>Formasi kosong karena pensiun</code>, <code>Formasi tetap di asal</code>, <code>Formasi dialihkan</code>, <code>Formasi masuk</code>, <code>Kekurangan awal</code>, <code>Sisa kekurangan</code>, dan <code>Verifikasi</code> bila ada. Untuk 19 kecamatan yang perlu verifikasi, kolom simulasi ditampilkan <code>—</code>; <code>ASN tercatat</code> dan <code>Formasi kosong karena pensiun</code> tetap mengikuti data K/0 yang tersedia. Urutan bawaan: sisa kekurangan terbesar, lalu kekurangan awal terbesar, lalu nama kecamatan.</p>
+<p>Sepuluh kecamatan dengan sisa kekurangan terbesar pada pengaturan bawaan:</p>
+<div class="table-wrap"><table>
+<thead><tr>
+<th>Kabupaten/kota</th>
+<th>Kecamatan</th>
+<th class="num">Kekurangan awal</th>
+<th class="num">Formasi masuk</th>
+<th class="num">Sisa kekurangan</th>
+<th class="num">Kebutuhan minimum</th>
+</tr></thead><tbody>
+<tr>
+<td>Banggai</td>
+<td>Pagimana</td>
+<td class="num">9</td>
+<td class="num">2</td>
+<td class="num">7</td>
+<td class="num">11</td>
+</tr>
+<tr>
+<td>Banggai</td>
+<td>Bunta</td>
+<td class="num">7</td>
+<td class="num">2</td>
+<td class="num">5</td>
+<td class="num">8</td>
+</tr>
+<tr>
+<td>Banggai</td>
+<td>Toili</td>
+<td class="num">7</td>
+<td class="num">2</td>
+<td class="num">5</td>
+<td class="num">9</td>
+</tr>
+<tr>
+<td>Morowali</td>
+<td>Bungku Selatan</td>
+<td class="num">7</td>
+<td class="num">2</td>
+<td class="num">5</td>
+<td class="num">9</td>
+</tr>
+<tr>
+<td>Kepulauan Sangihe</td>
+<td>Tabukan Utara</td>
+<td class="num">6</td>
+<td class="num">1</td>
+<td class="num">5</td>
+<td class="num">8</td>
+</tr>
+<tr>
+<td>Banggai</td>
+<td>Nuhon</td>
+<td class="num">4</td>
+<td class="num">0</td>
+<td class="num">4</td>
+<td class="num">7</td>
+</tr>
+<tr>
+<td>Banggai Kepulauan</td>
+<td>Bulagi Selatan</td>
+<td class="num">5</td>
+<td class="num">1</td>
+<td class="num">4</td>
+<td class="num">7</td>
+</tr>
+<tr>
+<td>Donggala</td>
+<td>Banawa Selatan</td>
+<td class="num">4</td>
+<td class="num">0</td>
+<td class="num">4</td>
+<td class="num">7</td>
+</tr>
+<tr>
+<td>Parigi Moutong</td>
+<td>Tinombo Selatan</td>
+<td class="num">4</td>
+<td class="num">0</td>
+<td class="num">4</td>
+<td class="num">7</td>
+</tr>
+<tr>
+<td>Sigi</td>
+<td>Palolo</td>
+<td class="num">4</td>
+<td class="num">0</td>
+<td class="num">4</td>
+<td class="num">8</td>
+</tr>
+</tbody></table></div>
+<p>Cara membaca: baris dengan <code>Verifikasi</code> terisi tidak memiliki simulasi. Baris analisis memakai rumus yang sama dengan panel Rincian kecamatan. Ketika filter kecamatan dipilih, tabel hanya memuat kecamatan itu (satu baris) bila kecamatan termasuk 1.026 wilayah yang cocok.</p>
+<h3>3.6 Tampilan Asal dan tujuan formasi</h3>
+<figure><img src="interpretasi-fig/02-lembar-arus.png" alt="Gambar 15. Tampilan Asal dan tujuan formasi pada Lembar Keputusan: 223 baris pengalihan formasi menurut kabupaten/kota asal dan tujuan dengan kolom Tahun, asal, tujuan, Formasi, Jalur, dan Koordinasi."><figcaption>Gambar 15. Tampilan Asal dan tujuan formasi pada Lembar Keputusan: 223 baris pengalihan formasi menurut kabupaten/kota asal dan tujuan dengan kolom Tahun, asal, tujuan, Formasi, Jalur, dan Koordinasi.</figcaption></figure>
+<p>Tampilan ini merangkum pengalihan formasi antarkecamatan menurut tahun, provinsi asal, kabupaten/kota asal, provinsi tujuan, kabupaten/kota tujuan, jalur, dan koordinasi. Kolom: <code>Tahun</code>, <code>Provinsi asal</code>, <code>Asal</code>, <code>Provinsi tujuan</code>, <code>Tujuan</code>, <code>Formasi</code>, <code>Jalur</code>, <code>Koordinasi</code>. Pada pengaturan bawaan ada 223 baris agregat dengan total 299 formasi. Nilai <code>Jalur</code> mengikuti <code>tahap</code>: <code>Satu kabupaten/kota</code>, <code>Lintas kabupaten/kota</code>, atau <code>Lintas provinsi</code>; nilai <code>Koordinasi</code> mengikuti <code>pihak</code> pada tiap tahap: <code>Pemda dan OPD</code>, <code>Perwakilan BKKBN provinsi dan Pemda</code>, atau <code>Dua eselon II, koordinasi BKN dan KemenPANRB</code>.</p>
+<p>Ringkasan arus pengalihan bawaan menurut tahun dan jalur:</p>
+<div class="table-wrap"><table>
+<thead><tr>
+<th>Tahun</th>
+<th class="num">Satu kabupaten/kota</th>
+<th class="num">Lintas kabupaten/kota</th>
+<th class="num">Lintas provinsi</th>
+<th class="num">Total</th>
+</tr></thead><tbody>
+<tr>
+<td>2027</td>
+<td class="num">61</td>
+<td class="num">56</td>
+<td class="num">23</td>
+<td class="num">140</td>
+</tr>
+<tr>
+<td>2028</td>
+<td class="num">1</td>
+<td class="num">6</td>
+<td class="num">33</td>
+<td class="num">40</td>
+</tr>
+<tr>
+<td>2029</td>
+<td class="num">3</td>
+<td class="num">5</td>
+<td class="num">28</td>
+<td class="num">36</td>
+</tr>
+<tr>
+<td>2030</td>
+<td class="num">10</td>
+<td class="num">0</td>
+<td class="num">38</td>
+<td class="num">48</td>
+</tr>
+<tr>
+<td>2031</td>
+<td class="num">9</td>
+<td class="num">5</td>
+<td class="num">21</td>
+<td class="num">35</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td class="num"><strong>84</strong></td>
+<td class="num"><strong>72</strong></td>
+<td class="num"><strong>143</strong></td>
+<td class="num"><strong>299</strong></td>
+</tr>
+</tbody></table></div>
+<p>Cara membaca: satu baris adalah seluruh formasi yang dialihkan dari kabupaten/kota asal ke kabupaten/kota tujuan pada tahun dan jalur tersebut. Bila filter provinsi/kabupaten/kota aktif, daftar mencakup formasi dari atau menuju wilayah terpilih. Tahun 2027 juga memuat catatan BUP hingga 2026. Pengalihan hanya berasal dari kelebihan ASN di atas kebutuhan minimum kecamatan asal; karena itu pengalihan tidak menambah kekurangan di kecamatan asal. Tampilan ini tidak memperlihatkan identitas individu.</p>
+<h3>3.7 Tampilan Perlu verifikasi</h3>
+<figure><img src="interpretasi-fig/02-lembar-verifikasi.png" alt="Gambar 16. Tampilan Perlu verifikasi pada Lembar Keputusan: 19 baris kecamatan dengan kolom Keterangan, dipaginasi 10 baris per halaman."><figcaption>Gambar 16. Tampilan Perlu verifikasi pada Lembar Keputusan: 19 baris kecamatan dengan kolom Keterangan, dipaginasi 10 baris per halaman.</figcaption></figure>
+<p>Menampilkan 19 kecamatan yang tidak disimulasikan dengan kolom <code>Provinsi</code>, <code>Kabupaten/kota</code>, <code>Kecamatan</code>, <code>Keterangan</code>. Dua kategori: <code>Belum ada catatan petugas di K/0</code> (6 kecamatan: Kepulauan Marore, Tatoareng, Essang Selatan, Mandolang, Tompaso, Likupang Timur) dan <code>Petugas tercatat di &gt;1 kecamatan</code> (13 kecamatan; daftar lengkap di Lampiran A). Keterangan ini berasal dari kolom <code>verifikasi</code> pada <code>kecamatan.rds</code>.</p>
+<div class="note">Catatan penting: ketiadaan catatan petugas di K/0 bukan bukti tidak ada PKB atau tidak ada layanan. Semua desa/kelurahan diyakini memiliki PKB; yang belum ada adalah record ber-NIP valid di ekstrak K/0. Tiga belas kecamatan lain yang tercatat lintas kecamatan tetap memiliki petugas, tetapi penugasannya perlu dikonfirmasi sebelum dihitung dalam satu kecamatan.</div>
+<p>Empat formasi kosong karena pensiun yang perlu verifikasi berada di luar simulasi. Angka ini berasal dari <code>profil$periksa</code> pada data K/0. Menu Desa dan Petugas mencatat 740 formasi kosong karena pensiun hingga 2031, terdiri atas 736 formasi dalam simulasi dan 4 yang perlu verifikasi.</p>
+<h2>4. Menu Desa dan Petugas</h2>
+<p>Menu ini berfokus pada desa dan petugas, mengikuti filter wilayah hingga kecamatan.</p>
+<figure><img src="interpretasi-fig/03-pengaman-angka.png" alt="Gambar 17. Empat kartu indikator Desa dan Petugas: desa yang hanya dibina Non-ASN, kecamatan dengan data penugasan desa, kecamatan yang perlu verifikasi, dan formasi yang perlu verifikasi."><figcaption>Gambar 17. Empat kartu indikator Desa dan Petugas: desa yang hanya dibina Non-ASN, kecamatan dengan data penugasan desa, kecamatan yang perlu verifikasi, dan formasi yang perlu verifikasi.</figcaption></figure>
+<p>Empat kartu di bagian atas adalah:</p>
+<div class="table-wrap"><table>
+<thead><tr>
+<th>Kartu</th>
+<th class="num">Nilai bawaan</th>
+<th>Subjudul</th>
+<th>Cara membaca / sumber</th>
+</tr></thead><tbody>
+<tr>
+<td>Desa yang hanya dibina Non-ASN</td>
+<td class="num">364</td>
+<td>76.591 PUS · Juni 2026 · 821 kecamatan</td>
+<td>Jumlah desa yang seluruh pembinanya Non-ASN pada kecamatan dengan data penugasan terukur Juni 2026. Sumber TAPIS <code>38_cakupan_821.csv</code>.</td>
+</tr>
+<tr>
+<td>Kecamatan dengan data penugasan desa</td>
+<td class="num">821</td>
+<td>dari 1.026 kecamatan terpilih</td>
+<td>Jumlah kecamatan yang memiliki data penugasan desa Juni 2026.</td>
+</tr>
+<tr>
+<td>Kecamatan yang perlu verifikasi</td>
+<td class="num">19</td>
+<td>Di luar simulasi · K/0</td>
+<td>Kecamatan yang data K/0 atau penugasannya perlu verifikasi.</td>
+</tr>
+<tr>
+<td>Formasi yang perlu verifikasi</td>
+<td class="num">4</td>
+<td>dari 740 formasi kosong karena pensiun · hingga 2031</td>
+<td>Formasi kosong karena pensiun yang terkait kecamatan yang perlu verifikasi dan dikeluarkan dari simulasi.</td>
+</tr>
+</tbody></table></div>
+<h3>4.1 Grafik dan tabel Desa yang memerlukan petugas pengganti</h3>
+<figure><img src="interpretasi-fig/03-pengaman-desa.png" alt="Gambar 18. Grafik Desa yang memerlukan petugas pengganti untuk periode 2027, 2027–2029, dan 2027–2031, beserta tabel Hingga/Desa/PUS dan keterangan cakupan desa tertaut."><figcaption>Gambar 18. Grafik Desa yang memerlukan petugas pengganti untuk periode 2027, 2027–2029, dan 2027–2031, beserta tabel Hingga/Desa/PUS dan keterangan cakupan desa tertaut.</figcaption></figure>
+<p>Grafik batang horizontal menampilkan jumlah desa yang seluruh petugasnya yang tertaut mencapai BUP dalam periode tertentu. Data berasal dari TAPIS PKB (<code>04_kabupaten.csv</code>, mode jenjang, pct 90, arah TAPIS, kebijakan lintas, cakupan semua). Nilai bawaan:</p>
+<div class="table-wrap"><table>
+<thead><tr>
+<th>Periode tampilan</th>
+<th class="num">Tahun acuan</th>
+<th class="num">Desa</th>
+<th class="num">PUS</th>
+</tr></thead><tbody>
+<tr>
+<td>2027</td>
+<td class="num">2027</td>
+<td class="num">225</td>
+<td class="num">94.712</td>
+</tr>
+<tr>
+<td>2027–2029</td>
+<td class="num">2029</td>
+<td class="num">715</td>
+<td class="num">270.333</td>
+</tr>
+<tr>
+<td>2027–2031</td>
+<td class="num">2031</td>
+<td class="num">1.163</td>
+<td class="num">423.699</td>
+</tr>
+</tbody></table></div>
+<p>Cara membaca: batang makin panjang berarti makin banyak desa yang memerlukan petugas pengganti pada periode itu. Sebuah desa dihitung bila semua petugas yang tertaut memiliki BUP pada 2027–2031 dan BUP terakhirnya paling lambat tahun acuan; desa dengan petugas yang BUP di luar rentang tersebut tidak masuk hitungan. Tabel di bawah grafik memuat kolom <code>Hingga</code>, <code>Desa</code>, <code>PUS</code>. Keterangan cakupan menyebut <code>9.951 dari 10.580 desa tertaut pasti · PUS November 2026</code>: 623 desa belum tertaut ke catatan pembinaan dan 6 kode desa bernama ambigu; ini antrean verifikasi, bukan bukti tidak ada petugas. Grafik mengikuti filter wilayah.</p>
+<h3>4.2 Grafik Pensiun menurut jenjang jabatan</h3>
+<figure><img src="interpretasi-fig/03-pengaman-jenjang.png" alt="Gambar 19. Grafik batang bertumpuk pensiun menurut tujuh jenjang jabatan, memisahkan BUP hingga 2026 dan 2027–2031 beserta total 740 formasi."><figcaption>Gambar 19. Grafik batang bertumpuk pensiun menurut tujuh jenjang jabatan, memisahkan BUP hingga 2026 dan 2027–2031 beserta total 740 formasi.</figcaption></figure>
+<p>Grafik batang bertumpuk menampilkan jumlah formasi kosong karena pensiun hingga 2031 menurut tujuh jenjang jabatan. Warna abu-abu adalah BUP hingga 2026 (146 formasi) dan warna biru adalah 2027–2031 (594 formasi); total keduanya 740 formasi. Nilai bawaan:</p>
+<div class="table-wrap"><table>
+<thead><tr>
+<th>Jenjang</th>
+<th class="num">Hingga 2026</th>
+<th class="num">2027–2031</th>
+<th class="num">Total</th>
+</tr></thead><tbody>
+<tr>
+<td>PLKB (PNS)</td>
+<td class="num">35</td>
+<td class="num">153</td>
+<td class="num">188</td>
+</tr>
+<tr>
+<td>PKB Terampil</td>
+<td class="num">23</td>
+<td class="num">121</td>
+<td class="num">144</td>
+</tr>
+<tr>
+<td>PKB Madya</td>
+<td class="num">31</td>
+<td class="num">111</td>
+<td class="num">142</td>
+</tr>
+<tr>
+<td>PKB Pertama</td>
+<td class="num">10</td>
+<td class="num">88</td>
+<td class="num">98</td>
+</tr>
+<tr>
+<td>PKB Muda</td>
+<td class="num">14</td>
+<td class="num">55</td>
+<td class="num">69</td>
+</tr>
+<tr>
+<td>PKB Penyelia</td>
+<td class="num">25</td>
+<td class="num">32</td>
+<td class="num">57</td>
+</tr>
+<tr>
+<td>PKB Mahir</td>
+<td class="num">8</td>
+<td class="num">34</td>
+<td class="num">42</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td class="num"><strong>146</strong></td>
+<td class="num"><strong>594</strong></td>
+<td class="num"><strong>740</strong></td>
+</tr>
+</tbody></table></div>
+<p>Cara membaca: batang yang lebih panjang menunjukkan jumlah formasi lebih banyak; bagian abu-abu menunjukkan BUP yang sudah lewat atau terjadi hingga 2026 dan perlu konfirmasi. BUP mengikuti jenjang: Ahli Madya 60 tahun, Ahli Utama 65 tahun, dan jenjang lainnya 58 tahun. Total 740 mencakup 4 formasi yang perlu verifikasi; simulasi memakai 736 formasi dari 1.007 kecamatan analisis. Di bawah grafik, legenda menampilkan total <code>Hingga 2026 · 146</code> dan <code>2027–2031 · 594</code>, serta keterangan <code>[wilayah] · 740 formasi kosong karena pensiun hingga 2031</code>. Bila satu kecamatan dipilih dan memiliki petugas lintas kecamatan, muncul catatan bahwa rekap kabupaten menghitung setiap petugas satu kali.</p>
+<h3>4.3 Panel Pelatihan dan perlengkapan petugas</h3>
+<figure><img src="interpretasi-fig/03-pengaman-alat.png" alt="Gambar 20. Tabel Pelatihan dan perlengkapan petugas: enam indikator tentang KIP/Konseling, kolom pelatihan kosong, sepeda motor, dan Android dengan Jumlah, Total petugas, serta Persentase."><figcaption>Gambar 20. Tabel Pelatihan dan perlengkapan petugas: enam indikator tentang KIP/Konseling, kolom pelatihan kosong, sepeda motor, dan Android dengan Jumlah, Total petugas, serta Persentase.</figcaption></figure>
+<p>Tabel memuat enam indikator dari kolom pelatihan dan perlengkapan pada K/0 23 Desember 2026. Nilai bawaan seluruh Sulawesi (5.430 petugas, 1.645 Non-ASN):</p>
+<div class="table-wrap"><table>
+<thead><tr>
+<th>Indikator</th>
+<th class="num">Jumlah</th>
+<th class="num">Total petugas</th>
+<th class="num">Persentase</th>
+</tr></thead><tbody>
+<tr>
+<td>KIP/Konseling belum tercatat</td>
+<td class="num">3.772</td>
+<td class="num">5.430</td>
+<td class="num">69,5%</td>
+</tr>
+<tr>
+<td>Kolom pelatihan kosong</td>
+<td class="num">1.315</td>
+<td class="num">5.430</td>
+<td class="num">24,2%</td>
+</tr>
+<tr>
+<td>Sepeda motor · Non-ASN</td>
+<td class="num">157</td>
+<td class="num">1.645</td>
+<td class="num">9,5%</td>
+</tr>
+<tr>
+<td>Android · Non-ASN</td>
+<td class="num">45</td>
+<td class="num">1.645</td>
+<td class="num">2,7%</td>
+</tr>
+<tr>
+<td>Sepeda motor · seluruh petugas</td>
+<td class="num">2.110</td>
+<td class="num">5.430</td>
+<td class="num">38,9%</td>
+</tr>
+<tr>
+<td>Android · seluruh petugas</td>
+<td class="num">1.275</td>
+<td class="num">5.430</td>
+<td class="num">23,5%</td>
+</tr>
+</tbody></table></div>
+<p>Cara membaca: <code>Persentase</code> adalah <code>Jumlah / Total petugas × 100%</code>. <code>KIP/Konseling belum tercatat</code> berarti kolom Pelatihan Teknis tidak memuat KIP/Konseling; ini tidak membuktikan petugas belum pernah mengikuti pelatihan karena kolom bisa kosong atau ditulis dengan istilah lain. <code>Kolom pelatihan kosong</code> menghitung kolom yang benar-benar kosong. Baris sepeda motor dan Android untuk Non-ASN memakai penyebut 1.645; baris seluruh petugas memakai 5.430. Bila wilayah terpilih tidak memiliki Non-ASN, persentase Non-ASN ditampilkan <code>—</code> dengan catatan penyebut nol. Sumber: <code>profil</code> pada <code>konteks.rds</code> yang dibentuk dari <code>basis.rds</code> dan kolom <code>Android</code> pada berkas K/0.</p>
+<h3>4.4 Panel Data yang perlu verifikasi</h3>
+<figure><img src="interpretasi-fig/03-pengaman-cek.png" alt="Gambar 21. Tabel Data yang perlu verifikasi: lima temuan verifikasi kualitas data beserta jumlah dan satuannya."><figcaption>Gambar 21. Tabel Data yang perlu verifikasi: lima temuan verifikasi kualitas data beserta jumlah dan satuannya.</figcaption></figure>
+<p>Tabel ini merangkum antrean verifikasi kualitas data:</p>
+<div class="table-wrap"><table>
+<thead><tr>
+<th>Temuan</th>
+<th class="num">Jumlah</th>
+<th>Satuan</th>
+</tr></thead><tbody>
+<tr>
+<td>BUP hingga 2026</td>
+<td class="num">146</td>
+<td>ASN</td>
+</tr>
+<tr>
+<td>Penugasan lintas kecamatan</td>
+<td class="num">7</td>
+<td>petugas</td>
+</tr>
+<tr>
+<td>Belum ada catatan petugas di K/0</td>
+<td class="num">6</td>
+<td>kecamatan</td>
+</tr>
+<tr>
+<td>Desa yang belum terhubung ke catatan pembinaan</td>
+<td class="num">623</td>
+<td>desa</td>
+</tr>
+<tr>
+<td>Data penugasan desa belum lengkap</td>
+<td class="num">197</td>
+<td>kecamatan</td>
+</tr>
+</tbody></table></div>
+<p>Cara membaca: satu kasus dapat masuk lebih dari satu kategori, jadi jumlah kolom tidak selalu saling eksklusif. <code>BUP hingga 2026</code> adalah 146 formasi yang perlu dikonfirmasi karena sudah melewati atau mencapai BUP pada gelombang pertama. <code>Penugasan lintas kecamatan</code> adalah 7 petugas yang tercatat di lebih dari satu kecamatan. <code>Belum ada catatan petugas di K/0</code> adalah 6 kecamatan tanpa record petugas; <code>Desa yang belum terhubung</code> adalah 623 nama desa yang belum tertaut ke catatan pembinaan; <code>Data penugasan desa belum lengkap</code> adalah 197 kecamatan yang memiliki desa belum tertaut atau nama ambigu. Catatan sumber: <code>Sulawesi · SIGA K/0 · 23 Desember 2026</code>; verifikasi status ASN, kontrak PPPK, dan BUP dilakukan melalui SIASN.</p>
+<h2>5. Menu Layanan dan Data</h2>
+<p>Menu ini menggabungkan empat kartu layanan, Peta Jabatan dan CPNS, domisili, kategori CPNS, capaian KB menurut domisili, dan grafik KB baru menurut beban petugas. Sebagian data mengikuti filter hingga kecamatan; beberapa tabel hanya tersedia sampai provinsi karena sumbernya memang tingkat provinsi.</p>
+<h3>5.1 Empat kartu layanan</h3>
+<figure><img src="interpretasi-fig/04-analisis-angka.png" alt="Gambar 22. Empat kartu layanan Layanan dan Data: pasangan usia subur, penggunaan KB modern, KB baru, dan KB pascapersalinan."><figcaption>Gambar 22. Empat kartu layanan Layanan dan Data: pasangan usia subur, penggunaan KB modern, KB baru, dan KB pascapersalinan.</figcaption></figure>
+<div class="table-wrap"><table>
+<thead><tr>
+<th>Kartu</th>
+<th class="num">Nilai bawaan</th>
+<th>Subjudul</th>
+<th>Arti dan sumber</th>
+</tr></thead><tbody>
+<tr>
+<td>Pasangan usia subur (PUS)</td>
+<td class="num">2.788.194</td>
+<td>1.026 kecamatan · Nov 2026</td>
+<td>Jumlah PUS seluruh kecamatan. Sumber <code>kecamatan.rds</code> kolom <code>pus</code>.</td>
+</tr>
+<tr>
+<td>Penggunaan KB modern</td>
+<td class="num">66,45%</td>
+<td>dari PUS · Nov 2026</td>
+<td><code>sum(modern) / sum(pus) × 100</code>; 1.852.754 modern dari 2.788.194 PUS. Sumber kolom <code>modern</code>.</td>
+</tr>
+<tr>
+<td>KB baru</td>
+<td class="num">426.185</td>
+<td>fasilitas kesehatan · Jan–Nov 2026</td>
+<td>Jumlah peserta KB baru menurut lokasi fasilitas kesehatan. Nilai nol tidak membuktikan tidak ada layanan. Sumber kolom <code>baru</code>.</td>
+</tr>
+<tr>
+<td>KB pascapersalinan</td>
+<td class="num">206.544</td>
+<td>fasilitas kesehatan · Jan–Nov 2026</td>
+<td>Jumlah KB pascapersalinan menurut lokasi fasilitas kesehatan. Rujukan rumah sakit dapat melintasi wilayah asal peserta. Sumber kolom <code>kbpp</code>.</td>
+</tr>
+</tbody></table></div>
+<h3>5.2 Tabel Peta Jabatan dan CPNS 2026</h3>
+<figure><img src="interpretasi-fig/04-analisis-formasi.png" alt="Gambar 23. Tabel Peta Jabatan dan CPNS 2026 per provinsi dengan baris Total Sulawesi serta catatan bahwa CPNS belum diperhitungkan sebagai pengurang."><figcaption>Gambar 23. Tabel Peta Jabatan dan CPNS 2026 per provinsi dengan baris Total Sulawesi serta catatan bahwa CPNS belum diperhitungkan sebagai pengurang.</figcaption></figure>
+<p>Tabel membandingkan formasi terisi dan kebutuhan menurut Peta Jabatan 2026 dengan formasi CPNS 2026 untuk jabatan PKB/PLKB. Nilai bawaan:</p>
+<div class="table-wrap"><table>
+<thead><tr>
+<th>Provinsi</th>
+<th class="num">Terisi</th>
+<th class="num">Kebutuhan</th>
+<th class="num">Kekurangan menurut Peta Jabatan</th>
+<th class="num">CPNS PKB/PLKB</th>
+</tr></thead><tbody>
+<tr>
+<td>Gorontalo</td>
+<td class="num">185</td>
+<td class="num">422</td>
+<td class="num">237</td>
+<td class="num">14</td>
+</tr>
+<tr>
+<td>Sulawesi Barat</td>
+<td class="num">411</td>
+<td class="num">648</td>
+<td class="num">237</td>
+<td class="num">0</td>
+</tr>
+<tr>
+<td>Sulawesi Selatan</td>
+<td class="num">1.364</td>
+<td class="num">2.190</td>
+<td class="num">826</td>
+<td class="num">0</td>
+</tr>
+<tr>
+<td>Sulawesi Tengah</td>
+<td class="num">496</td>
+<td class="num">1.163</td>
+<td class="num">667</td>
+<td class="num">14</td>
+</tr>
+<tr>
+<td>Sulawesi Tenggara</td>
+<td class="num">666</td>
+<td class="num">909</td>
+<td class="num">243</td>
+<td class="num">0</td>
+</tr>
+<tr>
+<td>Sulawesi Utara</td>
+<td class="num">220</td>
+<td class="num">598</td>
+<td class="num">378</td>
+<td class="num">70</td>
+</tr>
+<tr>
+<td><strong>Total Sulawesi</strong></td>
+<td class="num"><strong>3.342</strong></td>
+<td class="num"><strong>5.930</strong></td>
+<td class="num"><strong>2.588</strong></td>
+<td class="num"><strong>98</strong></td>
+</tr>
+</tbody></table></div>
+<p>Cara membaca: <code>Terisi</code> adalah jabatan terisi menurut Peta Jabatan 2026 (203/KEP/B2/2026); <code>Kebutuhan</code> adalah kebutuhan jabatan; <code>Kekurangan menurut Peta Jabatan</code> adalah <code>Kebutuhan - Terisi</code>; <code>CPNS PKB/PLKB</code> adalah formasi CPNS 2026 yang termasuk jabatan PKB/PLKB menurut lokasi provinsi/unit kerja pada SSCASN per 28 Desember 2026. Sumber: <code>tabel/cpns2026_sulawesi.csv</code> dan <code>data_olah/cpns2026/spf_kemendukbangga_2026.csv</code>. Tabel menampilkan baris total bila lebih dari satu provinsi. Catatan penting: angka Peta Jabatan belum direkonsiliasi dengan 3.773 ASN pada K/0, dan formasi CPNS 2026 belum diperhitungkan sebagai pengurang kekurangan Peta Jabatan. Karena itu angka 2.588 tidak sama dengan sisa kekurangan simulasi 715; keduanya memiliki sumber dan definisi berbeda.</p>
+<h3>5.3 Grafik Domisili dan wilayah tugas</h3>
+<figure><img src="interpretasi-fig/04-analisis-domisili.png" alt="Gambar 24. Grafik Domisili dan wilayah tugas: lima kelas kesesuaian alamat K/0 dengan wilayah tugas dan persentasenya, disertai keterangan cakupan 5.390 petugas."><figcaption>Gambar 24. Grafik Domisili dan wilayah tugas: lima kelas kesesuaian alamat K/0 dengan wilayah tugas dan persentasenya, disertai keterangan cakupan 5.390 petugas.</figcaption></figure>
+<p>Grafik batang horizontal menampilkan persentase petugas menurut kesesuaian alamat K/0 dengan wilayah tugasnya. Lima kelas dan nilai bawaan (5.390 petugas di 1.007 kecamatan analisis):</p>
+<div class="table-wrap"><table>
+<thead><tr>
+<th>Kelas</th>
+<th class="num">Jumlah petugas</th>
+<th class="num">Persentase</th>
+</tr></thead><tbody>
+<tr>
+<td>Desa binaan (alamat di desa binaan)</td>
+<td class="num">1.714</td>
+<td class="num">31,8%</td>
+</tr>
+<tr>
+<td>Beda desa, satu kecamatan</td>
+<td class="num">1.553</td>
+<td class="num">28,8%</td>
+</tr>
+<tr>
+<td>Beda kecamatan, satu kabupaten/kota</td>
+<td class="num">1.646</td>
+<td class="num">30,5%</td>
+</tr>
+<tr>
+<td>Beda kabupaten/kota</td>
+<td class="num">456</td>
+<td class="num">8,5%</td>
+</tr>
+<tr>
+<td>Beda provinsi</td>
+<td class="num">21</td>
+<td class="num">0,4%</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td class="num"><strong>5.390</strong></td>
+<td class="num"><strong>100,0%</strong></td>
+</tr>
+</tbody></table></div>
+<p>Cara membaca: makin ke kanan batangnya, makin tinggi persentase petugas pada kelas itu. 60,6% petugas bekerja di kecamatan yang sama dengan alamatnya (desa binaan + beda desa satu kecamatan), 91,1% di kabupaten/kota yang sama, dan 99,6% di provinsi yang sama. Keterangan di bawah grafik berbunyi <code>Sulawesi · 5.390 petugas · 1.007 kecamatan · K/0 Desember 2026</code> pada bawaan; bila filter dipilih, angka mengikuti wilayah dan bila wilayah tidak tercakup muncul keterangan <code>Wilayah tidak tercakup dalam analisis domisili K/0 Desember 2026</code>. Sumber: <code>tabel/domisili_kelas_kecamatan.csv</code> dan <code>domisili_sebaran.csv</code> yang dibuat <code>skrip/03_domisili.R</code> dari alamat K/0 dan wilayah binaan. Alamat adalah proksi domisili, bukan bukti perjalanan harian.</p>
+<h3>5.4 Tabel Formasi CPNS menurut kategori</h3>
+<figure><img src="interpretasi-fig/04-analisis-cpns.png" alt="Gambar 25. Tabel Formasi CPNS menurut kategori: jabatan PKB/PLKB dan jabatan lain dengan kolom Umum, Disabilitas, Lulusan terbaik, Papua, serta Total."><figcaption>Gambar 25. Tabel Formasi CPNS menurut kategori: jabatan PKB/PLKB dan jabatan lain dengan kolom Umum, Disabilitas, Lulusan terbaik, Papua, serta Total.</figcaption></figure>
+<p>Tabel ini merinci 121 formasi CPNS 2026 di Sulawesi menurut jabatan dan jenis formasi. Nilai bawaan:</p>
+<div class="table-wrap"><table>
+<thead><tr>
+<th>Jabatan</th>
+<th class="num">Umum</th>
+<th class="num">Disabilitas</th>
+<th class="num">Lulusan terbaik</th>
+<th class="num">Papua</th>
+<th class="num">Total</th>
+</tr></thead><tbody>
+<tr>
+<td>PKB Ahli Pertama</td>
+<td class="num">46</td>
+<td class="num">0</td>
+<td class="num">5</td>
+<td class="num">0</td>
+<td class="num">51</td>
+</tr>
+<tr>
+<td>PLKB Terampil</td>
+<td class="num">47</td>
+<td class="num">0</td>
+<td class="num">0</td>
+<td class="num">0</td>
+<td class="num">47</td>
+</tr>
+<tr>
+<td><strong>Total PKB/PLKB</strong></td>
+<td class="num"><strong>93</strong></td>
+<td class="num"><strong>0</strong></td>
+<td class="num"><strong>5</strong></td>
+<td class="num"><strong>0</strong></td>
+<td class="num"><strong>98</strong></td>
+</tr>
+<tr>
+<td>Jabatan lain (non-PKB/PLKB)</td>
+<td class="num">22</td>
+<td class="num">1</td>
+<td class="num">0</td>
+<td class="num">0</td>
+<td class="num">23</td>
+</tr>
+<tr>
+<td><strong>Total CPNS 2026</strong></td>
+<td class="num"><strong>115</strong></td>
+<td class="num"><strong>1</strong></td>
+<td class="num"><strong>5</strong></td>
+<td class="num"><strong>0</strong></td>
+<td class="num"><strong>121</strong></td>
+</tr>
+</tbody></table></div>
+<p>Cara membaca: setiap sel adalah jumlah formasi; baris <code>Total PKB/PLKB</code> menjumlahkan dua jabatan utama; baris <code>Total CPNS 2026</code> mencakup jabatan lain. Sumber: SSCASN Kemendukbangga/BKKBN per 28 Desember 2026 di <code>data_olah/cpns2026/spf_kemendukbangga_2026.csv</code>; pengelompokan dilakukan <code>skrip/08_siapkan_data_shiny.R</code>. Lokasi SSCASN baru tersedia hingga provinsi/unit kerja, sehingga bila filter kabupaten/kota atau kecamatan dipilih, tabel tetap menampilkan cakupan provinsi dan memberi catatan bahwa rincian kabupaten/kota dan kecamatan belum tersedia. Angka 98 formasi PKB/PLKB Sulawesi juga tampil di tabel Peta Jabatan.</p>
+<h3>5.5 Panel Domisili dan capaian KB</h3>
+<figure style="max-width:86%"><img src="interpretasi-fig/04-analisis-capaian.png" alt="Gambar 26. Panel Domisili dan capaian KB dengan tabel ringkasan wilayah dan bagian Model hubungan domisili dan capaian KB yang sudah dibuka."><figcaption>Gambar 26. Panel Domisili dan capaian KB dengan tabel ringkasan wilayah dan bagian Model hubungan domisili dan capaian KB yang sudah dibuka.</figcaption></figure>
+<p>Bagian pertama panel adalah ringkasan wilayah untuk kecamatan yang tercakup analisis domisili (1.007 dari 1.026 kecamatan pada bawaan). Nilai bawaan dihitung dari rata-rata terboboti PUS:</p>
+<div class="table-wrap"><table>
+<thead><tr>
+<th>Indikator</th>
+<th class="num">Nilai</th>
+<th>Rumus / sumber</th>
+</tr></thead><tbody>
+<tr>
+<td>ASN beralamat di kecamatan tugas</td>
+<td class="num">55,78%</td>
+<td><code>sum(local_asn × asn) / sum(asn) × 100</code> dari 1.007 kecamatan</td>
+</tr>
+<tr>
+<td>KB baru per 1.000 PUS</td>
+<td class="num">153,44</td>
+<td><code>weighted.mean(kb, pus)</code>; <code>kb</code> = 1.000 × KB baru / PUS per kecamatan</td>
+</tr>
+<tr>
+<td>Penggunaan KB modern</td>
+<td class="num">66,47%</td>
+<td><code>weighted.mean(mc, pus)</code>; <code>mc</code> = 100 × modern / PUS</td>
+</tr>
+<tr>
+<td>Kebutuhan KB yang belum terpenuhi</td>
+<td class="num">5,41%</td>
+<td><code>weighted.mean(un, pus)</code>; <code>un</code> = 100 × unmet / PUS</td>
+</tr>
+<tr>
+<td>KB pascapersalinan di luar rumah sakit per 1.000 PUS</td>
+<td class="num">64,39</td>
+<td><code>weighted.mean(ppn, pus)</code>; <code>ppn</code> = 1.000 × (KB pascapersalinan − KB pascapersalinan RS) / PUS</td>
+</tr>
+</tbody></table></div>
+<p>Perbedaan kecil dengan kartu atas wajar: kartu atas memakai seluruh 1.026 kecamatan, sedangkan ringkasan ini memakai 1.007 kecamatan yang masuk analisis domisili. Keterangan batas: <code>Cakupan ringkasan wilayah · 1.007 dari 1.026 kecamatan terpilih dengan analisis domisili.</code> Bila wilayah tidak masuk cakupan, panel menampilkan pesan bahwa wilayah tidak tercakup.</p>
+<p>Bagian yang dapat dibuka <strong>Model hubungan domisili dan capaian KB · Sulawesi</strong> berisi tabel regresi OLS dengan efek tetap kabupaten/kota dan galat baku klaster kabupaten/kota (858 kecamatan dengan minimal dua ASN; 80 klaster kabupaten/kota). Koefisien menunjukkan perubahan capaian untuk kenaikan 10 poin persentase ASN yang beralamat di kecamatan tugas:</p>
+<div class="table-wrap"><table>
+<thead><tr>
+<th>Indikator</th>
+<th class="num">Koefisien per +10 poin</th>
+<th>IK 95%</th>
+</tr></thead><tbody>
+<tr>
+<td>KB baru per 1.000 PUS</td>
+<td class="num">−1,85</td>
+<td>−3,31 s.d. −0,39</td>
+</tr>
+<tr>
+<td>Penggunaan KB modern</td>
+<td class="num">−0,07</td>
+<td>−0,19 s.d. 0,04</td>
+</tr>
+<tr>
+<td>Kebutuhan KB yang belum terpenuhi</td>
+<td class="num">0,03</td>
+<td>−0,02 s.d. 0,08</td>
+</tr>
+<tr>
+<td>KB pascapersalinan di luar rumah sakit per 1.000 PUS</td>
+<td class="num">−0,37</td>
+<td>−1,34 s.d. 0,60</td>
+</tr>
+</tbody></table></div>
+<p>Cara membaca: untuk KB baru, koefisien negatif signifikan secara statistik (p=0,013 pada model sumber): kecamatan dengan persentase ASN yang beralamat di kecamatan tugas lebih tinggi cenderung memiliki KB baru lebih rendah 1,85 per 1.000 PUS per kenaikan 10 poin persentase. Untuk tiga indikator lain, interval kepercayaan mencakup nol sehingga hubungannya tidak dapat disimpulkan dari model ini. Ini adalah asosiasi antarkecamatan, bukan sebab-akibat, dan tidak dipakai untuk alokasi formasi. Sumber: <code>tabel/domisili_model.csv</code> dan <code>skrip/03_domisili.R</code>; variabel kontrol mencakup PUS, desa, fasilitas kesehatan, RS, persentase Non-ASN, beban ASN, serta nilai Januari untuk penggunaan KB modern/unmet.</p>
+<h3>5.6 Grafik KB baru menurut beban petugas</h3>
+<figure><img src="interpretasi-fig/04-analisis-beban.png" alt="Gambar 27. KB baru menurut beban petugas. Tujuh batang menunjukkan jumlah peserta KB baru per 1.000 PUS menurut jumlah desa/kelurahan per FTE."><figcaption>Gambar 27. KB baru menurut beban petugas. Tujuh batang menunjukkan jumlah peserta KB baru per 1.000 PUS menurut jumlah desa/kelurahan per FTE.</figcaption></figure>
+<p>Panel berjudul <strong>KB baru menurut beban petugas</strong> menampilkan tujuh kelompok desa/kelurahan per FTE dari olahan AGV. FTE berarti satu petugas penuh waktu; petugas yang membagi waktu di beberapa desa dihitung sesuai porsi tugasnya. Nilai bawaan (1.026 kecamatan):</p>
+<div class="table-wrap"><table>
+<thead><tr>
+<th>Kelompok desa per FTE</th>
+<th class="num">Jumlah kecamatan</th>
+<th class="num">KB baru Jan–Nov 2026</th>
+<th class="num">PUS Nov 2026</th>
+<th class="num">KB baru per 1.000 PUS</th>
+<th>Zona</th>
+</tr></thead><tbody>
+<tr>
+<td>Belum ada catatan petugas di K/0</td>
+<td class="num">6</td>
+<td class="num">557</td>
+<td class="num">7.099</td>
+<td class="num">78,5</td>
+<td>Kritis (merah)</td>
+</tr>
+<tr>
+<td>≤1 desa</td>
+<td class="num">168</td>
+<td class="num">84.554</td>
+<td class="num">554.503</td>
+<td class="num">152,5</td>
+<td>Jenuh (abu-abu)</td>
+</tr>
+<tr>
+<td>1–2 desa</td>
+<td class="num">340</td>
+<td class="num">176.788</td>
+<td class="num">1.067.293</td>
+<td class="num">165,6</td>
+<td>Optimal (hijau)</td>
+</tr>
+<tr>
+<td>2–3 desa</td>
+<td class="num">214</td>
+<td class="num">93.756</td>
+<td class="num">553.375</td>
+<td class="num">169,4</td>
+<td>Optimal (hijau)</td>
+</tr>
+<tr>
+<td>3–4 desa</td>
+<td class="num">100</td>
+<td class="num">29.195</td>
+<td class="num">222.136</td>
+<td class="num">131,4</td>
+<td>Kritis (merah)</td>
+</tr>
+<tr>
+<td>4–6 desa</td>
+<td class="num">76</td>
+<td class="num">17.618</td>
+<td class="num">152.325</td>
+<td class="num">115,7</td>
+<td>Kritis (merah)</td>
+</tr>
+<tr>
+<td>&gt;6 desa</td>
+<td class="num">122</td>
+<td class="num">23.717</td>
+<td class="num">231.463</td>
+<td class="num">102,5</td>
+<td>Kritis (merah)</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td class="num"><strong>1.026</strong></td>
+<td class="num"><strong>426.185</strong></td>
+<td class="num"><strong>2.788.194</strong></td>
+<td class="num"><strong>152,9</strong></td>
+<td>—</td>
+</tr>
+</tbody></table></div>
+<p>Semakin panjang batang, semakin banyak peserta KB baru per 1.000 PUS. Zona Optimal berwarna hijau, Jenuh abu-abu, dan Kritis merah. Label 1–2 desa berarti lebih dari 1 hingga 2 desa per FTE. Kelompok <strong>Belum ada catatan petugas di K/0</strong> berarti catatan petugas tidak tersedia dalam data yang digunakan. Keberadaan petugas di wilayah itu perlu verifikasi.</p>
+<p>Di seluruh Sulawesi, kelompok dengan beban lebih dari 6 desa per FTE mencatat 102,5 peserta KB baru per 1.000 PUS. Kelompok dengan beban lebih dari 2 hingga 3 desa per FTE mencatat 169,4. Angka kelompok pertama lebih rendah <strong>39,5%</strong>, dihitung dengan <code>(169,4 − 102,5) ÷ 169,4 × 100%</code>. Grafik mengikuti filter wilayah. Perbandingan 39,5% tetap mengacu pada seluruh Sulawesi.</p>
+<p>Analisis AGV menilai batas beban ketika penambahan petugas tidak lagi meningkatkan layanan. Di wilayah yang kekurangan petugas, tambahan 1 FTE per 1.000 PUS berkaitan dengan kenaikan KB baru sebesar 27,9 dan penggunaan metode kontrasepsi jangka panjang (MKJP) sebesar 2,1 poin (p=0,037). Untuk Sulawesi, analisis AGV menyarankan batas 3 desa dan 667–800 PUS per petugas serta tidak menambah formasi di 106 kecamatan yang sudah kelebihan petugas. Sumber data terdapat di <code>ide-03-komposisi-pkb (AGV)/output/tabel/11_master_kecamatan_analisis_nonpii.csv</code> dan <code>08_ambang_beban_desa_per_petugas_kecamatan.csv</code>, direkonsiliasi di <code>skrip/08_siapkan_data_shiny.R</code>. Angka layanan mengikuti lokasi fasilitas kesehatan.</p>
+<h2>6. Menu Non-ASN</h2>
+<p>Menu <strong>Non-ASN</strong> membandingkan capaian layanan menurut komposisi petugas, usia, pendidikan, dan pelatihan. Tabel wilayah juga menunjukkan desa yang hanya dibina Non-ASN. Data ini mendukung usulan prioritas PPPK dan tidak mengurangi kebutuhan formasi ASN.</p>
+<h3>6.1 Kartu indikator dan catatan</h3>
+<figure><img src="interpretasi-fig/05-nonasn-angka.png" alt="Gambar 28. Empat kartu indikator menu Non-ASN: jumlah Non-ASN, median usia, pendidikan D3 ke atas, dan KIP/Konseling beserta pembanding ASN."><figcaption>Gambar 28. Empat kartu indikator menu Non-ASN: jumlah Non-ASN, median usia, pendidikan D3 ke atas, dan KIP/Konseling beserta pembanding ASN.</figcaption></figure>
+<p>Empat kartu indikator pada pengaturan bawaan seluruh Sulawesi:</p>
+<div class="table-wrap"><table>
+<thead><tr>
+<th>Indikator</th>
+<th class="num">Non-ASN</th>
+<th>Pembanding ASN</th>
+</tr></thead><tbody>
+<tr>
+<td>Jumlah</td>
+<td class="num">1.645</td>
+<td>3.773 ASN (serta 12 petugas tanpa status)</td>
+</tr>
+<tr>
+<td>Median usia Non-ASN</td>
+<td class="num">34,1 tahun (n=1.582)</td>
+<td>43,6 tahun (n=3.764)</td>
+</tr>
+<tr>
+<td>Pendidikan D3 ke atas</td>
+<td class="num">60,5% (995 orang)</td>
+<td>74,6% (2.816 orang)</td>
+</tr>
+<tr>
+<td>KIP/Konseling</td>
+<td class="num">9,4% (154 orang)</td>
+<td>39,7% (1.499 orang)</td>
+</tr>
+</tbody></table></div>
+<p>Cara membaca: kartu mengikuti filter wilayah. Total 5.430 petugas K/0 mencakup 3.773 ASN, 1.645 Non-ASN, dan 12 catatan tanpa status; persentase Non-ASN dihitung terhadap seluruh 5.430 petugas. Usia dihitung pada 23 Desember 2026; usia di bawah 20 tahun dan tanggal lahir pengganti tahun 2007 yang berulang dikecualikan (63 Non-ASN dan 9 ASN). Aplikasi hanya menyimpan sebaran usia teragregasi; tanggal lahir tidak disimpan pada <code>konteks.rds</code>. Pendidikan D3 ke atas mencakup D3, D4/S1, dan S2; 995 dari 1.645 Non-ASN (60,5%) berada pada kelompok ini. KIP/Konseling adalah catatan pelatihan teknis pada K/0. Bila wilayah tidak memiliki catatan Non-ASN, kartu menampilkan <code>—</code> dengan keterangan.</p>
+<p>Kotak catatan di bawah kartu menyatakan: <strong>Non-ASN sebagai kandidat prioritas PPPK</strong>, yaitu 30,3% dari 5.430 petugas K/0 (1.645 orang), median usia 34,1 tahun, 60,5% berpendidikan D3 ke atas (995 orang), tetapi baru 9,4% yang tercatat KIP/Konseling. Bila cakupan TAPIS tersedia, kotak menyebutkan 364 desa yang hanya dibina Non-ASN (76.591 PUS pada Juni 2026). Kotak itu menegaskan bahwa <strong>angka ini bukan pengurang kebutuhan formasi ASN</strong>; data ditampilkan sebagai dasar usulan prioritas PPPK.</p>
+<h3>6.2 Capaian layanan menurut komposisi petugas</h3>
+<figure><img src="interpretasi-fig/05-nonasn-capaian.png" alt="Gambar 29. Panel Capaian layanan menurut komposisi petugas: perbandingan Non-ASN dominan dan ASN dominan untuk KB pascapersalinan, KB baru, peserta KB aktif, penggunaan KB modern, MKJP, dan kebutuhan KB yang belum terpenuhi."><figcaption>Gambar 29. Panel Capaian layanan menurut komposisi petugas: perbandingan Non-ASN dominan dan ASN dominan untuk KB pascapersalinan, KB baru, peserta KB aktif, penggunaan KB modern, MKJP, dan kebutuhan KB yang belum terpenuhi.</figcaption></figure>
+<p>Panel <strong>Capaian layanan menurut komposisi petugas</strong> membandingkan kecamatan berdasarkan komposisi FTE pada olahan AGV (1.026 kecamatan). Kecamatan dikelompokkan menjadi <strong>Non-ASN dominan</strong> bila FTE Non-ASN lebih besar daripada FTE ASN, <strong>ASN dominan</strong> bila FTE ASN lebih besar, dan <strong>seimbang</strong> bila sama besar; kelompok seimbang tidak disertakan dalam batang. Pada pengaturan bawaan terdapat 163 kecamatan Non-ASN dominan (FTE Non-ASN 1.096; FTE ASN 517,5), 783 kecamatan ASN dominan (FTE ASN 3.045,5; FTE Non-ASN 351), dan 80 kecamatan seimbang. FTE Non-ASN olahan AGV berjumlah 1.657 karena mencakup 12 PLKB tanpa label status.</p>
+<div class="table-wrap"><table>
+<thead><tr>
+<th>Indikator</th>
+<th class="num">Non-ASN dominan</th>
+<th class="num">ASN dominan</th>
+</tr></thead><tbody>
+<tr>
+<td>KB pascapersalinan per 1.000 PUS</td>
+<td class="num">75,3</td>
+<td class="num">73,4</td>
+</tr>
+<tr>
+<td>KB baru per 1.000 PUS</td>
+<td class="num">137,3</td>
+<td class="num">155,9</td>
+</tr>
+<tr>
+<td>Peserta KB aktif per 100 PUS</td>
+<td class="num">65,0</td>
+<td class="num">67,1</td>
+</tr>
+<tr>
+<td>Penggunaan KB modern</td>
+<td class="num">64,8%</td>
+<td class="num">66,7%</td>
+</tr>
+<tr>
+<td>MKJP per 100 PUS</td>
+<td class="num">17,7</td>
+<td class="num">20,6</td>
+</tr>
+<tr>
+<td>Kebutuhan KB yang belum terpenuhi</td>
+<td class="num">5,6%</td>
+<td class="num">5,4%</td>
+</tr>
+</tbody></table></div>
+<p>Cara membaca: semua indikator berbobot PUS dan dihitung dari jumlah pada wilayah filter: <code>KB pascapersalinan per 1.000 PUS = 1.000 × ΣKB pascapersalinan / ΣPUS</code>; <code>KB baru per 1.000 PUS = 1.000 × ΣKB baru / ΣPUS</code>; <code>Peserta KB aktif per 100 PUS = 100 × ΣPA / ΣPUS</code>; <code>penggunaan KB modern = 100 × ΣPA Modern / ΣPUS</code>; <code>MKJP per 100 PUS = 100 × ΣMKJP / ΣPUS</code>; <code>Kebutuhan KB yang belum terpenuhi = 100 × ΣUnmet / ΣPUS</code>. Panjang batang setiap indikator diskalakan terhadap nilai terbesar pasangannya, sehingga perbandingan antarbaris tidak memakai satu sumbu absolut. Nilai bawaan seluruh Sulawesi menunjukkan perbedaan kecil: KB pascapersalinan sedikit lebih tinggi pada kecamatan Non-ASN dominan, sedangkan KB baru, peserta KB aktif, penggunaan KB modern, dan MKJP lebih rendah serta kebutuhan KB yang belum terpenuhi sedikit lebih tinggi. Capaian layanan dicatat menurut lokasi fasilitas kesehatan dan merupakan agregat kecamatan/fasilitas kesehatan, <strong>bukan kinerja per petugas dan tidak menunjukkan sebab-akibat</strong>; perbedaan juga dapat dipengaruhi fasilitas, beban kerja, dan provinsi. Regresi AGV pada 1.007 kecamatan tidak menemukan hubungan signifikan proporsi FTE Non-ASN dengan penggunaan KB modern (p=0,434), KB pascapersalinan (p=0,564), maupun kebutuhan KB yang belum terpenuhi (p=0,678), tetapi menemukan asosiasi negatif dengan perubahan penggunaan KB modern Januari–November (p=0,013) dan KB baru (p=0,060). Sumber: <code>11_master_kecamatan_analisis_nonpii.csv</code> yang diringkas menjadi <code>capaian_kec</code> pada <code>konteks.rds</code>.</p>
+<h3>6.3 Usia petugas Non-ASN dan ASN</h3>
+<figure><img src="interpretasi-fig/05-nonasn-usia.png" alt="Gambar 30. Panel Usia petugas: sebaran persentase lima kelompok usia Non-ASN dan ASN."><figcaption>Gambar 30. Panel Usia petugas: sebaran persentase lima kelompok usia Non-ASN dan ASN.</figcaption></figure>
+<p>Panel <strong>Usia petugas Non-ASN dan ASN</strong> menampilkan persentase petugas dalam lima kelompok usia pada filter wilayah. Nilai bawaan seluruh Sulawesi:</p>
+<div class="table-wrap"><table>
+<thead><tr>
+<th>Kelompok usia</th>
+<th class="num">Non-ASN</th>
+<th class="num">ASN</th>
+</tr></thead><tbody>
+<tr>
+<td>&lt;25 tahun</td>
+<td class="num">5,9% (93)</td>
+<td class="num">0,3% (10)</td>
+</tr>
+<tr>
+<td>25–34 tahun</td>
+<td class="num">48,7% (771)</td>
+<td class="num">20,3% (763)</td>
+</tr>
+<tr>
+<td>35–44 tahun</td>
+<td class="num">32,6% (515)</td>
+<td class="num">35,3% (1.329)</td>
+</tr>
+<tr>
+<td>45–54 tahun</td>
+<td class="num">10,5% (166)</td>
+<td class="num">30,2% (1.135)</td>
+</tr>
+<tr>
+<td>55 tahun ke atas</td>
+<td class="num">2,3% (37)</td>
+<td class="num">14,0% (527)</td>
+</tr>
+</tbody></table></div>
+<p>Cara membaca: usia dihitung per 23 Desember 2026 dari tanggal lahir K/0. Usia di bawah 20 tahun dan tanggal lahir pengganti tahun 2007 yang berulang dikecualikan (63 Non-ASN dan 9 ASN), sehingga dasar persentase adalah 1.582 Non-ASN dan 3.764 ASN. Median usia Non-ASN 34,1 tahun (kuartil 29,6–39,6) dibanding ASN 43,6 tahun (36,2–51,1); persentase petugas di bawah 35 tahun 54,6% berbanding 20,5%. Usia disimpan sebagai sebaran teragregasi per wilayah dan status pada <code>sdm_usia</code>; tanggal lahir tidak disimpan.</p>
+<h3>6.4 Pendidikan dan pelatihan Non-ASN dan ASN</h3>
+<figure><img src="interpretasi-fig/05-nonasn-keahlian.png" alt="Gambar 31. Panel Pendidikan dan pelatihan Non-ASN dan ASN: perbandingan pendidikan D3 ke atas, program studi kesehatan, KIP/Konseling, pelatihan fungsional, dan KIE."><figcaption>Gambar 31. Panel Pendidikan dan pelatihan Non-ASN dan ASN: perbandingan pendidikan D3 ke atas, program studi kesehatan, KIP/Konseling, pelatihan fungsional, dan KIE.</figcaption></figure>
+<p>Panel <strong>Pendidikan dan pelatihan Non-ASN dan ASN</strong> membandingkan lima indikator pendidikan dan pelatihan sebagai persentase terhadap seluruh Non-ASN atau ASN pada filter wilayah. Nilai bawaan seluruh Sulawesi:</p>
+<div class="table-wrap"><table>
+<thead><tr>
+<th>Indikator</th>
+<th class="num">Non-ASN</th>
+<th class="num">ASN</th>
+</tr></thead><tbody>
+<tr>
+<td>Pendidikan D3 ke atas</td>
+<td class="num">60,5% (995)</td>
+<td class="num">74,6% (2.816)</td>
+</tr>
+<tr>
+<td>Program studi kesehatan</td>
+<td class="num">17,3% (285)</td>
+<td class="num">23,3% (878)</td>
+</tr>
+<tr>
+<td>KIP/Konseling</td>
+<td class="num">9,4% (154)</td>
+<td class="num">39,7% (1.499)</td>
+</tr>
+<tr>
+<td>Pelatihan fungsional</td>
+<td class="num">22,5% (370)</td>
+<td class="num">74,4% (2.806)</td>
+</tr>
+<tr>
+<td>KIE</td>
+<td class="num">18,4% (302)</td>
+<td class="num">48,8% (1.842)</td>
+</tr>
+</tbody></table></div>
+<p>Cara membaca: pendidikan D3 ke atas mencakup D3, D4/S1, dan S2. Program studi kesehatan mencakup Bidan, Perawat, dan Kesehatan Masyarakat. Pelatihan fungsional berarti kolom Pelatihan Fungsional K/0 terisi; KIP/Konseling dan KIE berasal dari kolom Pelatihan Teknis. Rata-rata desa binaan Non-ASN 1,3 berbanding 2,5 pada ASN. Non-ASN lebih muda dan sebagian besar berpendidikan D3 ke atas, tetapi pangsa pelatihan teknis, pelatihan fungsional, dan program studi kesehatan lebih rendah daripada ASN; ini menjadi dasar kebutuhan pelatihan dan seleksi PPPK, bukan pengurang formasi ASN. Sumber: <code>sdm</code> dan <code>sdm_usia</code> pada <code>konteks.rds</code> yang dibentuk dari K/0.</p>
+<h3>6.5 Non-ASN menurut wilayah</h3>
+<figure><img src="interpretasi-fig/05-nonasn-tabel.png" alt="Gambar 32. Tabel Non-ASN menurut wilayah tingkat provinsi: kolom Wilayah, Non-ASN, Total petugas, Persentase Non-ASN, Desa yang hanya dibina Non-ASN, PUS di desa tersebut, Sepeda motor Non-ASN, dan Android Non-ASN, dengan kotak Cari."><figcaption>Gambar 32. Tabel Non-ASN menurut wilayah tingkat provinsi: kolom Wilayah, Non-ASN, Total petugas, Persentase Non-ASN, Desa yang hanya dibina Non-ASN, PUS di desa tersebut, Sepeda motor Non-ASN, dan Android Non-ASN, dengan kotak Cari.</figcaption></figure>
+<p>Panel <strong>Non-ASN menurut wilayah</strong> memiliki pilihan <strong>Tingkat wilayah</strong> di kanan atas panel: <strong>Provinsi</strong> (bawaan), <strong>Kabupaten/kota</strong>, dan <strong>Kecamatan</strong>. Kolom yang ditampilkan: <code>Wilayah</code>, <code>Non-ASN</code>, <code>Total petugas</code>, <code>Persentase Non-ASN</code>, <code>Desa yang hanya dibina Non-ASN</code>, <code>PUS di desa tersebut</code>, <code>Sepeda motor Non-ASN</code>, dan <code>Android Non-ASN</code>. Baris diurutkan dari Non-ASN terbanyak; tabel dapat dicari, diurutkan dengan klik judul kolom, dan dipaginasi bila lebih dari 10 baris. Nilai bawaan tingkat provinsi:</p>
+<div class="table-wrap"><table>
+<thead><tr>
+<th>Wilayah</th>
+<th class="num">Non-ASN</th>
+<th class="num">Total petugas</th>
+<th class="num">Persentase Non-ASN</th>
+<th class="num">Desa yang hanya dibina Non-ASN</th>
+<th class="num">PUS di desa tersebut</th>
+<th class="num">Sepeda motor Non-ASN</th>
+<th class="num">Android Non-ASN</th>
+</tr></thead><tbody>
+<tr>
+<td>Sulawesi Tenggara</td>
+<td class="num">839</td>
+<td class="num">1.646</td>
+<td class="num">51,0%</td>
+<td class="num">119</td>
+<td class="num">21.352</td>
+<td class="num">61</td>
+<td class="num">8</td>
+</tr>
+<tr>
+<td>Sulawesi Selatan</td>
+<td class="num">371</td>
+<td class="num">1.939</td>
+<td class="num">19,1%</td>
+<td class="num">36</td>
+<td class="num">15.420</td>
+<td class="num">53</td>
+<td class="num">27</td>
+</tr>
+<tr>
+<td>Sulawesi Tengah</td>
+<td class="num">334</td>
+<td class="num">913</td>
+<td class="num">36,6%</td>
+<td class="num">162</td>
+<td class="num">32.135</td>
+<td class="num">32</td>
+<td class="num">7</td>
+</tr>
+<tr>
+<td>Sulawesi Utara</td>
+<td class="num">85</td>
+<td class="num">324</td>
+<td class="num">26,2%</td>
+<td class="num">41</td>
+<td class="num">5.173</td>
+<td class="num">11</td>
+<td class="num">3</td>
+</tr>
+<tr>
+<td>Gorontalo</td>
+<td class="num">15</td>
+<td class="num">201</td>
+<td class="num">7,5%</td>
+<td class="num">4</td>
+<td class="num">1.111</td>
+<td class="num">0</td>
+<td class="num">0</td>
+</tr>
+<tr>
+<td>Sulawesi Barat</td>
+<td class="num">1</td>
+<td class="num">407</td>
+<td class="num">0,2%</td>
+<td class="num">2</td>
+<td class="num">1.400</td>
+<td class="num">0</td>
+<td class="num">0</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td class="num"><strong>1.645</strong></td>
+<td class="num"><strong>5.430</strong></td>
+<td class="num"><strong>30,3%</strong></td>
+<td class="num"><strong>364</strong></td>
+<td class="num"><strong>76.591</strong></td>
+<td class="num"><strong>157</strong></td>
+<td class="num"><strong>45</strong></td>
+</tr>
+</tbody></table></div>
+<p>Cara membaca: kolom Non-ASN, total petugas, sepeda motor, dan Android berasal dari K/0 23 Desember 2026; kolom desa yang hanya dibina Non-ASN dan PUS berasal dari cakupan 821 kecamatan Juni 2026. Tanda <code>—</code> berarti data penugasan desa belum tersedia untuk wilayah itu; sel 0 berarti wilayah tercakup data tetapi tidak memiliki desa atau petugas dengan kondisi tersebut. Tabel mengikuti filter wilayah dan Tingkat wilayah. Tabel tingkat kecamatan memuat 1.020 kecamatan K/0; petugas lintas kecamatan dapat dihitung pada lebih dari satu kecamatan binaan. Kartu dan grafik usia/pendidikan dan pelatihan memakai baris rekap kabupaten/provinsi tanpa penggandaan.</p>
+<div class="note">Batas tafsir: menu Non-ASN adalah data agregat wilayah untuk membandingkan capaian, usia, pendidikan, dan pelatihan serta dasar usulan prioritas PPPK. Perbandingan capaian bersifat deskriptif tingkat kecamatan dan bukan kinerja per petugas. Menu ini tidak menetapkan prioritas individu, tidak mengubah perhitungan formasi, dan bukan pengurang kebutuhan formasi ASN. Penetapan prioritas PPPK tetap memerlukan verifikasi status, masa kerja, kinerja, dan ketentuan pengadaan PPPK.</div>
+<h2>7. Sumber data, transformasi, dan reproduksi</h2>
+<h3>7.1 Sumber utama</h3>
+<div class="table-wrap"><table>
+<thead><tr>
+<th>Sumber</th>
+<th>Berkas / periode</th>
+<th>Dipakai untuk</th>
+</tr></thead><tbody>
+<tr>
+<td>SIGA K/0</td>
+<td>File K/0 23 Desember 2026; 5.430 catatan petugas: 3.773 ASN, 1.645 Non-ASN, 12 tanpa status</td>
+<td>Komposisi, ASN, Non-ASN, BUP, penugasan desa, pelatihan, perlengkapan, verifikasi</td>
+</tr>
+<tr>
+<td>Data layanan KB</td>
+<td>Januari–November 2026; 1.026 kecamatan</td>
+<td>PUS, KB modern, KB baru, KB pascapersalinan, unmet, fasilitas kesehatan</td>
+</tr>
+<tr>
+<td>TAPIS PKB</td>
+<td><code>04_kabupaten.csv</code>, <code>38_cakupan_821.csv</code></td>
+<td>Desa yang memerlukan petugas pengganti, cakupan pembinaan Non-ASN</td>
+</tr>
+<tr>
+<td>Olahan AGV</td>
+<td><code>11_master_kecamatan_analisis_nonpii.csv</code>, <code>08_ambang_beban_desa_per_petugas_kecamatan.csv</code></td>
+<td>Grafik KB baru menurut beban petugas, kotak kebijakan, dan capaian Non-ASN vs ASN</td>
+</tr>
+<tr>
+<td>SSCASN 2026</td>
+<td><code>data_olah/cpns2026/spf_kemendukbangga_2026.csv</code>, 28 Desember 2026</td>
+<td>Formasi CPNS per kategori dan provinsi</td>
+</tr>
+<tr>
+<td>Peta Jabatan 2026</td>
+<td>203/KEP/B2/2026</td>
+<td>Terisi, kebutuhan, kekurangan menurut Peta Jabatan</td>
+</tr>
+<tr>
+<td>Batas wilayah</td>
+<td><code>peta/sulawesi_kec_ringkas.geojson</code>, <code>sulawesi_prov.geojson</code> dari cahyadsn/wilayah_boundaries dan ardian28/GeoJson-Indonesia-38-Provinsi (MIT)</td>
+<td>Poligon peta luring</td>
+</tr>
+</tbody></table></div>
+<p>Data demografi dan kepegawaian mentah tetap di sisi server pada folder <code>data/</code>; dasbor hanya memuat agregat dan tidak menampilkan nama, NIP, NIK, atau tanggal lahir. Ekstrak PKB berasal dari SIGA; 18.028 record ber-NIP valid berasal dari 26.401 baris sumber, 18.030 ber-NIP terisi, 2 NIP tidak valid dikeluarkan, dan 8.371 baris tanpa NIP tidak ada di ekstrak. Karena itu ketiadaan record harus dibaca sebagai antrean verifikasi, bukan ketiadaan petugas.</p>
+<h3>7.2 Corak data yang dibaca dasbor</h3>
+<ul>
+<li><strong>1.026 kecamatan</strong> cocok dengan peta; <strong>1.007 kecamatan analisis</strong> memiliki data lengkap; <strong>19 kecamatan yang perlu verifikasi</strong> terdiri dari 6 tanpa catatan K/0 dan 13 dengan catatan lintas kecamatan.</li>
+<li><strong>3.747 ASN</strong> berada dalam 1.007 kecamatan analisis; 21 ASN tercatat pada 19 kecamatan yang perlu verifikasi sehingga total pada tabel kecamatan 3.768, sedangkan K/0 mencatat 3.773 ASN (selisih 5 berada di luar pencocokan wilayah).</li>
+<li><strong>5.430 petugas</strong> pada K/0 terdiri dari 3.773 ASN, 1.645 Non-ASN, dan 12 tanpa status; <strong>740 formasi kosong karena pensiun</strong> hingga 2031 mencakup 146 BUP hingga 2026 dan 594 BUP 2027–2031; <strong>736</strong> di antaranya berada dalam simulasi 1.007 kecamatan, dan <strong>4</strong> berstatus Perlu verifikasi.</li>
+<li><strong>Profil Non-ASN</strong> pada <code>konteks.rds</code> memuat 81 baris rekap kabupaten/kota dan 1.020 baris kecamatan (1.007 kecamatan analisis dan 13 kecamatan yang perlu verifikasi). Jumlah Non-ASN pada baris rekap provinsi dan kabupaten/kota adalah 1.645, dengan 157 sepeda motor dan 45 Android. Jumlah baris kecamatan dapat sedikit melebihi 1.645 karena petugas lintas kecamatan dihitung pada tiap kecamatan binaan. Data TAPIS Juni 2026 untuk 821 kecamatan mencatat 364 desa yang hanya dibina Non-ASN dengan 76.591 PUS pada 107 kecamatan.</li>
+<li><strong>Usia, pendidikan, dan pelatihan Non-ASN</strong> pada <code>konteks.rds</code>: <code>sdm</code> menyimpan hitungan pendidikan, program studi, pelatihan, pelatihan fungsional, sarana, dan rata-rata desa binaan menurut wilayah dan status (Non-ASN, ASN, Tanpa status); <code>sdm_usia</code> menyimpan sebaran usia bersih per 0,1 tahun. Tanggal lahir tidak disimpan. Jumlah valid usia 1.582 Non-ASN dan 3.764 ASN setelah 63 dan 9 catatan usia berusia di bawah 20 tahun/placeholder dikecualikan.</li>
+<li><strong>Capaian Non-ASN vs ASN</strong> pada <code>capaian_kec</code> memuat 1.026 kecamatan dengan PUS, PA, PA Modern, KB pascapersalinan, KB baru, unmet, MKJP, FTE ASN, dan FTE Non-ASN dari olahan AGV. Jumlah FTE Non-ASN 1.657 mencakup 12 PLKB tanpa label status; 163 kecamatan FTE Non-ASN dominan, 783 FTE ASN dominan, dan 80 seimbang. Indikator berbobot PUS dan hanya menggambarkan agregat kecamatan/fasilitas kesehatan.</li>
+<li><strong>Batas kapasitas desa/kelurahan</strong>: pada 1.250/3 ada 14 dari 1.007 kecamatan dengan kebutuhan ASN berdasarkan PUS yang melebihi jumlah desa/kelurahan (24 kecamatan pada 1.000/5); kebutuhan minimumnya dibatasi jumlah desa dan kecamatan tersebut menjadi prioritas pengisian. Contoh Biringkanaya: kebutuhan ASN berdasarkan PUS 22, kapasitas 11, kebutuhan minimum 11, kekurangan awal 1 (sebelumnya 12 tanpa batas kapasitas).</li>
+<li><strong>146 formasi</strong> pada 2027 berasal dari BUP hingga 2026; ini sebabnya 2027 memuat penurunan terbesar pada grafik tahunan.</li>
+<li><strong>19 kecamatan abu-abu</strong> tetap ditampilkan jumlah ASN dan BUP-nya, tetapi kolom hasil simulasi bernilai <code>—</code>. Dua kecamatan baru pada batas wilayah, Toili Jaya dan Sombori Kepulauan, belum tercakup di K/0.</li>
+<li><strong>9.951 dari 10.580 kode desa</strong> tertaut pasti ke catatan pembinaan; 623 desa belum tertaut dan 6 kode bernama ambigu; 197 kecamatan memiliki penugasan desa belum lengkap.</li>
+</ul>
+<h3>7.3 Alur pembuatan data dasbor</h3>
+<p>Skrip <code>skrip/08_siapkan_data_shiny.R</code> dijalankan dari folder <code>ide-04-komposisi pkb (final)</code> dan menulis tiga berkas RDS ke <code>dashboard-shiny/data/</code>:</p>
+<ul>
+<li><code>kecamatan.rds</code>: 1.026 baris data wilayah, termasuk <code>desa</code>, <code>pus</code>, <code>asn</code>, <code>k0</code>–<code>k31</code>, layanan, dan <code>verifikasi</code>.</li>
+<li><code>batas.rds</code>: geometri kecamatan dan provinsi untuk peta.</li>
+<li><code>konteks.rds</code>: data Desa dan Petugas, profil petugas K/0, profil usia, pendidikan, dan pelatihan (<code>sdm</code>, <code>sdm_usia</code>), capaian kecamatan (<code>capaian_kec</code>), desa yang hanya dibina Non-ASN, domisili, capaian, model, CPNS, kotak beban KB, dan ringkasan Peta Jabatan.</li>
+<li>Skrip memverifikasi jumlah baris, total ASN, total PUS, total KB baru, total KB pascapersalinan, total BUP, kecocokan kategori beban dengan tabel AGV, kecocokan agregat desa yang memerlukan petugas pengganti dengan tabel TAPIS, jumlah usia valid/anomali, serta total capaian kecamatan sebelum menyimpan.</li>
+</ul>
+<p>Pemeriksaan otomatis ada di <code>tests/uji_simulasi.R</code> (angka acuan, empat lingkup, lima tahun, variasi ambang, jalur, peta, BUP, konteks, dan lembar keputusan per formasi) dan <code>tests/uji_shiny.R</code> (reaktivitas lima menu, filter, pencarian, verifikasi, dan jumlah ASN/BUP). Perintah pembaruan data dan uji ada di <code>dashboard-shiny/README.md</code>.</p>
+<h2>8. Batas tafsir dan istilah</h2>
+<h3>8.1 Batas tafsir</h3>
+<ul>
+<li><strong>Bukan data pribadi</strong>: semua tampilan adalah agregat wilayah; CSV hanya berisi agregat. Jangan menyalin data mentah ke folder <code>www/</code> atau membagikannya.</li>
+<li><strong>K/0 bukan bukti ketiadaan PKB</strong>: semua desa/kelurahan diyakini memiliki PKB; catatan kosong berarti tidak ada record ber-NIP valid di ekstrak. Verifikasi lapangan dan SIASN tetap diperlukan.</li>
+<li><strong>Gelombang 2027</strong>: 146 catatan BUP hingga 2026 perlu dikonfirmasi karena sudah melewati atau mencapai BUP pada awal horizon. Label PNS pada K/0 mencakup PPPK dengan asumsi kontrak diperpanjang sampai BUP.</li>
+<li><strong>Ambang adalah asumsi perencanaan</strong>: 1.250 PUS dan 3 desa/kelurahan per ASN adalah pengaturan awal, bukan norma resmi. Rentang 700–2.000 PUS dan 3–33 desa dapat diubah; ambang atas 33 adalah jumlah desa terbanyak dalam satu kecamatan analisis.</li>
+<li><strong>Waktu data berbeda</strong>: K/0 adalah potret 23 Desember 2026; layanan adalah Januari–November 2026 dan masih sementara sampai tutup buku 10 Januari 2027. Penugasan Desember tidak membuktikan keadaan Januari–November; hubungan tidak boleh dibaca sebab-akibat.</li>
+<li><strong>KB baru dan KB pascapersalinan menurut fasilitas kesehatan</strong>: keduanya dicatat menurut lokasi fasilitas kesehatan, bukan domisili peserta. Nilai nol atau tanpa baris bukan bukti tidak ada layanan. Rujukan rumah sakit dapat melintasi wilayah asal.</li>
+<li><strong>Batas kapasitas dan prioritas</strong>: kebutuhan minimum mengasumsikan satu kelurahan/desa maksimal dipegang satu PKB, sehingga dibatasi jumlah desa/kelurahan. Sebanyak 14 kecamatan pada 1.250/3 (24 pada 1.000/5) memiliki kebutuhan ASN berdasarkan PUS di atas kapasitas desa dan diprioritaskan dalam pengisian. Kebutuhan PUS yang melebihi kapasitas tidak dapat ditutup hanya dengan menambah formasi; diperlukan pengecualian penugasan atau penataan wilayah. Terdapat 3 kecamatan dengan ASN &gt; jumlah desa di K/0 (Uluere 7 ASN/6 desa, Wolio 9/7, Maginti 9/8) yang perlu diverifikasi bila aturan ini diterapkan ketat.</li>
+<li><strong>Peta Jabatan dan CPNS belum direkonsiliasi</strong>: Peta Jabatan 2026 B 3.342 dan K 5.930 belum dicocokkan dengan K/0 3.773; CPNS 2026 belum dikurangkan dari kekurangan. CPNS 2026 memiliki 1.049 formasi nasional, 938 PKB/PLKB, dan 98 PKB/PLKB di Sulawesi; lokasi SSCASN baru tingkat provinsi/unit.</li>
+<li><strong>Model domisili adalah asosiasi</strong>: regresi efek tetap kabupaten/kota dengan 858 kecamatan ber-ASN minimal dua; koefisien bukan sebab-akibat, alamat K/0 bisa sudah berubah, dan tidak mengukur jarak atau waktu tempuh. Model tidak dipakai untuk alokasi formasi.</li>
+<li><strong>Kotak kebijakan grafik KB baru</strong>: angka +27,9; +2,1; p=0,037; 667–800; dan 106 kecamatan berasal dari laporan AGV untuk cakupan Sulawesi; grafik dasbor menampilkan tujuh kelompok desa per FTE dan mengikuti filter wilayah, sehingga bila difilter angka grafik dapat berbeda dari klaim Sulawesi.</li>
+<li><strong>Non-ASN bukan pengurang formasi</strong>: menu Non-ASN menampilkan data agregat untuk bahan usulan prioritas PPPK, bukan menambah atau mengurangi kebutuhan formasi ASN. Perbandingan capaian bersifat deskriptif tingkat kecamatan dan bukan kinerja per petugas atau sebab-akibat. Data desa hanya tersedia pada 821 kecamatan terukur Juni 2026; pada tingkat kecamatan, petugas lintas kecamatan dapat dihitung lebih dari sekali. Menu ini tidak memuat daftar prioritas individu.</li>
+</ul>
+<h3>8.2 Istilah</h3>
+<div class="table-wrap"><table>
+<thead><tr>
+<th>Istilah</th>
+<th>Arti</th>
+</tr></thead><tbody>
+<tr>
+<td>PKB/PLKB</td>
+<td>Penyuluh Keluarga Berencana dan Petugas Lapangan Keluarga Berencana; jabatan di lingkungan Kemendukbangga/BKKBN</td>
+</tr>
+<tr>
+<td>ASN / Non-ASN</td>
+<td>Aparatur Sipil Negara (termasuk PNS dan PPPK) / petugas Non-ASN pada catatan K/0</td>
+</tr>
+<tr>
+<td>PUS</td>
+<td>Pasangan usia subur</td>
+</tr>
+<tr>
+<td>FTE</td>
+<td>Full-time equivalent; satu petugas penuh waktu. Petugas yang membagi waktu di beberapa desa dihitung sesuai porsi tugasnya</td>
+</tr>
+<tr>
+<td>BUP</td>
+<td>Batas usia pensiun; Ahli Madya 60 tahun, Ahli Utama 65 tahun, jenjang lain 58 tahun</td>
+</tr>
+<tr>
+<td>K/0</td>
+<td>Data dasar kepegawaian PKB/PLKB per 23 Desember 2026</td>
+</tr>
+<tr>
+<td>KB baru</td>
+<td>Jumlah peserta KB baru menurut periode Januari–November 2026 dan lokasi fasilitas kesehatan</td>
+</tr>
+<tr>
+<td>KB pascapersalinan</td>
+<td>Pelayanan keluarga berencana setelah persalinan, dicatat menurut lokasi fasilitas kesehatan</td>
+</tr>
+<tr>
+<td>MKJP</td>
+<td>Metode kontrasepsi jangka panjang</td>
+</tr>
+<tr>
+<td>Kebutuhan minimum</td>
+<td><code>min(desa, max(1, ceil(PUS/ambang PUS), ceil(desa/ambang desa)))</code> per kecamatan</td>
+</tr>
+<tr>
+<td>Prioritas pengisian</td>
+<td>Kecamatan yang didahulukan dalam pengisian formasi karena kebutuhan ASN berdasarkan PUS melebihi jumlah desa/kelurahan</td>
+</tr>
+<tr>
+<td>Kekurangan awal</td>
+<td>Jumlah <code>max(0, kebutuhan - ASN)</code> per kecamatan sebelum pengalihan</td>
+</tr>
+<tr>
+<td>Formasi kosong karena pensiun</td>
+<td>Formasi yang terbuka saat ASN mencapai BUP; bukan tambahan formasi baru</td>
+</tr>
+<tr>
+<td>Formasi dialihkan</td>
+<td>Formasi kosong karena pensiun yang dialihkan ke kecamatan lain, dihitung di kecamatan asal</td>
+</tr>
+<tr>
+<td>Formasi masuk</td>
+<td>Formasi dari kecamatan lain, dihitung di kecamatan tujuan</td>
+</tr>
+<tr>
+<td>Formasi tetap di asal</td>
+<td>Formasi kosong karena pensiun yang tidak dialihkan</td>
+</tr>
+<tr>
+<td>Sisa kekurangan</td>
+<td>Kekurangan awal dikurangi formasi masuk. Menjadi dasar usulan formasi baru</td>
+</tr>
+<tr>
+<td>Kekurangan yang teratasi</td>
+<td>Persentase kekurangan awal yang dapat dipenuhi oleh formasi masuk. Tanda — muncul jika kekurangan awal nol</td>
+</tr>
+<tr>
+<td>Perlu verifikasi</td>
+<td>Data K/0 atau penugasan yang perlu dikonfirmasi. Sebanyak 19 kecamatan dan 4 formasi kosong karena pensiun hingga 2031 berada di luar simulasi.</td>
+</tr>
+</tbody></table></div>
+<h2>Lampiran A. Daftar 19 kecamatan yang perlu verifikasi</h2>
+<div class="table-wrap"><table>
+<thead><tr>
+<th>Provinsi</th>
+<th>Kabupaten/kota</th>
+<th>Kecamatan</th>
+<th>Keterangan</th>
+</tr></thead><tbody>
+<tr>
+<td>Sulawesi Tengah</td>
+<td>Banggai</td>
+<td>Luwuk Utara</td>
+<td>Petugas tercatat di &gt;1 kecamatan</td>
+</tr>
+<tr>
+<td>Sulawesi Tengah</td>
+<td>Banggai</td>
+<td>Nambo</td>
+<td>Petugas tercatat di &gt;1 kecamatan</td>
+</tr>
+<tr>
+<td>Sulawesi Tenggara</td>
+<td>Kolaka Timur</td>
+<td>Lambandia</td>
+<td>Petugas tercatat di &gt;1 kecamatan</td>
+</tr>
+<tr>
+<td>Sulawesi Tenggara</td>
+<td>Kolaka Timur</td>
+<td>Loea</td>
+<td>Petugas tercatat di &gt;1 kecamatan</td>
+</tr>
+<tr>
+<td>Sulawesi Tenggara</td>
+<td>Kolaka Timur</td>
+<td>Uluiwoi</td>
+<td>Petugas tercatat di &gt;1 kecamatan</td>
+</tr>
+<tr>
+<td>Sulawesi Tenggara</td>
+<td>Konawe Utara</td>
+<td>Lasolo Kepulauan</td>
+<td>Petugas tercatat di &gt;1 kecamatan</td>
+</tr>
+<tr>
+<td>Sulawesi Tenggara</td>
+<td>Konawe Utara</td>
+<td>Sawa</td>
+<td>Petugas tercatat di &gt;1 kecamatan</td>
+</tr>
+<tr>
+<td>Sulawesi Utara</td>
+<td>Bolaang Mongondow Timur</td>
+<td>Kotabunan</td>
+<td>Petugas tercatat di &gt;1 kecamatan</td>
+</tr>
+<tr>
+<td>Sulawesi Utara</td>
+<td>Bolaang Mongondow Timur</td>
+<td>Motongkad</td>
+<td>Petugas tercatat di &gt;1 kecamatan</td>
+</tr>
+<tr>
+<td>Sulawesi Utara</td>
+<td>Kepulauan Sangihe</td>
+<td>Kepulauan Marore</td>
+<td>Belum ada catatan petugas di K/0</td>
+</tr>
+<tr>
+<td>Sulawesi Utara</td>
+<td>Kepulauan Sangihe</td>
+<td>Tatoareng</td>
+<td>Belum ada catatan petugas di K/0</td>
+</tr>
+<tr>
+<td>Sulawesi Utara</td>
+<td>Kepulauan Talaud</td>
+<td>Essang Selatan</td>
+<td>Belum ada catatan petugas di K/0</td>
+</tr>
+<tr>
+<td>Sulawesi Utara</td>
+<td>Kota Bitung</td>
+<td>Lembeh Utara</td>
+<td>Petugas tercatat di &gt;1 kecamatan</td>
+</tr>
+<tr>
+<td>Sulawesi Utara</td>
+<td>Kota Bitung</td>
+<td>Ranowulu</td>
+<td>Petugas tercatat di &gt;1 kecamatan</td>
+</tr>
+<tr>
+<td>Sulawesi Utara</td>
+<td>Minahasa</td>
+<td>Mandolang</td>
+<td>Belum ada catatan petugas di K/0</td>
+</tr>
+<tr>
+<td>Sulawesi Utara</td>
+<td>Minahasa</td>
+<td>Tompaso</td>
+<td>Belum ada catatan petugas di K/0</td>
+</tr>
+<tr>
+<td>Sulawesi Utara</td>
+<td>Minahasa Utara</td>
+<td>Kalawat</td>
+<td>Petugas tercatat di &gt;1 kecamatan</td>
+</tr>
+<tr>
+<td>Sulawesi Utara</td>
+<td>Minahasa Utara</td>
+<td>Kema</td>
+<td>Petugas tercatat di &gt;1 kecamatan</td>
+</tr>
+<tr>
+<td>Sulawesi Utara</td>
+<td>Minahasa Utara</td>
+<td>Likupang Timur</td>
+<td>Belum ada catatan petugas di K/0</td>
+</tr>
+</tbody></table></div>
+<h2>Lampiran B. Ringkasan angka bawaan untuk pemeriksaan cepat</h2>
+<div class="table-wrap"><table>
+<thead><tr>
+<th>Komponen</th>
+<th>Angka bawaan</th>
+</tr></thead><tbody>
+<tr>
+<td>Wilayah</td>
+<td>6 provinsi, 81 kabupaten/kota, 1.026 kecamatan, 1.007 kecamatan analisis, 19 verifikasi</td>
+</tr>
+<tr>
+<td>Periode</td>
+<td>K/0 23 Desember 2026; layanan Januari–November 2026; CPNS 28 Desember 2026</td>
+</tr>
+<tr>
+<td>Pengaturan simulasi</td>
+<td>2031; 1.250 PUS dan 3 desa/kelurahan per ASN; antarprovinsi</td>
+</tr>
+<tr>
+<td>Kebutuhan dan ASN</td>
+<td>Kebutuhan 4.136; ASN tercatat 3.747; kekurangan awal 1.014; sisa kekurangan 715; prioritas pengisian 14 kecamatan</td>
+</tr>
+<tr>
+<td>Formasi</td>
+<td>Formasi kosong karena pensiun: 736 (simulasi) / 740 (termasuk 4 yang perlu verifikasi); tetap 437; dialihkan 299 (84/72/143)</td>
+</tr>
+<tr>
+<td>Desa dan petugas</td>
+<td>5.430 petugas; 1.645 Non-ASN; 740 formasi kosong karena pensiun; 146 BUP hingga 2026; 594 BUP 2027–2031</td>
+</tr>
+<tr>
+<td>Desa</td>
+<td>9.951 dari 10.580 desa tertaut; 623 belum tertaut; 364 desa yang hanya dibina Non-ASN; 821 kecamatan terukur</td>
+</tr>
+<tr>
+<td>Non-ASN</td>
+<td>1.645 vs 3.773 ASN (12 tanpa status); median usia 34,1 vs 43,6 tahun; D3+ 60,5% vs 74,6%; KIP/Konseling 9,4% vs 39,7%; rata-rata desa binaan 1,3 vs 2,5</td>
+</tr>
+<tr>
+<td>Capaian Non-ASN</td>
+<td>FTE Non-ASN dominan (163 kecamatan) vs ASN dominan (783): KB pascapersalinan 75,3 vs 73,4 per 1.000 PUS; KB baru 137,3 vs 155,9; peserta KB aktif 65,0 vs 67,1 per 100 PUS; penggunaan KB modern 64,8% vs 66,7%; MKJP 17,7 vs 20,6; unmet 5,6% vs 5,4%</td>
+</tr>
+<tr>
+<td>Layanan</td>
+<td>PUS 2.788.194; KB modern 66,45%; KB baru 426.185; KB pascapersalinan 206.544</td>
+</tr>
+<tr>
+<td>Domisili</td>
+<td>5.390 petugas; 31,8% / 28,8% / 30,5% / 8,5% / 0,4%</td>
+</tr>
+<tr>
+<td>Peta Jabatan dan CPNS</td>
+<td>B 3.342; K 5.930; selisih 2.588; CPNS 98 PKB/PLKB; 121 seluruh jabatan</td>
+</tr>
+</tbody></table></div>
+</main>
+</body>
+</html>

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 249 64" role="img" aria-labelledby="judul">
+  <title id="judul">LOPI PKB</title>
+  <!-- Huruf L membentuk tiang dan lambung dalam satu bidang. -->
+  <path fill="#0B1A3A" d="M6 4H17V45C32 46 49 43 61 38C55 52 43 59 27 59H18Q6 59 6 47Z"/>
+  <!-- Satu layar dengan lipatan emas di sisi luar. -->
+  <path fill="#0339C8" d="M22 6C37 11 49 22 53 35Q40 41 22 40Z"/>
+  <path fill="#D2AC47" d="M22 6C37 11 49 22 53 35Q47.28 37.64 40.592 38.925Q39 22 22 6Z"/>
+  <!-- Huruf vektor agar proporsi tetap sama tanpa font tambahan. -->
+  <g fill="#0B1A3A" fill-rule="evenodd" transform="translate(77 18)">
+    <path d="M0 0H7V22H19V28H0Z"/>
+    <path d="M33.5-.5C42-.5 46 4.2 46 12V16C46 23.8 42 28.5 33.5 28.5S21 23.8 21 16V12C21 4.2 25-.5 33.5-.5ZM33.5 5.5C29.7 5.5 28.1 7.7 28.1 12V16C28.1 20.3 29.7 22.5 33.5 22.5S38.9 20.3 38.9 16V12C38.9 7.7 37.3 5.5 33.5 5.5Z"/>
+    <path d="M50 0H62C69 0 73 3.5 73 9.7S69 19.4 62 19.4H57V28H50ZM57 5.8V13.6H61.8Q66 13.6 66 9.7T61.8 5.8Z"/>
+    <path d="M76.5 0H83.5V28H76.5Z"/>
+    <g fill="#0339C8" transform="translate(95 0)">
+      <path d="M0 0H12C19 0 23 3.5 23 9.7S19 19.4 12 19.4H7V28H0ZM7 5.8V13.6H11.8Q16 13.6 16 9.7T11.8 5.8Z"/>
+      <path d="M26 0H33V10.8L41.3 0H49.5L39 13.3L50 28H41.4L33 16.3V28H26Z"/>
+      <path d="M52 0H65Q75 0 75 7.8Q75 12.2 71.1 13.6Q75.9 15.2 75.9 20C75.9 25 72.2 28 65.8 28H52ZM59 5.4V11.3H64.5Q68.2 11.3 68.2 8.3T64.5 5.4ZM59 16.4V22.6H65.2Q69 22.6 69 19.5T65.2 16.4Z"/>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,19 @@
+# Berkas lokal R/RStudio
+.Rproj.user/
+.Rhistory
+.RData
+.Ruserdata
+.Renviron
+.Renviron.*
+.Rprofile
+
+# Kredensial dan riwayat deploy (jangan pernah di-commit)
+rsconnect/
+shinyapps/
+.deploy/
+
+# Log dan berkas sistem
+*.log
+.DS_Store
+Thumbs.db
+desktop.ini
