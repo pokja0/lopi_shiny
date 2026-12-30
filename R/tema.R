@@ -105,7 +105,8 @@ tabel_interaktif <- function(d,des=0,label=NULL,page_size=10L,page_sizes=NULL,wa
       pageSizeOptions="Tampilkan {rows} baris",
       noData="Tidak ada data"))
 }
-grafik <- function(id,h=245) echarts4r::echarts4rOutput(id, height=paste0(h,"px"))
+grafik <- function(id,h=245) htmltools::div(class="muat-wadah",
+  echarts4r::echarts4rOutput(id, height=paste0(h,"px")))
 js <- htmlwidgets::JS
 tooltip_grafik <- function(pemicu="axis") {
   list(trigger=pemicu, confine=TRUE,backgroundColor=tinta,borderWidth=0,

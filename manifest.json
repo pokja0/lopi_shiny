@@ -2125,10 +2125,10 @@
       "checksum": "694ecfe132c6fc3a2577c0bff60b79e0"
     },
     "R/mod_peta.R": {
-      "checksum": "acf79f6c5af899832ea95276219c893d"
+      "checksum": "bfe87d800c7431aa1c07e200b82d37fa"
     },
     "R/tema.R": {
-      "checksum": "d61e4cfebcc2e0c85e7acfdc01543709"
+      "checksum": "05b714ecd39075251099ac37e7a43544"
     },
     "www/app.css": {
       "checksum": "fdbfa558262d75e0357736449d30b357"
@@ -2176,7 +2176,7 @@
       "checksum": "83a2b98737ec456d39181a461d87510b"
     },
     "www/tema-visual.css": {
-      "checksum": "2b0bc8af71635186ecaf3ff7e4c3cf8d"
+      "checksum": "bd0ef27de08d399835bce3de51b0aac8"
     }
   },
   "users": null

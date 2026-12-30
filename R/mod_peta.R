@@ -2,7 +2,8 @@ peta_ui <- function(id) {
   ns <- NS(id)
   tagList(
     dua(panel("Kekurangan per kecamatan",
-       tags$div(id=ns("peta"), class="peta-leaflet"),
+       tags$div(class="muat-wadah muat-peta",
+         tags$div(id=ns("peta"), class="peta-leaflet")),
        legenda(c("0","1","2","3","\u22654",label_verifikasi),warna_peta),
        action=radioButtons(ns("mode"),NULL,mode_simulasi,
                            selected="sisa",inline=TRUE),
