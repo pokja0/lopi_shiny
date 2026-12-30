@@ -2089,10 +2089,16 @@
   },
   "files": {
     "app.R": {
-      "checksum": "a9756f0b53293f515f364d25bd475ddd"
+      "checksum": "0c96b8539a1386ff3294c1c639f80ea5"
     },
     "data/batas.rds": {
       "checksum": "7d868c44ea7a6d689c215f4841c4469a"
+    },
+    "data/geojson/batas_kecamatan.geojson": {
+      "checksum": "c91ab5556b34d3af88504fcbaaf80b3f"
+    },
+    "data/geojson/batas_provinsi.geojson": {
+      "checksum": "83881039c995347b648c9e686f3da50c"
     },
     "data/kecamatan.rds": {
       "checksum": "ba1e3544600e476c3caa2c086d00ab2f"
@@ -2119,13 +2125,13 @@
       "checksum": "17555191bb7e1871abfe9edddcc72c86"
     },
     "R/mod_peta.R": {
-      "checksum": "32c15cb05213f7d1bcbc03c341019413"
+      "checksum": "1678d1f042011314c0504312c34fee49"
     },
     "R/tema.R": {
       "checksum": "c2b37eab05bf1d25410ad0672c2012c7"
     },
     "www/app.css": {
-      "checksum": "efe6c9beecce2e08ee986975011ccdaa"
+      "checksum": "fdbfa558262d75e0357736449d30b357"
     },
     "www/app.js": {
       "checksum": "bb06026ff1fcb902d57ff13306209462"
@@ -2136,14 +2142,41 @@
     "www/fonts/Rubik-Variable.ttf": {
       "checksum": "068de81f6263398fbfeba65ce0a52dac"
     },
+    "www/leaflet/images/layers-2x.png": {
+      "checksum": "4f0283c6ce28e888000e978e537a6a56"
+    },
+    "www/leaflet/images/layers.png": {
+      "checksum": "a6137456ed160d7606981aa57c559898"
+    },
+    "www/leaflet/images/marker-icon-2x.png": {
+      "checksum": "401d815dc206b8dc1b17cd0e37695975"
+    },
+    "www/leaflet/images/marker-icon.png": {
+      "checksum": "2273e3d8ad9264b7daa5bdbf8e6b47f8"
+    },
+    "www/leaflet/images/marker-shadow.png": {
+      "checksum": "44a526eed258222515aa21eaffd14a96"
+    },
+    "www/leaflet/leaflet.css": {
+      "checksum": "58da535d4980b4c71b74a41bbee8a510"
+    },
+    "www/leaflet/leaflet.js": {
+      "checksum": "af438f3b0ec09c81bc8fb9959de88155"
+    },
+    "www/leaflet/LICENSE.txt": {
+      "checksum": "fb67a2a1a3fce3bfde39e784a162f587"
+    },
     "www/logo/lopi.svg": {
       "checksum": "5ba3135df05574f1a03844f22cade924"
+    },
+    "www/peta.js": {
+      "checksum": "dfbf5a00c3f3bb609b9cb50403ff26f7"
     },
     "www/tampilan.js": {
       "checksum": "83a2b98737ec456d39181a461d87510b"
     },
     "www/tema-visual.css": {
-      "checksum": "e1310caae32710bec364ccd9a57fd205"
+      "checksum": "cf172ff124eb6cc154ca0df009a41dd9"
     }
   },
   "users": null

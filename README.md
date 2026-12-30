@@ -27,7 +27,7 @@ kurang <- setdiff(paket, rownames(installed.packages()))
 if (length(kurang)) install.packages(kurang, repos = "https://cloud.r-project.org")
 ```
 
-Kelima menu memakai grafik echarts4r, tabel reactable/HTML, dan peta SVG luring tanpa layanan ubin eksternal (tanpa paket sf, leaflet, atau gt).
+Kelima menu memakai grafik echarts4r, tabel reactable/HTML, dan peta Leaflet luring dengan JS/CSS lokal di `www/leaflet/` serta GeoJSON di `data/geojson/` (tanpa paket R sf, leaflet, atau gt).
 
 Kartu indikator memakai warna semantik yang seragam: biru untuk data/fokus utama, emas untuk proses/aliran dan Non-ASN, hijau untuk capaian positif, serta jingga untuk hal yang perlu perhatian. Semua kartu memakai latar tint lembut, garis aksen atas, ikon berwarna, dan angka utama navy agar konsisten.
 
@@ -160,7 +160,7 @@ git push -u origin main
 
 **Deploy aplikasi Shiny** (shinyapps.io, Posit Connect, atau Posit Connect Cloud):
 
-- `manifest.json` di akar folder ini mencatat 19 berkas runtime (`app.R`, `R/`, `www/`, tiga RDS `data/`) dan 66 paket R untuk Posit Connect Cloud. Berkas ini dibuat dengan `rsconnect::writeManifest()`; perbarui bila dependensi atau berkas runtime berubah. Paket berat seperti `sf`, `leaflet`, `raster`, `terra`, dan `gt` sudah dikeluarkan dari dependensi aplikasi agar deploy lebih ringan dan stabil.
+- `manifest.json` di akar folder ini mencatat 30 berkas runtime (`app.R`, `R/`, `www/`, tiga RDS `data/`, dan dua GeoJSON `data/geojson/`) dan 66 paket R untuk Posit Connect Cloud. Berkas ini dibuat dengan `rsconnect::writeManifest()`; perbarui bila dependensi atau berkas runtime berubah. Paket berat seperti `sf`, `leaflet`, `raster`, `terra`, dan `gt` sudah dikeluarkan dari dependensi aplikasi; peta tetap memakai Leaflet JS luring dari aset `www/leaflet/` agar bisa diperbesar dan digeser tanpa kompilasi paket berat.
 - Untuk penggantian manifest: jalankan dari folder ini `Rscript -e "rsconnect::writeManifest(appDir='.', appMode='shiny')"` lalu periksa kembali daftar berkasnya.
 - Deploy langsung dari folder: `rsconnect::deployApp(appDir = ".", appName = "lopi-pkb")` (perlu login shinyapps.io/Posit Connect).
 - Di Posit Connect Cloud: pilih **New content** → hubungkan repositori GitHub publik ini → pilih `app.R` sebagai primary file → deploy. `manifest.json` sudah tersedia sehingga tidak ada peringatan manifest/renv.lock.

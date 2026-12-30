@@ -10,6 +10,8 @@ options(shiny.sanitize.errors=TRUE)
 for(f in c("tema","data","mod_ikhtisar","mod_peta","mod_pengaman","mod_analisis","mod_nonasn")) {
   source(file.path("R",paste0(f,".R")),local=TRUE,encoding="UTF-8")
 }
+# Sajikan batas wilayah GeoJSON luring untuk peta Leaflet (tanpa paket R sf/leaflet).
+addResourcePath("geodata", normalizePath(file.path("data","geojson"), winslash="/", mustWork=TRUE))
 menu <- c(utama="Ringkasan Formasi",peta="Peta dan Rincian",
           aman="Desa dan Petugas",analisis="Layanan dan Data",
           nonasn="Non-ASN")
@@ -34,8 +36,11 @@ toolbar <- tagList(
   tags$script(id="wilayah-filter",type="application/json",
               HTML(jsonlite::toJSON(wilayah_filter))),
   tags$head(tags$link(rel="icon",type="image/svg+xml",href="logo/lopi.svg"),tags$meta(name="theme-color",content=tua),
+            tags$link(rel="stylesheet",href=paste0("leaflet/leaflet.css",versi_aset("leaflet/leaflet.css"))),
             tags$link(rel="stylesheet",href=paste0("app.css",versi_aset("app.css"))),
             tags$link(rel="stylesheet",href=paste0("tema-visual.css",versi_aset("tema-visual.css"))),
+            tags$script(src=paste0("leaflet/leaflet.js",versi_aset("leaflet/leaflet.js"))),
+            tags$script(src=paste0("peta.js",versi_aset("peta.js"))),
             tags$script(src=paste0("app.js",versi_aset("app.js"))),
             tags$script(src=paste0("tampilan.js",versi_aset("tampilan.js")))),
   div(class="kepala",

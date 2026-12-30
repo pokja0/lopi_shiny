@@ -2,7 +2,7 @@ peta_ui <- function(id) {
   ns <- NS(id)
   tagList(
     dua(panel("Kekurangan per kecamatan",
-       uiOutput(ns("peta")),
+       tags$div(id=ns("peta"), class="peta-leaflet"),
        legenda(c("0","1","2","3","≥4",label_verifikasi),warna_peta),
        action=radioButtons(ns("mode"),NULL,mode_simulasi,
                            selected="sisa",inline=TRUE),
@@ -29,25 +29,19 @@ peta_server <- function(id,ctx) moduleServer(id,function(input,output,session) {
     x[d,on="kode",`:=`(awal=i.awal,sisa=i.sisa)]
     x
   })
-  output$peta <- renderUI({
+  observe({
     z <- data_peta()
     v <- z[[req(input$mode)]]
-    path_kec <- batas$kec$path[match(z$kode, batas$kec$kode)]
     warna <- warna_peta[ifelse(is.na(v),6,pmin(4,v)+1)]
     label <- paste0(judul(z$kec)," · ",judul(z$kab)," — ",
         ifelse(is.na(v),label_verifikasi,paste(label_formasi[[input$mode]],angka(v),"formasi")))
-    input_id <- session$ns("peta_shape_click")
-    klik <- sprintf("Shiny.setInputValue('%s',this.getAttribute('data-kode'),{priority:'event'})", input_id)
-    isi <- lapply(seq_along(path_kec), function(i)
-      tags$path(d=path_kec[i], fill=warna[i], class="peta-kec",
-        `data-kode`=z$kode[i], `data-label`=label[i], onclick=klik,
-        `aria-label`=label[i], tags$title(label[i])))
-    if (ctx$w()$kab=="*") {
-      pr <- batas$prov[toupper(batas$prov$PROVINSI) %in% z$prov,]
-      isi <- c(isi, lapply(pr$path, function(d) tags$path(d=d, class="peta-prov")))
-    }
-    tags$svg(class="peta-svg", viewBox=batas$viewBox, role="img",
-      `aria-label`="Peta kekurangan per kecamatan", preserveAspectRatio="xMidYMid meet", isi)
+    items <- setNames(lapply(seq_len(nrow(z)),function(i)
+      list(warna=warna[i],label=label[i])),z$kode)
+    w <- ctx$w()
+    session$sendCustomMessage("petaUpdate",list(
+      id=session$ns("peta"),input=session$ns("peta_shape_click"),
+      filter_key=paste(w$prov,w$kab,w$kode,sep="|"),
+      items=items,prov=identical(w$kab,"*"),provinsi=as.list(unique(z$prov))))
   })
   kode_aktif <- reactiveVal(NULL)
   observeEvent(list(ctx$w(),ctx$reset()),{kode_aktif(NULL);updateTextInput(session,"cari",value="")})

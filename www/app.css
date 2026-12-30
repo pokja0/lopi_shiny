@@ -81,7 +81,7 @@ nav.navbar{border:0;border-bottom:1px solid var(--line);padding-block:0;box-shad
 .blok.card>.card-body{padding:13px 21px 18px;display:flex;flex-direction:column;gap:10px;min-width:0;overflow:visible}
 .blok.card>.card-body>*{min-width:0}
 .blok .bslib-full-screen-enter{right:6px;bottom:6px}
-.blok[data-full-screen=true] .echarts4r,.blok[data-full-screen=true] .peta-svg{height:65vh!important}
+.blok[data-full-screen=true] .echarts4r,.blok[data-full-screen=true] .peta-leaflet{height:65vh!important}
 #utama-banding{cursor:pointer}
 .legenda{flex-wrap:wrap;gap:8px 16px;font-size:13px;color:var(--muted);justify-content:center;min-height:21px}
 .legenda span,.bagian span,.lintasan span,.keterangan{gap:7px}
@@ -109,10 +109,9 @@ nav.navbar{border:0;border-bottom:1px solid var(--line);padding-block:0;box-shad
 .bacaan p{line-height:1.65;color:#3e565c}
 .modal-content{border:0;background:white}
 .modal-footer{background:var(--bg)}
-.peta-svg{width:100%;height:462px;display:block;background:var(--latar);border-radius:10px}
-.peta-kec{stroke:#fff;stroke-width:.5;cursor:pointer}
-.peta-kec:hover,.peta-kec:focus{stroke:#0B1A3A;stroke-width:1.8;outline:none}
-.peta-prov{fill:none;stroke:#5B7189;stroke-width:.8;opacity:.75;pointer-events:none}
+.peta-leaflet{width:100%;height:462px;display:block;background:var(--latar);border-radius:10px}
+.peta-leaflet .leaflet-container{background:var(--latar);font-family:Rubik,Arial,sans-serif;border-radius:10px}
+.peta-leaflet .leaflet-tooltip{font:14px Rubik,Arial,sans-serif;color:var(--ink)}
 .peta-grid .shiny-input-container{width:auto!important;margin:0}
 .peta-grid .shiny-options-group{display:flex;gap:3px;background:#edf3f3;border-radius:8px;padding:3px}
 .peta-grid .radio-inline{position:relative;margin:0!important;padding:0!important}
@@ -176,7 +175,7 @@ html.shiny-busy .unduh{pointer-events:none;opacity:.5}
  .legenda{font-size:12.5px;gap:7px 11px}
  .kendali-tabel .form-group{width:100%!important}
  .kaki{line-height:1.6}
- .peta-grid .peta-svg{height:350px}
+ .peta-grid .peta-leaflet{height:350px}
  .tabel-geser .gt_table :is(td,th){padding-inline:8px!important}
 }
 @media(prefers-reduced-motion:reduce){*,*::after,*::before{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
@@ -250,7 +249,7 @@ body:has(#menu [data-value="aman"].active, #menu [data-value="analisis"].active)
   .tab-pane.active:has(.peta-grid)>.keterangan{grid-column:1/-1}
   .atas .echarts4r{height:325px!important}
   .atas #utama-tren{height:294px!important}
-  .peta-grid .peta-svg{height:510px}
+  .peta-grid .peta-leaflet{height:510px}
   .blok:not([data-full-screen=true]) .card-body{justify-content:center}
 }
 #utama-sebar .tabel-wilayah>div{padding:0!important}
