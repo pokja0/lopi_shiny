@@ -391,15 +391,11 @@ nonasn_server <- function(id,ctx) moduleServer(id,function(input,output,session)
     x <- data_tabel()
     if(is.null(x) || !nrow(x)) return(kosong("Data Non-ASN tidak tersedia untuk wilayah ini."))
     n <- nrow(x)
-    z <- tabel_gt(x,locale="id") |>
-      gt::cols_label(Wilayah="Wilayah",NonASN="Non-ASN",Total="Total petugas",
-        Porsi="Persentase Non-ASN",Desa=label_desa_non,PUS="PUS di desa tersebut",
-        Motor="Sepeda motor Non-ASN",Android="Android Non-ASN")
+    label <- c(Wilayah="Wilayah",NonASN="Non-ASN",Total="Total petugas",
+      Porsi="Persentase Non-ASN",Desa=label_desa_non,PUS="PUS di desa tersebut",
+      Motor="Sepeda motor Non-ASN",Android="Android Non-ASN")
     ukuran <- sort(unique(c(10L,25L,50L,100L,n)))
-    z <- gt::opt_interactive(z,use_search=TRUE,use_sorting=TRUE,use_highlight=TRUE,
-      use_pagination=n>10,use_page_size_select=n>10,
-      page_size_default=min(10L,n),
-      page_size_values=ukuran[ukuran<=max(n,10L)])
+    z <- tabel_interaktif(x,label=label,page_size=10L,page_sizes=ukuran)
     tagList(
       div(class="tabel-wilayah",z),
       ket(paste0("Tabel lengkap · ",angka(n)," ",satuan(),

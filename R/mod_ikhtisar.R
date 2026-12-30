@@ -155,16 +155,10 @@ ikhtisar_server <- function(id,ctx) moduleServer(id,function(input,output,sessio
     n <- nrow(x)
     x[[kol]] <- judul(x[[kol]])
     x <- x[,c(kol,"awal","masuk","sisa","asn","perlu"),with=FALSE]
-    z <- tabel_gt(x,locale="id") |>
-      gt::cols_label(.list=as.list(c(setNames(kepala,kol),label_formasi[setdiff(names(x),kol)]))) |>
-      gt::tab_style(style=gt::cell_text(weight="600",color=jingga),
-        locations=gt::cells_body(columns="sisa",rows=sisa>0))
+    label <- c(setNames(kepala,kol),label_formasi[setdiff(names(x),kol)])
     ukuran <- sort(unique(c(6L, 12L, 24L, n)))
-    z <- gt::opt_interactive(
-      z, use_search=TRUE, use_sorting=TRUE, use_highlight=TRUE,
-      use_pagination=n>6, use_page_size_select=n>6,
-      page_size_default=6, page_size_values=ukuran[ukuran<=max(n,6L)]
-    )
+    z <- tabel_interaktif(x,label=label,page_size=6L,page_sizes=ukuran,
+      warna_positif=list(kolom=label_formasi[["sisa"]],warna=jingga))
     tagList(
       div(class="tabel-wilayah",z),
       ket(paste(label_formasi[["perlu"]],angka(sum(d$perlu)),"ASN ·",angka(sum(d$asn)),"ASN tercatat"))
@@ -257,12 +251,8 @@ ikhtisar_server <- function(id,ctx) moduleServer(id,function(input,output,sessio
     x <- data_divergen()
     if(is.null(x)) return(kosong(pesan_verifikasi))
     n <- nrow(x$tabel)
-    z <- tabel_gt(x$tabel,locale="id")
     ukuran <- sort(unique(c(10L,25L,50L,100L,n)))
-    z <- gt::opt_interactive(z,use_search=TRUE,use_sorting=TRUE,use_highlight=TRUE,
-      use_pagination=n>10,use_page_size_select=n>10,
-      page_size_default=min(10L,n),
-      page_size_values=ukuran[ukuran<=max(n,10L)])
+    z <- tabel_interaktif(x$tabel,page_size=10L,page_sizes=ukuran)
     tagList(
       div(class="tabel-wilayah",z),
       ket(paste("Tabel lengkap ·",angka(n),x$satuan))
@@ -381,14 +371,9 @@ ikhtisar_server <- function(id,ctx) moduleServer(id,function(input,output,sessio
   output$tabel_sankey <- renderUI({
     x <- data_sankey()
     if(is.null(x)) return(kosong(pesan_tanpa_aliran))
-    z <- tabel_gt(x$tabel,locale="id") |>
-      gt::cols_label(Asal="Asal",Tujuan="Tujuan",Formasi="Formasi")
     n <- nrow(x$tabel)
     ukuran <- sort(unique(c(10L,25L,50L,n)))
-    z <- gt::opt_interactive(z,use_search=TRUE,use_sorting=TRUE,use_highlight=TRUE,
-      use_pagination=n>10,use_page_size_select=n>10,
-      page_size_default=min(10L,n),
-      page_size_values=ukuran[ukuran<=max(n,10L)])
+    z <- tabel_interaktif(x$tabel,page_size=10L,page_sizes=ukuran)
     tagList(
       div(class="tabel-wilayah",z),
       ket(paste0("Tabel lengkap · ",angka(n)," aliran · total ",angka(sum(x$tabel$Formasi)),

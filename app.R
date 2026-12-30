@@ -4,8 +4,6 @@ suppressPackageStartupMessages({
   library(bslib)
   library(data.table)
   library(echarts4r)
-  library(leaflet)
-  library(sf)
 })
 setDTthreads(min(4L,getDTthreads()))
 options(shiny.sanitize.errors=TRUE)

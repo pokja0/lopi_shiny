@@ -10,7 +10,7 @@ Aplikasi hanya membaca tiga berkas RDS di folder ini. CSV, GeoJSON, dan dokumen 
 |---|---|---:|---|
 | `kecamatan.rds` | Tabel dasar 1.026 kecamatan: `prov`, `kab`, `kec`, `kode`, `desa`, `pus`, `asn`, `non`, `k26`–`k31`, `faskes`, `rs`, `baru`, `kbpp`, `modern`, `unmet`, `verifikasi` | 1.026 | `R/data.R`, seluruh menu |
 | `konteks.rds` | Daftar 15 objek agregat pendukung: `rawan`, `non`, `jenjang`, `profil`, `pensiun`, `mutu`, `sdm`, `sdm_usia`, `capaian_kec`, `domisili`, `capaian`, `beban_kb`, `model`, `cpns`, `wilayah` | lihat tabel ekspor | `R/data.R`, `R/mod_*.R` |
-| `batas.rds` | Poligon `sf` untuk peta luring: `kec` (1.026 poligon, atribut `kode`) dan `prov` (6 poligon, atribut `PROVINSI`); WGS 84 | 1.026 + 6 | `R/mod_peta.R` |
+| `batas.rds` | Poligon peta yang diproyeksikan ke path SVG (`viewBox` 0 0 760 1000): `kec` (`kode`, `path`; 1.026 wilayah) dan `prov` (`PROVINSI`, `path`; 6 provinsi); tanpa paket `sf` | 1.026 + 6 | `R/mod_peta.R` |
 
 Ukuran ketiganya sekitar 0,58 MB. Jangan mengganti nama atau struktur kolom tanpa memperbarui `R/data.R` dan pengujian `tests/`.
 
@@ -38,7 +38,7 @@ Dihasilkan ulang dari RDS dengan `Rscript --vanilla tools/ekspor_csv.R` (dari fo
 
 ## Ekspor GeoJSON
 
-Dihasilkan oleh `tools/ekspor_csv.R` dari `batas.rds`; hanya geometri dan kode/nama wilayah.
+Berkas statis hasil konversi data batas wilayah; tidak diperlukan aplikasi saat berjalan (peta memakai path SVG di `batas.rds`). `tools/ekspor_csv.R` hanya mengekspor ulang CSV dari RDS.
 
 - `geojson/batas_kecamatan.geojson` — 1.026 poligon kecamatan, atribut `kode`.
 - `geojson/batas_provinsi.geojson` — 6 poligon provinsi, atribut `PROVINSI`.

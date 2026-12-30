@@ -1,11 +1,13 @@
 # Dari dashboard-shiny, jalankan Rscript --vanilla tests/uji_simulasi.R.
-suppressPackageStartupMessages({ library(data.table); library(sf) })
+suppressPackageStartupMessages({ library(data.table) })
 setDTthreads(2)
 source("R/data.R")
 asal <- copy(basis)
 stopifnot(nrow(wilayah)==1026,uniqueN(wilayah$kode)==1026,nrow(basis)==1007,
           uniqueN(basis$kab)==81, sum(wilayah$verifikasi!="")==19,
-          sum(basis$asn)==3747, all(!st_is_empty(batas$kec)))
+          sum(basis$asn)==3747,
+          nrow(batas$kec)==1026, all(nzchar(batas$kec$path)),
+          nrow(batas$prov)==6, all(nzchar(batas$prov$path)))
 acuan <- hitung(basis,1000,5,3,2031)
 d <- acuan$d
 stopifnot(sum(d$perlu)==3490, sum(d$bup)==736, sum(d$tetap)==388, sum(d$alih)==348,

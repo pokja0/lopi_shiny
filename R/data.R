@@ -17,7 +17,7 @@ angka <- function(x, des=0) {
 persen <- function(n, d, des=1) {
   ifelse(is.na(d) | d == 0, "—", paste0(angka(100*n/d, des), "%"))
 }
-judul <- function(x) stringi::stri_trans_totitle(tolower(x),locale="en")
+judul <- function(x) tools::toTitleCase(tolower(x))
 nama_pilihan <- function(x, semua) {
   nilai <- sort(unique(x))
   setNames(c("*",nilai), c(semua,judul(nilai)))

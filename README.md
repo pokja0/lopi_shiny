@@ -21,17 +21,13 @@ Buka [dasbor lokal](http://127.0.0.1:8787). Jika aplikasi sudah berjalan di port
 Paket yang dibutuhkan dapat dipasang dari konsol R. Versi pengujian memakai R 4.6, Shiny 1.14, bslib 0.12 dan echarts4r 0.5.
 
 ```r
-paket <- c("shiny","bslib","bsicons","data.table","sf","echarts4r","htmlwidgets",
-           "leaflet","gt","reactable","tidyselect","stringi","jsonlite")
+paket <- c("shiny","bslib","bsicons","data.table","echarts4r","htmlwidgets",
+           "reactable","jsonlite")
 kurang <- setdiff(paket, rownames(installed.packages()))
 if (length(kurang)) install.packages(kurang, repos = "https://cloud.r-project.org")
 ```
 
-## Pratinjau
-
-[Ringkasan Formasi](pratinjau/01-ikhtisar.png) · [Peta dan Rincian](pratinjau/02-peta.png) · [Desa dan Petugas](pratinjau/03-pengaman.png) · [Layanan dan Data](pratinjau/04-analisis.png) · [Non-ASN](pratinjau/07-nonasn.png) · [Ponsel](pratinjau/05-ponsel.png) · [Monitor lebar](pratinjau/06-lebar.png)
-
-Kelima menu memakai grafik echarts4r, tabel gt, dan peta Leaflet tanpa layanan ubin eksternal.
+Kelima menu memakai grafik echarts4r, tabel reactable/HTML, dan peta SVG luring tanpa layanan ubin eksternal (tanpa paket sf, leaflet, atau gt).
 
 Kartu indikator memakai warna semantik yang seragam: biru untuk data/fokus utama, emas untuk proses/aliran dan Non-ASN, hijau untuk capaian positif, serta jingga untuk hal yang perlu perhatian. Semua kartu memakai latar tint lembut, garis aksen atas, ikon berwarna, dan angka utama navy agar konsisten.
 
@@ -141,7 +137,7 @@ Rscript --vanilla tools/ekspor_csv.R
 
 Uji pertama memeriksa perhitungan dan tabel acuan. Uji kedua menggunakan `shiny::testServer()` untuk memeriksa perubahan pada kelima menu, termasuk pencarian, wilayah yang perlu verifikasi dan rincian kecamatan dengan 1–2 ASN. Paket `testthat` diperlukan untuk pengujian reaktivitas.
 
-`app.R` mengatur navigasi dan filter. `R/data.R` berisi mesin simulasi dan pengelompokan BUP per tahun. Lima berkas `R/mod_*.R` memisahkan menu. `R/tema.R` dan `www/app.css` mengatur tampilan; `www/tema-visual.css` dimuat setelahnya dan berisi warna, tipografi, kartu, serta bilah navigasi LOPI PKB. `www/tampilan.js` menyesuaikan jarak label grafik dengan lebar layar agar tidak terpotong. Berkas logo SVG berada di `www/logo/`. Font Rubik disertakan beserta lisensi SIL OFL. `www/app.js` mengatur penutupan panel ambang, navigasi ponsel dan perpindahan ke tabel.
+`app.R` mengatur navigasi dan filter. `R/data.R` berisi mesin simulasi dan pengelompokan BUP per tahun. Lima berkas `R/mod_*.R` memisahkan menu. `R/tema.R` dan `www/app.css` mengatur tampilan; `www/tema-visual.css` dimuat setelahnya dan berisi warna, tipografi, kartu, serta bilah navigasi LOPI PKB. `www/tampilan.js` menyesuaikan jarak label grafik dengan lebar layar agar tidak terpotong. Logo aplikasi berada di `www/logo/lopi.svg`. Font Rubik disertakan beserta lisensi SIL OFL. `www/app.js` mengatur penutupan panel ambang, navigasi ponsel dan perpindahan ke tabel.
 
 Aplikasi dapat berjalan dari folder ini dengan berkas RDS yang sudah disiapkan. Pembentukan ulang RDS dari data mentah dilakukan di proyek induk dengan `skrip/08_siapkan_data_shiny.R`; skrip itu tidak disertakan karena membutuhkan data pribadi. Setelah RDS diperbarui, jalankan ulang `tools/ekspor_csv.R` agar salinan CSV/GeoJSON ikut sinkron. Pembaruan berlaku setelah aplikasi dimulai ulang.
 
@@ -164,9 +160,9 @@ git push -u origin main
 
 **Deploy aplikasi Shiny** (shinyapps.io, Posit Connect, atau Posit Connect Cloud):
 
-- `manifest.json` di akar folder ini mencatat 29 berkas runtime (`app.R`, `R/`, `www/`, tiga RDS `data/`) dan 95 paket R untuk Posit Connect Cloud. Berkas ini dibuat dengan `rsconnect::writeManifest()`; perbarui bila dependensi atau berkas runtime berubah.
+- `manifest.json` di akar folder ini mencatat 19 berkas runtime (`app.R`, `R/`, `www/`, tiga RDS `data/`) dan 66 paket R untuk Posit Connect Cloud. Berkas ini dibuat dengan `rsconnect::writeManifest()`; perbarui bila dependensi atau berkas runtime berubah. Paket berat seperti `sf`, `leaflet`, `raster`, `terra`, dan `gt` sudah dikeluarkan dari dependensi aplikasi agar deploy lebih ringan dan stabil.
 - Untuk penggantian manifest: jalankan dari folder ini `Rscript -e "rsconnect::writeManifest(appDir='.', appMode='shiny')"` lalu periksa kembali daftar berkasnya.
 - Deploy langsung dari folder: `rsconnect::deployApp(appDir = ".", appName = "lopi-pkb")` (perlu login shinyapps.io/Posit Connect).
 - Di Posit Connect Cloud: pilih **New content** → hubungkan repositori GitHub publik ini → pilih `app.R` sebagai primary file → deploy. `manifest.json` sudah tersedia sehingga tidak ada peringatan manifest/renv.lock.
 
-Paket R yang dibutuhkan sama dengan daftar di bagian **Menjalankan dasbor**. Data runtime di `data/*.rds` ikut ter-deploy; CSV, GeoJSON, dan `pratinjau/` tidak diperlukan aplikasi saat berjalan, tetapi aman disertakan di repositori.
+Paket R yang dibutuhkan sama dengan daftar di bagian **Menjalankan dasbor**. Data runtime di `data/*.rds` ikut ter-deploy; CSV dan GeoJSON tidak diperlukan aplikasi saat berjalan, tetapi aman disertakan di repositori.

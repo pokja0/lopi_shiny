@@ -2,7 +2,7 @@ peta_ui <- function(id) {
   ns <- NS(id)
   tagList(
     dua(panel("Kekurangan per kecamatan",
-       leafletOutput(ns("peta"),height="462px"),
+       uiOutput(ns("peta")),
        legenda(c("0","1","2","3","≥4",label_verifikasi),warna_peta),
        action=radioButtons(ns("mode"),NULL,mode_simulasi,
                            selected="sisa",inline=TRUE),
@@ -29,26 +29,25 @@ peta_server <- function(id,ctx) moduleServer(id,function(input,output,session) {
     x[d,on="kode",`:=`(awal=i.awal,sisa=i.sisa)]
     x
   })
-  output$peta <- renderLeaflet({
+  output$peta <- renderUI({
     z <- data_peta()
     v <- z[[req(input$mode)]]
-    shp <- batas$kec[match(z$kode,batas$kec$kode),]
+    path_kec <- batas$kec$path[match(z$kode, batas$kec$kode)]
     warna <- warna_peta[ifelse(is.na(v),6,pmin(4,v)+1)]
     label <- paste0(judul(z$kec)," · ",judul(z$kab)," — ",
         ifelse(is.na(v),label_verifikasi,paste(label_formasi[[input$mode]],angka(v),"formasi")))
-    box <- sf::st_bbox(shp)
-    p <- leaflet(options=leafletOptions(zoomSnap=0.25,zoomDelta=0.5,preferCanvas=FALSE,
-                minZoom=4,maxZoom=15,attributionControl=FALSE,scrollWheelZoom=FALSE)) |>
-      addPolygons(data=shp,layerId=z$kode,fillColor=warna,fillOpacity=.96,weight=.55,
-        color="#FFFFFF",smoothFactor=.4,label=label,
-        highlightOptions=highlightOptions(color=tua,weight=2,bringToFront=TRUE)) |>
-      fitBounds(box[[1]],box[[2]],box[[3]],box[[4]])
+    input_id <- session$ns("peta_shape_click")
+    klik <- sprintf("Shiny.setInputValue('%s',this.getAttribute('data-kode'),{priority:'event'})", input_id)
+    isi <- lapply(seq_along(path_kec), function(i)
+      tags$path(d=path_kec[i], fill=warna[i], class="peta-kec",
+        `data-kode`=z$kode[i], `data-label`=label[i], onclick=klik,
+        `aria-label`=label[i], tags$title(label[i])))
     if (ctx$w()$kab=="*") {
       pr <- batas$prov[toupper(batas$prov$PROVINSI) %in% z$prov,]
-      p <- addPolygons(p,data=pr,color="#5B7189",weight=.8,opacity=.75,fill=FALSE,
-                       options=pathOptions(interactive=FALSE))
+      isi <- c(isi, lapply(pr$path, function(d) tags$path(d=d, class="peta-prov")))
     }
-    p
+    tags$svg(class="peta-svg", viewBox=batas$viewBox, role="img",
+      `aria-label`="Peta kekurangan per kecamatan", preserveAspectRatio="xMidYMid meet", isi)
   })
   kode_aktif <- reactiveVal(NULL)
   observeEvent(list(ctx$w(),ctx$reset()),{kode_aktif(NULL);updateTextInput(session,"cari",value="")})
@@ -57,7 +56,8 @@ peta_server <- function(id,ctx) moduleServer(id,function(input,output,session) {
     updateSelectInput(session,"jenis",selected="kab")
   },ignoreInit=TRUE)
   observeEvent(input$peta_shape_click,{
-    kode <- input$peta_shape_click$id
+    kode <- input$peta_shape_click
+    if(is.list(kode)) kode <- kode$id
     if(length(kode) && kode %in% ctx$lok()$kode) kode_aktif(kode)
   })
   fokus <- reactive({

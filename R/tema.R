@@ -41,33 +41,69 @@ kosong <- function(pesan="Data untuk wilayah ini masih perlu diverifikasi.") {
 dua <- function(a,b,cls="") div(class=paste("pasang",cls),a,b)
 tag_kecil <- function(teks) span(class="tanda",teks)
 ket <- function(...) div(class="keterangan",...)
-# Kolom angka tetap numerik agar gt mengatur perataan dan pemisah ribuan.
-tabel_gt <- function(d,des=0,locale=NULL) {
-  d <- as.data.frame(d)
-  angka_kol <- names(d)[vapply(d,is.numeric,logical(1))]
-  z <- gt::gt(d,locale=locale) |>
-    gt::tab_options(table.width=gt::pct(100), table.font.names=c("Rubik","Arial"),
-      table.font.size=gt::px(14),data_row.padding=gt::px(10),column_labels.padding=gt::px(10),
-      table.border.top.style="none",table.border.bottom.style="none",table.font.color=tinta,
-      table_body.hlines.color=garis,column_labels.font.weight="500",column_labels.font.size=gt::px(13),
-      column_labels.background.color=latar,
-      column_labels.border.bottom.width=gt::px(1),column_labels.border.bottom.color=garis,
-      table_body.border.top.style="none",table_body.border.bottom.style="none")
-  if(length(angka_kol)) z <- gt::fmt_number(z,columns=tidyselect::all_of(angka_kol),
-    decimals=des,sep_mark=".",dec_mark=",",min_sep_threshold=1)
-  gt::sub_missing(z,missing_text="—")
+# Format angka Indonesia untuk tabel.
+format_angka <- function(x,des=0) {
+  ifelse(is.na(x),"—",formatC(x,format="f",digits=des,big.mark=".",decimal.mark=","))
 }
-# Gunakan HTML gt tanpa pustaka eksternal dan tanpa memuat font dari internet.
+# Tabel HTML statis tanpa paket tambahan.
 tabel <- function(d,des=0,baris_total=integer()) {
   if(!nrow(d)) return(kosong("Tidak ada baris untuk pilihan ini."))
-  z <- tabel_gt(d,des)
-  if(length(baris_total)) {
-    z <- gt::tab_style(z,
-      style=list(gt::cell_fill(color="#E8F2FA"),gt::cell_text(color=tua,weight="600"),
-                 gt::cell_borders(sides="top",color="#BCD5EA",weight=gt::px(1))),
-      locations=gt::cells_body(rows=baris_total))
+  d <- as.data.frame(d,stringsAsFactors=FALSE)
+  num <- vapply(d,is.numeric,logical(1))
+  sel <- lapply(seq_len(ncol(d)),function(j) {
+    v <- d[[j]]
+    if(is.numeric(v)) format_angka(v,des)
+    else {
+      z <- as.character(v); z[is.na(z)] <- "—"; htmltools::htmlEscape(z)
+    }
+  })
+  header <- paste0("<th",ifelse(num,' class="num"',''),">",
+                   htmltools::htmlEscape(names(d)),"</th>",collapse="")
+  baris <- vapply(seq_len(nrow(d)),function(i) {
+    cls <- if(i %in% baris_total) ' class="total"' else ""
+    cells <- vapply(seq_len(ncol(d)),function(j)
+      paste0("<td",ifelse(num[j],' class="num"',''),">",sel[[j]][i],"</td>"),character(1))
+    paste0("<tr",cls,">",paste(cells,collapse=""),"</tr>")
+  },character(1))
+  div(class="tabel-statis-wrap",HTML(paste0(
+    '<table class="tabel-statis"><thead><tr>',header,
+    '</tr></thead><tbody>',paste(baris,collapse=""),'</tbody></table>')))
+}
+# Tabel interaktif reactable (pengganti gt::opt_interactive).
+tabel_interaktif <- function(d,des=0,label=NULL,page_size=10L,page_sizes=NULL,warna_positif=NULL) {
+  if(!nrow(d)) return(kosong("Tidak ada baris untuk pilihan ini."))
+  x <- as.data.frame(d,stringsAsFactors=FALSE)
+  if(!is.null(label)) {
+    nm <- names(x); nm2 <- unname(label[nm]); nm2[is.na(nm2)] <- nm[is.na(nm2)]
+    names(x) <- nm2
   }
-  div(class="tabel-geser",HTML(gt::as_raw_html(z,inline_css=FALSE)))
+  num <- names(x)[vapply(x,is.numeric,logical(1))]
+  cols <- setNames(lapply(names(x),function(nm)
+    if(nm %in% num) reactable::colDef(align="right",na="—",
+      format=reactable::colFormat(separators=TRUE,digits=des,locales="id-ID"))
+    else reactable::colDef(align="left",na="—")),names(x))
+  if(!is.null(warna_positif) && warna_positif$kolom %in% names(x)) {
+    js_style <- htmlwidgets::JS(sprintf(
+      "function(rowInfo){var v=rowInfo.values['%s'];return(v&&v>0)?{color:'%s',fontWeight:600}:{};}",
+      warna_positif$kolom,warna_positif$warna))
+    cols[[warna_positif$kolom]]$style <- js_style
+  }
+  if(is.null(page_sizes)) page_sizes <- c(page_size,nrow(x))
+  page_sizes <- sort(unique(page_sizes[page_sizes <= max(nrow(x),page_size)]))
+  reactable::reactable(
+    x,searchable=TRUE,sortable=TRUE,highlight=TRUE,
+    pagination=nrow(x)>page_size,
+    defaultPageSize=min(page_size,nrow(x)),
+    showPageSizeOptions=nrow(x)>page_size,
+    pageSizeOptions=page_sizes,columns=cols,
+    defaultColDef=reactable::colDef(headerClass="tabel-head"),
+    language=reactable::reactableLang(
+      searchPlaceholder="Cari",searchLabel="Cari",
+      pageNext="Berikutnya",pagePrevious="Sebelumnya",
+      pageNumbers="Halaman {page} dari {pages}",
+      pageInfo="{rowStart}–{rowEnd} dari {rows} baris",
+      pageSizeOptions="Tampilkan {rows} baris",
+      noData="Tidak ada data"))
 }
 grafik <- function(id,h=245) echarts4r::echarts4rOutput(id, height=paste0(h,"px"))
 js <- htmlwidgets::JS

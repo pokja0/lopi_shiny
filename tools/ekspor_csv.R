@@ -4,11 +4,9 @@
 #   Rscript --vanilla tools/ekspor_csv.R
 suppressPackageStartupMessages({
   library(data.table)
-  library(sf)
 })
 
 dir.create("data/csv", recursive = TRUE, showWarnings = FALSE)
-dir.create("data/geojson", recursive = TRUE, showWarnings = FALSE)
 
 kec <- readRDS("data/kecamatan.rds")
 setDT(kec)
@@ -35,11 +33,4 @@ for (nama in names(peta_csv)) {
 }
 fwrite(data.table(jabatan = konteks$jenjang), "data/csv/jenjang_jabatan.csv")
 
-batas <- readRDS("data/batas.rds")
-st_write(batas$kec, "data/geojson/batas_kecamatan.geojson",
-         driver = "GeoJSON", delete_dsn = TRUE, quiet = TRUE)
-st_write(batas$prov, "data/geojson/batas_provinsi.geojson",
-         driver = "GeoJSON", delete_dsn = TRUE, quiet = TRUE)
-
-cat("Ekspor selesai:", length(list.files("data/csv")), "CSV dan",
-    length(list.files("data/geojson")), "GeoJSON.\n")
+cat("Ekspor selesai:", length(list.files("data/csv")), "CSV.\n")

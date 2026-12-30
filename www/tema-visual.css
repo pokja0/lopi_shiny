@@ -174,8 +174,10 @@ body.modal-open .popover:has(.ambang){visibility:hidden}
 .banding-item.asn .banding-lacak i{background:var(--biru)}
 .banding-item.non .banding-lacak i{background:var(--emas)}
 .banding-item.non .banding-nilai{color:#7a5710}
-.leaflet-container{background:var(--bg)!important}
-.leaflet-control-zoom{box-shadow:0 2px 8px #0b1a3a1a!important}
+.peta-svg{width:100%;height:462px;display:block;background:var(--latar);border-radius:10px}
+.peta-kec{stroke:#fff;stroke-width:.5;cursor:pointer}
+.peta-kec:hover,.peta-kec:focus{stroke:var(--deep);stroke-width:1.8;outline:none}
+.peta-prov{fill:none;stroke:#5B7189;stroke-width:.8;opacity:.75;pointer-events:none}
 .tabel-wilayah .rt-th,.tabel-geser .gt_table .gt_col_heading{background:var(--latar);color:#394e70}
 .tabel-wilayah .rt-search{
   border-color:#d5deeb;padding:8px 11px 8px 34px;margin-bottom:14px;
@@ -193,6 +195,13 @@ body.modal-open .popover:has(.ambang){visibility:hidden}
 .bacaan p{color:#33455e}
 .bacaan h4:first-child{margin-top:0}
 .tabel-geser .gt_table .gt_col_heading{white-space:normal;line-height:1.25;vertical-align:bottom}
+.tabel-statis-wrap{overflow-x:auto;max-width:100%;border-radius:7px}
+.tabel-statis{width:100%;border-collapse:collapse;font:14px Rubik,Arial,sans-serif;color:var(--ink)}
+.tabel-statis th{background:var(--latar);color:#394e70;font-size:13px;font-weight:500;text-align:left;padding:9px 11px;border-bottom:1px solid var(--line);vertical-align:bottom;white-space:normal;line-height:1.25}
+.tabel-statis td{padding:9px 11px;border-bottom:1px solid var(--line);vertical-align:top}
+.tabel-statis .num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tabel-statis tbody tr:last-child td{border-bottom:0}
+.tabel-statis tr.total td{background:#E8F2FA;color:var(--deep);font-weight:600;border-top:1px solid #BCD5EA}
 /* Tabel lebar dapat digeser di dalam kartu. */
 .keterangan:has(>svg:first-child){flex-wrap:nowrap;align-items:flex-start}
 .keterangan>svg{flex:none;margin-top:2px}
