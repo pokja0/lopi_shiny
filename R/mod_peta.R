@@ -3,10 +3,10 @@ peta_ui <- function(id) {
   tagList(
     dua(panel("Kekurangan per kecamatan",
        tags$div(id=ns("peta"), class="peta-leaflet"),
-       legenda(c("0","1","2","3","≥4",label_verifikasi),warna_peta),
+       legenda(c("0","1","2","3","\u22654",label_verifikasi),warna_peta),
        action=radioButtons(ns("mode"),NULL,mode_simulasi,
                            selected="sisa",inline=TRUE),
-       hint="“Sebelum” = kekurangan awal; “Sesudah” = sisa kekurangan. Pilih kecamatan pada peta untuk rincian.",
+       hint="\u201cSebelum\u201d = kekurangan awal; \u201cSesudah\u201d = sisa kekurangan. Pilih kecamatan pada peta untuk rincian.",
        cls="peta-panel"),
       panel("Rincian kecamatan",uiOutput(ns("detail")),full=FALSE),"peta-grid"),
     panel("Lembar Keputusan",
@@ -19,7 +19,7 @@ peta_ui <- function(id) {
       uiOutput(ns("catatan")),
       action=downloadButton(ns("unduh"),"Unduh CSV",class="unduh"),
       hint="CSV mengikuti tampilan dan pencarian. Pengalihan hanya memakai kelebihan ASN di atas kebutuhan minimum asal."),
-    ket("Batas 2026 · cahyadsn/wilayah_boundaries dan ardian28/GeoJson-Indonesia-38-Provinsi (MIT). Toili Jaya dan Sombori Kepulauan belum tercakup di K/0."))
+    ket("Batas 2026 \u00b7 cahyadsn/wilayah_boundaries dan ardian28/GeoJson-Indonesia-38-Provinsi (MIT). Toili Jaya dan Sombori Kepulauan belum tercakup di K/0."))
 }
 warna_peta <- c("#C9DDF0","#FED8A3","#F7A85D","#DA682C","#923617","#ADB6BE")
 peta_server <- function(id,ctx) moduleServer(id,function(input,output,session) {
@@ -33,7 +33,7 @@ peta_server <- function(id,ctx) moduleServer(id,function(input,output,session) {
     z <- data_peta()
     v <- z[[req(input$mode)]]
     warna <- warna_peta[ifelse(is.na(v),6,pmin(4,v)+1)]
-    label <- paste0(judul(z$kec)," · ",judul(z$kab)," — ",
+    label <- paste0(judul(z$kec)," \u00b7 ",judul(z$kab)," \u2014 ",
         ifelse(is.na(v),label_verifikasi,paste(label_formasi[[input$mode]],angka(v),"formasi")))
     items <- setNames(lapply(seq_len(nrow(z)),function(i)
       list(warna=warna[i],label=label[i])),z$kode)
@@ -64,14 +64,14 @@ peta_server <- function(id,ctx) moduleServer(id,function(input,output,session) {
     row <- ctx$hasil()[kode==wilayah_ini$kode]
     jud <- tagList(ket(if(is.null(kode_aktif()) && nrow(ctx$lok())>1) "Kecamatan dengan sisa kekurangan terbesar" else "Wilayah terpilih"),
       div(class="nama-kec",judul(wilayah_ini$kec)),
-      ket(judul(wilayah_ini$kab)," · ",judul(wilayah_ini$prov)))
+      ket(judul(wilayah_ini$kab)," \u00b7 ",judul(wilayah_ini$prov)))
     sumber <- ctx$lok()[kode==wilayah_ini$kode]
     pengaturan <- ctx$param()
     bup <- bup_tahunan(sumber, pengaturan$tahun)
     baris <- function(label,n) div(class="lintasan",span(label),strong(angka(n)))
     stok <- baris(label_formasi[["asn"]],sumber$asn)
     pensiun <- tags$details(class="rincian-lipat",
-      tags$summary(paste0(label_formasi[["bup"]]," · ",angka(sum(bup)))),
+      tags$summary(paste0(label_formasi[["bup"]]," \u00b7 ",angka(sum(bup)))),
       div(class="isi-rincian",
         tags$h3("Formasi kosong karena pensiun per tahun"),
         lapply(seq_len(ncol(bup)),function(i) baris(
@@ -86,14 +86,14 @@ peta_server <- function(id,ctx) moduleServer(id,function(input,output,session) {
         div(class="isi-rincian",
           baris("Pasangan usia subur (PUS)",sumber$pus),
           baris("Desa/kelurahan",sumber$desa)))
-      return(tagList(jud,kosong(paste(label_verifikasi,"·",wilayah_ini$verifikasi)),
+      return(tagList(jud,kosong(paste(label_verifikasi,"\u00b7",wilayah_ini$verifikasi)),
                      stok,data_wilayah,pensiun,telusuri))
     }
 
     hitung_asn <- kebutuhan_asn(sumber,pengaturan$pus,pengaturan$desa)
     baris_hitung <- function(label,jumlah,ambang,hasil) {
       div(class="lintasan",span(label),
-          strong(paste(angka(jumlah),"÷",angka(ambang),"→",angka(hasil),"ASN")))
+          strong(paste(angka(jumlah),"\u00f7",angka(ambang),"\u2192",angka(hasil),"ASN")))
     }
     cara_hitung <- tags$details(class="rincian-lipat",tags$summary("Cara menghitung kebutuhan minimum"),
       div(class="isi-rincian",
@@ -107,7 +107,7 @@ peta_server <- function(id,ctx) moduleServer(id,function(input,output,session) {
             " ASN) melebihi kapasitas desa/kelurahan; kecamatan ini diprioritaskan."))))
     tagList(jud,
       div(class="perubahan",
-        span(paste(label_formasi[["awal"]],"→",label_formasi[["sisa"]])),
+        span(paste(label_formasi[["awal"]],"\u2192",label_formasi[["sisa"]])),
         strong(angka(row$awal),ico("arrow-right"),angka(row$sisa))),
       baris(label_formasi[["perlu"]],row$perlu),
       if(isTRUE(row$prioritas[1]))
@@ -168,7 +168,7 @@ peta_server <- function(id,ctx) moduleServer(id,function(input,output,session) {
   })
   output$catatan <- renderUI({
     ket(switch(req(input$jenis),kab="Total dari kecamatan dalam simulasi di kabupaten/kota terpilih.",
-      kec="ASN dan formasi kosong karena pensiun mengikuti K/0. Kebutuhan minimum dibatasi jumlah desa/kelurahan; kecamatan diprioritaskan jika kebutuhan PUS melebihi batas. Tanda — berarti hasil simulasi tidak tersedia untuk kecamatan perlu verifikasi.",
+      kec="ASN dan formasi kosong karena pensiun mengikuti K/0. Kebutuhan minimum dibatasi jumlah desa/kelurahan; kecamatan diprioritaskan jika kebutuhan PUS melebihi batas. Tanda \u2014 berarti hasil simulasi tidak tersedia untuk kecamatan perlu verifikasi.",
       arus="Formasi dari atau menuju kabupaten/kota terpilih; tahun 2027 mencakup BUP hingga 2026. Pengalihan hanya dari kelebihan ASN dan tidak menambah kekurangan di asal.",
       cek="Empat formasi kosong karena pensiun hingga 2031 di Sulawesi perlu verifikasi; lokasi setiap formasi belum dapat dipastikan."))
   })
@@ -178,7 +178,7 @@ peta_server <- function(id,ctx) moduleServer(id,function(input,output,session) {
     content=function(file) {
       x <- copy(daftar()); p <- ctx$param()
       if(nrow(x)) x[, `:=`(Tahun_akhir=p$tahun,Ambang_PUS=p$pus,Ambang_desa=p$desa,Lingkup=lingkup_nama[ctx$lingkup()+1L])]
-      fwrite(x,file,bom=TRUE,na="—")
+      fwrite(x,file,bom=TRUE,na="\u2014")
     },contentType="text/csv")
 })
 

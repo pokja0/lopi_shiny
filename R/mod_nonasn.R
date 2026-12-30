@@ -30,14 +30,14 @@ nonasn_ui <- function(id) {
       action=selectInput(ns("tingkat"),"Tingkat wilayah",
         pilihan_tingkat,
         selected="prov",selectize=FALSE,width="165px"),
-      hint="Tabel mengikuti filter dan tingkat wilayah. Desa dan PUS Non-ASN dari cakupan 821 kecamatan Juni 2026; tanda — berarti data belum tersedia.")
+      hint="Tabel mengikuti filter dan tingkat wilayah. Desa dan PUS Non-ASN dari cakupan 821 kecamatan Juni 2026; tanda \u2014 berarti data belum tersedia.")
   )
 }
 
 nonasn_server <- function(id,ctx) moduleServer(id,function(input,output,session) {
   tingkat <- reactive(input$tingkat %||% "prov")
   satuan <- reactive(c(prov="provinsi",kab="kabupaten/kota",kec="kecamatan")[[tingkat()]])
-  bands <- c("<25","25–34","35–44","45–54","55+")
+  bands <- c("<25","25\u201334","35\u201344","45\u201354","55+")
 
   data_wilayah <- reactive({
     w <- ctx$w()
@@ -94,7 +94,7 @@ nonasn_server <- function(id,ctx) moduleServer(id,function(input,output,session)
   })
 
   angka_ringkas <- function(x) {
-    if(is.na(x)) return("—")
+    if(is.na(x)) return("\u2014")
     if(abs(x-round(x))<0.05) angka(x,0) else angka(x,1)
   }
 
@@ -140,19 +140,19 @@ nonasn_server <- function(id,ctx) moduleServer(id,function(input,output,session)
     kip_non <- nilai_status(s,"Non-ASN","kip")
     kip_asn <- nilai_status(s,"ASN","kip")
     kumpulan(
-      kpi("Non-ASN",if(total>0) angka(n_non) else "—",
-        if(total>0) paste0(persen(n_non,total)," dari ",angka(total)," petugas · K/0 Des 2026")
+      kpi("Non-ASN",if(total>0) angka(n_non) else "\u2014",
+        if(total>0) paste0(persen(n_non,total)," dari ",angka(total)," petugas \u00b7 K/0 Des 2026")
         else label_tanpa_catatan,
         "people",hint="Jumlah petugas Non-ASN yang tercatat di K/0. Data ini mendukung usulan prioritas PPPK dan tidak mengurangi kebutuhan formasi ASN.",tone="emas"),
-      kpi("Median usia Non-ASN",if(is.na(med_non)) "—" else angka(med_non,1),
-        if(is.na(med_asn)) "tahun · Median usia ASN belum tersedia" else paste0("tahun · ASN ",angka(med_asn,1)," tahun"),
+      kpi("Median usia Non-ASN",if(is.na(med_non)) "\u2014" else angka(med_non,1),
+        if(is.na(med_asn)) "tahun \u00b7 Median usia ASN belum tersedia" else paste0("tahun \u00b7 ASN ",angka(med_asn,1)," tahun"),
         "calendar-event",hint="Usia dihitung per 23 Desember 2026. Usia di bawah 20 tahun dan tanggal lahir pengganti tahun 2007 dikecualikan.",tone="biru"),
-      kpi("Pendidikan D3 ke atas",if(n_non>0) persen(d3_non,n_non) else "—",
-        if(n_non>0) paste0(angka(d3_non)," orang · ASN ",persen(d3_asn,n_asn))
+      kpi("Pendidikan D3 ke atas",if(n_non>0) persen(d3_non,n_non) else "\u2014",
+        if(n_non>0) paste0(angka(d3_non)," orang \u00b7 ASN ",persen(d3_asn,n_asn))
         else label_tanpa_nonasn,
         "mortarboard",hint="Persentase Non-ASN berpendidikan D3, D4/S1, atau S2.",tone="hijau"),
-      kpi("KIP/Konseling",if(n_non>0) persen(kip_non,n_non) else "—",
-        if(n_non>0) paste0(angka(kip_non)," orang · ASN ",persen(kip_asn,n_asn))
+      kpi("KIP/Konseling",if(n_non>0) persen(kip_non,n_non) else "\u2014",
+        if(n_non>0) paste0(angka(kip_non)," orang \u00b7 ASN ",persen(kip_asn,n_asn))
         else label_tanpa_nonasn,
         "patch-check",hint="Persentase Non-ASN dengan catatan pelatihan KIP/Konseling pada kolom Pelatihan Teknis K/0.",tone="jingga")
     )
@@ -174,7 +174,7 @@ nonasn_server <- function(id,ctx) moduleServer(id,function(input,output,session)
       tags$p(tags$strong("Non-ASN sebagai kandidat prioritas PPPK."),
         paste0(" Non-ASN ",persen(n_non,total)," dari ",angka(total),
           " petugas K/0 di wilayah ini (",angka(n_non)," orang), median usia ",
-          ifelse(is.na(med_non),"—",paste0(angka(med_non,1)," tahun")),", ",
+          ifelse(is.na(med_non),"\u2014",paste0(angka(med_non,1)," tahun")),", ",
           persen(d3_non,n_non)," berpendidikan D3 ke atas (",angka(d3_non),
           " orang), dan KIP/Konseling tercatat ",persen(kip_non,n_non),".",desa_txt)),
       tags$p("Data ini mendukung usulan prioritas PPPK dan tidak mengurangi kebutuhan formasi ASN."))
@@ -189,14 +189,14 @@ nonasn_server <- function(id,ctx) moduleServer(id,function(input,output,session)
       mx <- suppressWarnings(max(c(a,b),na.rm=TRUE))
       if(!is.finite(mx) || mx<=0) mx <- 1
       lebar <- function(v) if(is.na(v)) 0 else round(100*v/mx,1)
-      teks <- function(v) if(is.na(v)) "—" else paste0(angka(v,des),akhiran)
+      teks <- function(v) if(is.na(v)) "\u2014" else paste0(angka(v,des),akhiran)
       div(class="banding-baris",
         div(class="banding-nama",label),
         div(class="banding-dual",
-          div(class="banding-item non",title=paste0(label," — Non-ASN dominan"),
+          div(class="banding-item non",title=paste0(label," \u2014 Non-ASN dominan"),
             div(class="banding-lacak",tags$i(style=paste0("width:",lebar(a),"%"))),
             span(class="banding-nilai",teks(a))),
-          div(class="banding-item asn",title=paste0(label," — ASN dominan"),
+          div(class="banding-item asn",title=paste0(label," \u2014 ASN dominan"),
             div(class="banding-lacak",tags$i(style=paste0("width:",lebar(b),"%"))),
             span(class="banding-nilai",teks(b)))))
     }
@@ -224,7 +224,7 @@ nonasn_server <- function(id,ctx) moduleServer(id,function(input,output,session)
     txt_asn <- if(is.na(n_asn) || n_asn==0) "ASN dominan: tidak ada kecamatan pada filter ini"
       else paste0("ASN dominan: ",angka(n_asn)," kecamatan (FTE ASN ",angka_ringkas(fasn),
         "; FTE Non-ASN ",angka_ringkas(fnon2),")")
-    ket(paste0(txt_non," · ",txt_asn,". ",
+    ket(paste0(txt_non," \u00b7 ",txt_asn,". ",
       if(cd$seimbang>0) paste0(angka(cd$seimbang)," kecamatan seimbang tidak disertakan. ") else "",
       "Angka merangkum layanan faskes per kecamatan; perbedaan antarkelompok tidak menunjukkan kinerja per petugas atau sebab-akibat."))
   })
@@ -264,7 +264,7 @@ nonasn_server <- function(id,ctx) moduleServer(id,function(input,output,session)
     if(is.null(u)) return(ket("Data usia tidak tersedia untuk wilayah ini."))
     non <- u[["Non-ASN"]]; asn <- u[["ASN"]]
     if(non$n==0 && asn$n==0) return(ket("Data usia tidak tersedia untuk wilayah ini."))
-    bawah_non <- sum(non$n_band[c("<25","25–34")]); bawah_asn <- sum(asn$n_band[c("<25","25–34")])
+    bawah_non <- sum(non$n_band[c("<25","25\u201334")]); bawah_asn <- sum(asn$n_band[c("<25","25\u201334")])
     anom_non <- nilai_status(s,"Non-ASN","usia_anomali")
     anom_asn <- nilai_status(s,"ASN","usia_anomali")
     ket(paste0("Median usia Non-ASN ",angka(non$median,1)," tahun (n=",angka(non$n),
@@ -331,7 +331,7 @@ nonasn_server <- function(id,ctx) moduleServer(id,function(input,output,session)
     if(n_non==0 && n_asn==0) return(ket("Data pendidikan dan pelatihan tidak tersedia untuk wilayah ini."))
     nb_non <- nilai_status(s,"Non-ASN","nbina_total")/max(nilai_status(s,"Non-ASN","nbina_n"),1)
     nb_asn <- nilai_status(s,"ASN","nbina_total")/max(nilai_status(s,"ASN","nbina_n"),1)
-    pct <- function(v) if(is.na(v)) "—" else paste0(angka(v,1),"%")
+    pct <- function(v) if(is.na(v)) "\u2014" else paste0(angka(v,1),"%")
     ket(paste0("Pendidikan D3 ke atas mencakup ",pct(x$non[1])," Non-ASN dan ",pct(x$asn[1]),
       " ASN; program studi kesehatan mencakup ",pct(x$non[2])," Non-ASN dan ",pct(x$asn[2]),
       " ASN. KIP/Konseling tercatat untuk ",pct(x$non[3])," Non-ASN dan ",pct(x$asn[3]),
@@ -345,7 +345,7 @@ nonasn_server <- function(id,ctx) moduleServer(id,function(input,output,session)
       p <- copy(data_kecamatan())
       if(!nrow(p)) return(NULL)
       p[,kec:=wilayah$kec[match(kode,wilayah$kode)]]
-      p[,Wilayah:=paste0(judul(kec)," · ",judul(kab))]
+      p[,Wilayah:=paste0(judul(kec)," \u00b7 ",judul(kab))]
       dn <- saring(konteks$non,w)
       if(nrow(dn)) {
         dn <- dn[,.(Desa=sum(desa_non),PUS=sum(mandiri)),by=kode]
@@ -372,7 +372,7 @@ nonasn_server <- function(id,ctx) moduleServer(id,function(input,output,session)
       } else {
         pp <- p[,.(NonASN=sum(non),Total=sum(total),Motor=sum(motor_non),
                    Android=sum(android_non)),by=.(prov,kab)]
-        pp[,Wilayah:=paste0(judul(kab)," · ",judul(prov))]
+        pp[,Wilayah:=paste0(judul(kab)," \u00b7 ",judul(prov))]
         if(nrow(dn)) {
           dd <- dn[,.(Desa=sum(desa_non),PUS=sum(mandiri)),by=.(prov,kab)]
           x <- merge(pp,dd,by=c("prov","kab"),all.x=TRUE)
@@ -398,8 +398,8 @@ nonasn_server <- function(id,ctx) moduleServer(id,function(input,output,session)
     z <- tabel_interaktif(x,label=label,page_size=10L,page_sizes=ukuran)
     tagList(
       div(class="tabel-wilayah",z),
-      ket(paste0("Tabel lengkap · ",angka(n)," ",satuan(),
-        " · Non-ASN dan petugas dari SIGA K/0 23 Desember 2026 · desa dan PUS dari cakupan 821 kecamatan Sulawesi Juni 2026. Tanda — berarti data penugasan desa belum tersedia."))
+      ket(paste0("Tabel lengkap \u00b7 ",angka(n)," ",satuan(),
+        " \u00b7 Non-ASN dan petugas dari SIGA K/0 23 Desember 2026 \u00b7 desa dan PUS dari cakupan 821 kecamatan Sulawesi Juni 2026. Tanda \u2014 berarti data penugasan desa belum tersedia."))
     )
   })
 })

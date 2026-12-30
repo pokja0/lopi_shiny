@@ -33,14 +33,14 @@ shiny::testServer(server, {
   stopifnot(grepl("Pagimana",zdiv,fixed=TRUE), grepl("Pamboang",zdiv,fixed=TRUE),
             grepl("#B42318",zdiv,fixed=TRUE))
   zsan <- as.character(output[["utama-sankey"]])
-  stopifnot(grepl("Asal · Sulawesi Selatan",zsan,fixed=TRUE),
-            grepl("Tujuan · Sulawesi Selatan",zsan,fixed=TRUE))
+  stopifnot(grepl("Asal \u00b7 Sulawesi Selatan",zsan,fixed=TRUE),
+            grepl("Tujuan \u00b7 Sulawesi Selatan",zsan,fixed=TRUE))
   session$setInputs(`utama-divergen_view`="tabel")
   memuat("utama-catatan_divergen","Tabel lengkap")
-  memuat("utama-tabel_divergen","Tabel lengkap · 1.007 kecamatan")
+  memuat("utama-tabel_divergen","Tabel lengkap \u00b7 1.007 kecamatan")
   session$setInputs(`utama-divergen_level`="prov")
   memuat("utama-catatan_divergen","Tingkat Provinsi")
-  memuat("utama-tabel_divergen","Tabel lengkap · 6 provinsi")
+  memuat("utama-tabel_divergen","Tabel lengkap \u00b7 6 provinsi")
   session$setInputs(`utama-divergen_view`="grafik")
   stopifnot(grepl("Sulawesi Utara",as.character(output[["utama-divergen"]]),fixed=TRUE))
   session$setInputs(`utama-divergen_level`="kab")
@@ -63,17 +63,17 @@ shiny::testServer(server, {
   memuat("utama-jalur","11 formasi masuk")
   session$setInputs(`utama-sankey_level`="kab")
   memuat("utama-catatan_sankey","Tingkat Kabupaten/kota")
-  stopifnot(grepl("Asal · ",as.character(output[["utama-sankey"]]),fixed=TRUE))
+  stopifnot(grepl("Asal \u00b7 ",as.character(output[["utama-sankey"]]),fixed=TRUE))
   session$setInputs(prov="*",kab="MAMUJU",`utama-sankey_level`="kec")
   memuat("utama-catatan_sankey","Tingkat Kecamatan")
   memuat("utama-tabel_sankey","9 aliran")
-  stopifnot(grepl("Kalumpang · Mamuju",as.character(output[["utama-sankey"]]),fixed=TRUE))
+  stopifnot(grepl("Kalumpang \u00b7 Mamuju",as.character(output[["utama-sankey"]]),fixed=TRUE))
   session$setInputs(prov="*",kab="*",`utama-sankey_level`="kec")
   memuat("utama-catatan_sankey","Tingkat Kecamatan")
   memuat("utama-catatan_sankey","Gulir di dalam diagram")
   memuat("utama-tabel_sankey","294 aliran")
   zkec <- as.character(output[["utama-sankey"]])
-  stopifnot(grepl("Asal · ",zkec,fixed=TRUE),grepl("Tujuan · ",zkec,fixed=TRUE),
+  stopifnot(grepl("Asal \u00b7 ",zkec,fixed=TRUE),grepl("Tujuan \u00b7 ",zkec,fixed=TRUE),
             !grepl("terlalu padat",teks("utama-catatan_sankey"),fixed=TRUE))
   session$setInputs(`utama-sankey_view`="tabel")
   memuat("utama-catatan_sankey","Tabel lengkap")
@@ -82,7 +82,7 @@ shiny::testServer(server, {
   memuat("utama-catatan_sankey","Tingkat Kabupaten/kota")
   memuat("utama-catatan_sankey","Gulir di dalam diagram")
   zkab <- as.character(output[["utama-sankey"]])
-  stopifnot(grepl("Asal · ",zkab,fixed=TRUE),grepl("Tujuan · ",zkab,fixed=TRUE))
+  stopifnot(grepl("Asal \u00b7 ",zkab,fixed=TRUE),grepl("Tujuan \u00b7 ",zkab,fixed=TRUE))
   session$setInputs(`utama-sankey_level`="prov",prov="*",pus=1000,desa=5)
   memuat("utama-angka","58,7%")
   memuat("peta-halaman","81 baris")
@@ -99,9 +99,9 @@ shiny::testServer(server, {
   memuat("aman-alat","201 petugas")
   memuat("aman-periode","711 dari 729")
   session$setInputs(kab="GORONTALO")
-  memuat("aman-legenda","Kabupaten Gorontalo · 7 formasi")
+  memuat("aman-legenda","Kabupaten Gorontalo \u00b7 7 formasi")
   session$setInputs(kec="75.01.19")
-  memuat("aman-legenda","Tabongo · 2 formasi")
+  memuat("aman-legenda","Tabongo \u00b7 2 formasi")
   memuat("aman-periode","9 dari 9")
   memuat("aman-alat","Belum ada catatan petugas Non-ASN di K/0")
   session$setInputs(prov="*",kab="*",kec=wilayah[kec=="MANDOLANG",kode][1])
@@ -118,12 +118,12 @@ shiny::testServer(server, {
   memuat("analisis-cakupan_beban","1 FTE = satu petugas penuh waktu")
   memuat("analisis-cakupan_beban","106 kecamatan yang sudah kelebihan petugas")
   memuat("analisis-cakupan_beban","Implikasi kebijakan untuk Sulawesi")
-  memuat("analisis-legenda_beban","Optimal (1–3 desa)")
-  memuat("analisis-legenda_beban","Jenuh (≤1 desa)")
+  memuat("analisis-legenda_beban","Optimal (1\u20133 desa)")
+  memuat("analisis-legenda_beban","Jenuh (\u22641 desa)")
   memuat("analisis-legenda_beban","Kritis (&gt;3 desa atau belum ada catatan petugas di K/0)")
   grafik_beban <- as.character(output[["analisis-beban_kb"]])
-  for (x in c("Belum ada catatan petugas di K/0","≤1 desa","1–2 desa","2–3 desa",
-              "3–4 desa","4–6 desa",">6 desa",
+  for (x in c("Belum ada catatan petugas di K/0","\u22641 desa","1\u20132 desa","2\u20133 desa",
+              "3\u20134 desa","4\u20136 desa",">6 desa",
               "#059669","#64748B","#DC2626","KB baru per 1.000 PUS"))
     stopifnot(grepl(x, grafik_beban, fixed=TRUE))
   stopifnot(!grepl("analisis-ukuran_beban", as.character(ui), fixed=TRUE))
@@ -164,14 +164,14 @@ shiny::testServer(server, {
   memuat("analisis-cakupan_domisili","Wilayah tidak tercakup")
   mamuju <- wilayah[prov=="SULAWESI BARAT" & kab=="MAMUJU" & kec=="MAMUJU",kode]
   session$setInputs(kec=mamuju)
-  memuat("peta-detail","9.043 ÷ 1.000 → 10 ASN")
-  memuat("peta-detail","8 ÷ 5 → 2 ASN")
+  memuat("peta-detail","9.043 \u00f7 1.000 \u2192 10 ASN")
+  memuat("peta-detail","8 \u00f7 5 \u2192 2 ASN")
   memuat("peta-detail","melebihi kapasitas desa/kelurahan")
   stopifnot(hasil()$perlu==8, hasil()$butuh_pus==10)
   session$setInputs(pus=1500,desa=3)
   memuat("utama-angka","Tidak ada kekurangan awal")
-  memuat("peta-detail","9.043 ÷ 1.500 → 7 ASN")
-  memuat("peta-detail","8 ÷ 3 → 3 ASN")
+  memuat("peta-detail","9.043 \u00f7 1.500 \u2192 7 ASN")
+  memuat("peta-detail","8 \u00f7 3 \u2192 3 ASN")
   stopifnot(hasil()$perlu==7)
   session$setInputs(pus=1000,desa=5)
   bir <- basis[kec=="BIRINGKANAYA"]
@@ -210,7 +210,7 @@ shiny::testServer(server, {
   memuat("peta-detail","Formasi kosong karena pensiun per tahun")
   csv <- fread(output[["peta-unduh"]])
   stopifnot(nrow(csv)==1, !is.na(csv[['ASN tercatat']]), !is.na(csv[['Formasi kosong karena pensiun']]),
-            csv$Verifikasi!="", csv[['Kebutuhan minimum']]=="—")
+            csv$Verifikasi!="", csv[['Kebutuhan minimum']]=="\u2014")
   # Menu Non-ASN: capaian, usia, dan keahlian; tidak mengubah simulasi formasi.
   session$setInputs(menu="nonasn",prov="*",kab="*",kec="*",periode="2031",
     pus=1000,desa=5,lingkup="3",`nonasn-tingkat`="prov")
@@ -220,9 +220,9 @@ shiny::testServer(server, {
   memuat("nonasn-ringkas","34,1")
   memuat("nonasn-ringkas","ASN 43,6 tahun")
   memuat("nonasn-ringkas","60,5%")
-  memuat("nonasn-ringkas","995 orang · ASN 74,6%")
+  memuat("nonasn-ringkas","995 orang \u00b7 ASN 74,6%")
   memuat("nonasn-ringkas","9,4%")
-  memuat("nonasn-ringkas","154 orang · ASN 39,7%")
+  memuat("nonasn-ringkas","154 orang \u00b7 ASN 39,7%")
   memuat("nonasn-catatan","tidak mengurangi kebutuhan formasi ASN")
   memuat("nonasn-catatan","34,1 tahun")
   memuat("nonasn-catatan","60,5% berpendidikan D3 ke atas")
@@ -249,25 +249,25 @@ shiny::testServer(server, {
   memuat("nonasn-catatan_keahlian","Rata-rata desa binaan per petugas sebesar 1,3 untuk Non-ASN dan 2,5 untuk ASN")
   zusia <- as.character(output[["nonasn-usia"]])
   zkeah <- as.character(output[["nonasn-keahlian"]])
-  stopifnot(grepl("25–34",zusia,fixed=TRUE),grepl("Non-ASN",zusia,fixed=TRUE),
+  stopifnot(grepl("25\u201334",zusia,fixed=TRUE),grepl("Non-ASN",zusia,fixed=TRUE),
             grepl("ASN",zusia,fixed=TRUE),
             grepl("Pendidikan D3 ke atas",zkeah,fixed=TRUE),
             grepl("KIP/Konseling",zkeah,fixed=TRUE),
             grepl("Non-ASN",zkeah,fixed=TRUE))
-  memuat("nonasn-tabel_ui","Tabel lengkap · 6 provinsi")
+  memuat("nonasn-tabel_ui","Tabel lengkap \u00b7 6 provinsi")
   session$setInputs(`nonasn-tingkat`="kab")
-  memuat("nonasn-tabel_ui","Tabel lengkap · 81 kabupaten/kota")
+  memuat("nonasn-tabel_ui","Tabel lengkap \u00b7 81 kabupaten/kota")
   session$setInputs(`nonasn-tingkat`="kec")
-  memuat("nonasn-tabel_ui","Tabel lengkap · 1.020 kecamatan")
+  memuat("nonasn-tabel_ui","Tabel lengkap \u00b7 1.020 kecamatan")
   session$setInputs(prov="SULAWESI BARAT",kab="*",kec="*",`nonasn-tingkat`="prov")
   memuat("nonasn-ringkas","0,2% dari 407 petugas")
   memuat("nonasn-catatan","1.400 PUS")
-  memuat("nonasn-tabel_ui","Tabel lengkap · 1 provinsi")
+  memuat("nonasn-tabel_ui","Tabel lengkap \u00b7 1 provinsi")
   # Filter kecamatan harus memakai angka kecamatan, bukan total kabupaten/kota.
   session$setInputs(prov="SULAWESI SELATAN",kab="JENEPONTO",kec="73.04.11",
     `nonasn-tingkat`="prov")
   memuat("nonasn-ringkas","80,0% dari 30 petugas")
-  memuat("nonasn-tabel_ui","Tabel lengkap · 1 provinsi")
+  memuat("nonasn-tabel_ui","Tabel lengkap \u00b7 1 provinsi")
   stopifnot(!grepl("131",as.character(output[["nonasn-tabel_ui"]]$html),fixed=TRUE))
   invisible(as.character(output[["nonasn-capaian"]]))
   invisible(as.character(output[["nonasn-catatan_capaian"]]))

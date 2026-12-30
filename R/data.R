@@ -12,10 +12,10 @@ jalur <- c("Satu kabupaten/kota", "Lintas kabupaten/kota", "Lintas provinsi")
 pihak <- c("Pemda dan OPD", "Perwakilan BKKBN provinsi dan Pemda",
            "Dua eselon II, koordinasi BKN dan KemenPANRB")
 angka <- function(x, des=0) {
-  ifelse(is.na(x), "—", formatC(x, format="f", digits=des, big.mark=".", decimal.mark=","))
+  ifelse(is.na(x), "\u2014", formatC(x, format="f", digits=des, big.mark=".", decimal.mark=","))
 }
 persen <- function(n, d, des=1) {
-  ifelse(is.na(d) | d == 0, "—", paste0(angka(100*n/d, des), "%"))
+  ifelse(is.na(d) | d == 0, "\u2014", paste0(angka(100*n/d, des), "%"))
 }
 judul <- function(x) tools::toTitleCase(tolower(x))
 nama_pilihan <- function(x, semua) {

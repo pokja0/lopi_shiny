@@ -43,7 +43,7 @@ tag_kecil <- function(teks) span(class="tanda",teks)
 ket <- function(...) div(class="keterangan",...)
 # Format angka Indonesia untuk tabel.
 format_angka <- function(x,des=0) {
-  ifelse(is.na(x),"—",formatC(x,format="f",digits=des,big.mark=".",decimal.mark=","))
+  ifelse(is.na(x),"\u2014",formatC(x,format="f",digits=des,big.mark=".",decimal.mark=","))
 }
 # Tabel HTML statis tanpa paket tambahan.
 tabel <- function(d,des=0,baris_total=integer()) {
@@ -54,7 +54,7 @@ tabel <- function(d,des=0,baris_total=integer()) {
     v <- d[[j]]
     if(is.numeric(v)) format_angka(v,des)
     else {
-      z <- as.character(v); z[is.na(z)] <- "—"; htmltools::htmlEscape(z)
+      z <- as.character(v); z[is.na(z)] <- "\u2014"; htmltools::htmlEscape(z)
     }
   })
   header <- paste0("<th",ifelse(num,' class="num"',''),">",
@@ -79,9 +79,9 @@ tabel_interaktif <- function(d,des=0,label=NULL,page_size=10L,page_sizes=NULL,wa
   }
   num <- names(x)[vapply(x,is.numeric,logical(1))]
   cols <- setNames(lapply(names(x),function(nm)
-    if(nm %in% num) reactable::colDef(align="right",na="—",
+    if(nm %in% num) reactable::colDef(align="right",na="\u2014",
       format=reactable::colFormat(separators=TRUE,digits=des,locales="id-ID"))
-    else reactable::colDef(align="left",na="—")),names(x))
+    else reactable::colDef(align="left",na="\u2014")),names(x))
   if(!is.null(warna_positif) && warna_positif$kolom %in% names(x)) {
     js_style <- htmlwidgets::JS(sprintf(
       "function(rowInfo){var v=rowInfo.values['%s'];return(v&&v>0)?{color:'%s',fontWeight:600}:{};}",
@@ -101,7 +101,7 @@ tabel_interaktif <- function(d,des=0,label=NULL,page_size=10L,page_sizes=NULL,wa
       searchPlaceholder="Cari",searchLabel="Cari",
       pageNext="Berikutnya",pagePrevious="Sebelumnya",
       pageNumbers="Halaman {page} dari {pages}",
-      pageInfo="{rowStart}–{rowEnd} dari {rows} baris",
+      pageInfo="{rowStart}\u2013{rowEnd} dari {rows} baris",
       pageSizeOptions="Tampilkan {rows} baris",
       noData="Tidak ada data"))
 }

@@ -35,7 +35,7 @@ ikhtisar_ui <- function(id) {
         selectInput(ns("divergen_level"),"Tingkat wilayah",
           pilihan_tingkat,
           selected="kec",selectize=FALSE,width="160px")),
-      hint="“Sebelum” = kekurangan awal; “Sesudah” = sisa kekurangan. Delapan wilayah terbesar tiap sisi; pilih Tabel lengkap untuk semua wilayah.",
+      hint="\u201cSebelum\u201d = kekurangan awal; \u201cSesudah\u201d = sisa kekurangan. Delapan wilayah terbesar tiap sisi; pilih Tabel lengkap untuk semua wilayah.",
       cls="penuh"),
     panel("Asal dan tujuan formasi",
       conditionalPanel(
@@ -68,7 +68,7 @@ ikhtisar_server <- function(id,ctx) moduleServer(id,function(input,output,sessio
     tagList(
       div(class="keputusan-utama",
         div(class="keputusan-inti tone-jingga",
-          div(class="keputusan-eyebrow",paste("Keputusan utama ·",lingkup_nama[ctx$lingkup()+1L])),
+          div(class="keputusan-eyebrow",paste("Keputusan utama \u00b7",lingkup_nama[ctx$lingkup()+1L])),
           div(class="keputusan-label",label_formasi[["sisa"]]),
           div(class="keputusan-nilai",angka(sisa)),
           div(class="keputusan-sub",paste(angka(sum(d$sisa>0)),"kecamatan masih kekurangan")),
@@ -77,7 +77,7 @@ ikhtisar_server <- function(id,ctx) moduleServer(id,function(input,output,sessio
                 style=sprintf("width:%.1f%%",if(is.na(teratasi)) 0 else min(100,max(0,teratasi))))),
           div(class="keputusan-ket",
             "Kekurangan yang teratasi ",strong(persen(awal-sisa,awal)),
-            if(awal>0) paste0(" · ",angka(awal-sisa)," dari ",angka(awal)," formasi") else " · Tidak ada kekurangan awal")),
+            if(awal>0) paste0(" \u00b7 ",angka(awal-sisa)," dari ",angka(awal)," formasi") else " \u00b7 Tidak ada kekurangan awal")),
         div(class="keputusan-pendukung",
           div(class="keputusan-alur",
             span("Kekurangan awal",strong(angka(awal))),ico("arrow-right"),
@@ -91,7 +91,7 @@ ikhtisar_server <- function(id,ctx) moduleServer(id,function(input,output,sessio
                 "arrow-left-right",hint="Formasi kosong karena pensiun yang dialihkan ke kecamatan lain, dihitung di kecamatan asal.",tone="emas"),
             kpi(label_teratasi,persen(awal-sisa,awal),
                 if(awal>0) paste(angka(awal-sisa),"dari",angka(awal),"formasi") else "Tidak ada kekurangan awal",
-                "graph-down-arrow",hint="Persentase kekurangan awal yang dipenuhi formasi masuk; — bila kekurangan awal nol.",tone="hijau")
+                "graph-down-arrow",hint="Persentase kekurangan awal yang dipenuhi formasi masuk; \u2014 bila kekurangan awal nol.",tone="hijau")
           )
         )
       )
@@ -161,7 +161,7 @@ ikhtisar_server <- function(id,ctx) moduleServer(id,function(input,output,sessio
       warna_positif=list(kolom=label_formasi[["sisa"]],warna=jingga))
     tagList(
       div(class="tabel-wilayah",z),
-      ket(paste(label_formasi[["perlu"]],angka(sum(d$perlu)),"ASN ·",angka(sum(d$asn)),"ASN tercatat"))
+      ket(paste(label_formasi[["perlu"]],angka(sum(d$perlu)),"ASN \u00b7",angka(sum(d$asn)),"ASN tercatat"))
     )
   })
   output$jalur <- renderUI({
@@ -208,13 +208,13 @@ ikhtisar_server <- function(id,ctx) moduleServer(id,function(input,output,sessio
       zz <- z[,.(kurang=sum(kurang),lebih=sum(lebih),perlu=sum(perlu),
                  asn=sum(asn),akhir=sum(akhir),awal=sum(awal),n_kec=.N),by=.(prov,kab)]
       zz[,`:=`(nama=judul(kab),sub=judul(prov),chart_name=judul(kab),
-               tabel_name=paste0(judul(kab)," · ",judul(prov)))]
+               tabel_name=paste0(judul(kab)," \u00b7 ",judul(prov)))]
       setorder(zz,prov,kab)
     } else {
       zz <- z
-      zz[,`:=`(nama=judul(kec),sub=paste0(judul(kab)," · ",judul(prov)),
-               chart_name=paste0(judul(kec)," · ",judul(kab)),
-               tabel_name=paste0(judul(kec)," · ",judul(kab)),n_kec=1L)]
+      zz[,`:=`(nama=judul(kec),sub=paste0(judul(kab)," \u00b7 ",judul(prov)),
+               chart_name=paste0(judul(kec)," \u00b7 ",judul(kab)),
+               tabel_name=paste0(judul(kec)," \u00b7 ",judul(kab)),n_kec=1L)]
       setorder(zz,prov,kab,kec)
     }
     kurang <- zz[kurang > 0][order(-kurang,-awal,chart_name)]
@@ -240,10 +240,10 @@ ikhtisar_server <- function(id,ctx) moduleServer(id,function(input,output,sessio
     x <- data_divergen()
     view <- input$divergen_view %||% "grafik"
     if(is.null(x)) return(kosong(pesan_verifikasi))
-    ket(paste0(x$label, " · Tingkat ", x$nama_tingkat, " · ",
-               if(identical(view,"tabel")) "Tabel lengkap · " else "",
+    ket(paste0(x$label, " \u00b7 Tingkat ", x$nama_tingkat, " \u00b7 ",
+               if(identical(view,"tabel")) "Tabel lengkap \u00b7 " else "",
                label_formasi[[x$mode]]," ", angka(x$total_kurang), " formasi di ",
-               angka(x$n_kurang), " ", x$satuan, " · Kelebihan ASN ",
+               angka(x$n_kurang), " ", x$satuan, " \u00b7 Kelebihan ASN ",
                angka(x$total_lebih), " orang di ", angka(x$n_lebih), " ", x$satuan, "."))
   })
 
@@ -255,7 +255,7 @@ ikhtisar_server <- function(id,ctx) moduleServer(id,function(input,output,sessio
     z <- tabel_interaktif(x$tabel,page_size=10L,page_sizes=ukuran)
     tagList(
       div(class="tabel-wilayah",z),
-      ket(paste("Tabel lengkap ·",angka(n),x$satuan))
+      ket(paste("Tabel lengkap \u00b7",angka(n),x$satuan))
     )
   })
 
@@ -275,9 +275,9 @@ ikhtisar_server <- function(id,ctx) moduleServer(id,function(input,output,sessio
         tip <- paste0("<b>",z$nama[i],"</b>",
           if(nzchar(z$sub[i])) paste0("<br>",z$sub[i]) else "",
           "<br>",baris,
-          "<br>Kebutuhan minimum: ",angka(z$perlu[i])," · ASN tercatat: ",angka(z$asn[i]),
-          if(identical(x$mode,"sisa")) paste0(" · ",label_asn[["akhir"]],": ",angka(z$akhir[i])) else "",
-          if(!identical(x$level,"kec")) paste0(" · ",angka(z$n_kec[i])," kecamatan") else "")
+          "<br>Kebutuhan minimum: ",angka(z$perlu[i])," \u00b7 ASN tercatat: ",angka(z$asn[i]),
+          if(identical(x$mode,"sisa")) paste0(" \u00b7 ",label_asn[["akhir"]],": ",angka(z$akhir[i])) else "",
+          if(!identical(x$level,"kec")) paste0(" \u00b7 ",angka(z$n_kec[i])," kecamatan") else "")
         list(name=z$chart_name[i],
              value=unname(nilai),
              label=list(show=TRUE,position=if(arah=="kurang") "left" else "right",
@@ -330,15 +330,15 @@ ikhtisar_server <- function(id,ctx) moduleServer(id,function(input,output,sessio
     asal_lbl <- switch(level,
       prov=judul(m$d$prov[a$asal]),
       kab=judul(m$d$kab[a$asal]),
-      kec=paste0(judul(m$d$kec[a$asal])," · ",judul(m$d$kab[a$asal])))
+      kec=paste0(judul(m$d$kec[a$asal])," \u00b7 ",judul(m$d$kab[a$asal])))
     tujuan_lbl <- switch(level,
       prov=judul(m$d$prov[a$tujuan]),
       kab=judul(m$d$kab[a$tujuan]),
-      kec=paste0(judul(m$d$kec[a$tujuan])," · ",judul(m$d$kab[a$tujuan])))
+      kec=paste0(judul(m$d$kec[a$tujuan])," \u00b7 ",judul(m$d$kab[a$tujuan])))
     x <- data.table(formasi=1L,asal=asal_lbl,tujuan=tujuan_lbl,
                     asal_key=kunci_asal,tujuan_key=kunci_tujuan)[
       ,.(formasi=.N),by=.(asal,tujuan,asal_key,tujuan_key)]
-    x[,`:=`(from=paste0("Asal · ",asal),to=paste0("Tujuan · ",tujuan))]
+    x[,`:=`(from=paste0("Asal \u00b7 ",asal),to=paste0("Tujuan \u00b7 ",tujuan))]
     # Urutkan node dan baris tabel menurut hierarki wilayah: provinsi, kab/kota, kecamatan.
     x <- x[order(asal_key,tujuan_key)]
     tabel_x <- x[,.(Asal=asal,Tujuan=tujuan,Formasi=formasi)]
@@ -361,8 +361,8 @@ ikhtisar_server <- function(id,ctx) moduleServer(id,function(input,output,sessio
     x <- data_sankey()
     view <- input$sankey_view %||% "sankey"
     if(is.null(x)) return(ket(pesan_tanpa_aliran))
-    ket(paste0("Tingkat ",x$nama_tingkat," · ",if(identical(view,"tabel")) "Tabel lengkap" else "Sankey",
-               " · ",angka(x$formasi)," dari ",angka(x$total),
+    ket(paste0("Tingkat ",x$nama_tingkat," \u00b7 ",if(identical(view,"tabel")) "Tabel lengkap" else "Sankey",
+               " \u00b7 ",angka(x$formasi)," dari ",angka(x$total),
                " formasi dialihkan di Sulawesi berasal dari atau menuju wilayah ini. Formasi tetap di asal (",
                angka(sum(ctx$model()$d$tetap)),") tidak ditampilkan.",
                if(!identical(view,"tabel") && x$n_link > 35) " Gulir di dalam diagram untuk melihat seluruh wilayah." else ""))
@@ -376,8 +376,8 @@ ikhtisar_server <- function(id,ctx) moduleServer(id,function(input,output,sessio
     z <- tabel_interaktif(x$tabel,page_size=10L,page_sizes=ukuran)
     tagList(
       div(class="tabel-wilayah",z),
-      ket(paste0("Tabel lengkap · ",angka(n)," aliran · total ",angka(sum(x$tabel$Formasi)),
-                 " formasi · tingkat ",x$nama_tingkat,"."))
+      ket(paste0("Tabel lengkap \u00b7 ",angka(n)," aliran \u00b7 total ",angka(sum(x$tabel$Formasi)),
+                 " formasi \u00b7 tingkat ",x$nama_tingkat,"."))
     )
   })
 
@@ -395,7 +395,7 @@ ikhtisar_server <- function(id,ctx) moduleServer(id,function(input,output,sessio
     bagan(list(
       tooltip=list(trigger="item",confine=TRUE,backgroundColor=tinta,borderWidth=0,
         textStyle=list(color="#fff",fontSize=13.5,fontFamily="Rubik, sans-serif"),
-        formatter=js("p => p.dataType==='edge' ? p.data.source + ' → ' + p.data.target + '<br>' + Number(p.value).toLocaleString('id-ID') + ' formasi' : p.name + '<br>' + Number(p.value).toLocaleString('id-ID') + ' formasi'")),
+        formatter=js("p => p.dataType==='edge' ? p.data.source + ' \u2192 ' + p.data.target + '<br>' + Number(p.value).toLocaleString('id-ID') + ' formasi' : p.name + '<br>' + Number(p.value).toLocaleString('id-ID') + ' formasi'")),
       series=list(list(
         type="sankey",
         left=kiri_kanan,right=kiri_kanan,top=15,bottom=15,

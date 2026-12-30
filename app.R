@@ -63,15 +63,15 @@ ui <- page_navbar(
     div(class="merek",span(class="merek-nama","LOPI ",span("PKB")),
         span(class="merek-panjang","Langkah Optimalisasi Penataan",tags$br(),"Insan ASN PKB/PLKB"))),
   id="menu",selected="utama",lang="id",fillable=FALSE,fluid=TRUE,
-  window_title="LOPI PKB · Langkah Optimalisasi Penataan Insan ASN PKB/PLKB",
+  window_title="LOPI PKB \u00b7 Langkah Optimalisasi Penataan Insan ASN PKB/PLKB",
   theme=tema(),navbar_options=navbar_options(bg="#FFFFFF",theme="light",underline=TRUE),
   header=toolbar,
   halaman(1,ikhtisar_ui("utama")),halaman(2,peta_ui("peta")),
   halaman(3,pengaman_ui("aman")),halaman(4,analisis_ui("analisis")),
   halaman(5,nonasn_ui("nonasn")),
   nav_spacer(),nav_item(actionButton("panduan","Panduan",icon=ico("book"),class="bantuan")),
-  footer=div(class="kaki",span("SIGA · K/0 23 Desember 2026 · Layanan Januari–November 2026"),
-             span(class="penyusun","Cakupan: enam provinsi Sulawesi · Disusun oleh Perwakilan BKKBN Provinsi Sulawesi Barat · Datathon BKN 2026"))
+  footer=div(class="kaki",span("SIGA \u00b7 K/0 23 Desember 2026 \u00b7 Layanan Januari\u2013November 2026"),
+             span(class="penyusun","Cakupan: enam provinsi Sulawesi \u00b7 Disusun oleh Perwakilan BKKBN Provinsi Sulawesi Barat \u00b7 Datathon BKN 2026"))
 )
 server <- function(input,output,session) {
   observeEvent(input$panduan, {
@@ -95,7 +95,7 @@ server <- function(input,output,session) {
         tags$h4("4. Pahami cakupan data"),
         p("Pada data petugas SIGA (K/0), label PNS mencakup PPPK. Keduanya dihitung sebagai ASN. Simulasi mengasumsikan kontrak PPPK diperpanjang sampai BUP. BUP Ahli Madya 60 tahun, Ahli Utama 65 tahun, dan jenjang lain 58 tahun. Tahun 2027 mencakup 146 catatan BUP hingga 2026 yang perlu verifikasi melalui SIASN, termasuk status dan jenjang."),
         p("Menu Non-ASN membandingkan capaian layanan, usia, pendidikan, dan pelatihan serta menampilkan jumlah desa yang hanya dibina Non-ASN. Data ini mendukung usulan prioritas PPPK dan tidak mengurangi kebutuhan formasi ASN."),
-        p("Kemendukbangga/BKKBN mengusulkan formasi dan berkoordinasi dengan BKN serta KemenPANRB. Setiap usulan memerlukan verifikasi jenjang dan persetujuan. Data CPNS dan Peta Jabatan disajikan terpisah. Tanda — berarti data atau hasil tidak tersedia.")),
+        p("Kemendukbangga/BKKBN mengusulkan formasi dan berkoordinasi dengan BKN serta KemenPANRB. Setiap usulan memerlukan verifikasi jenjang dan persetujuan. Data CPNS dan Peta Jabatan disajikan terpisah. Tanda \u2014 berarti data atau hasil tidak tersedia.")),
       footer=modalButton("Tutup")))
   })
   observeEvent(input$reset,{

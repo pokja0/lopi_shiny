@@ -26,8 +26,8 @@ analisis_ui <- function(id) {
 warna_zona <- c(Optimal="#059669",Jenuh="#64748B",Kritis="#DC2626")
 kategori_beban <- function() {
   list(kolom="kelompok_desa",
-    label=c(label_tanpa_catatan,"≤1 desa","1–2 desa","2–3 desa",
-            "3–4 desa","4–6 desa",">6 desa"),
+    label=c(label_tanpa_catatan,"\u22641 desa","1\u20132 desa","2\u20133 desa",
+            "3\u20134 desa","4\u20136 desa",">6 desa"),
     rentang=c(label_tanpa_catatan,
               "Sampai dengan 1 desa/kelurahan per FTE",
               "Lebih dari 1 sampai dengan 2 desa/kelurahan per FTE",
@@ -36,26 +36,26 @@ kategori_beban <- function() {
               "Lebih dari 4 sampai dengan 6 desa/kelurahan per FTE",
               "Lebih dari 6 desa/kelurahan per FTE"),
     zona=c("Kritis","Jenuh","Optimal","Optimal","Kritis","Kritis","Kritis"),
-    legenda_teks=c("Optimal (1–3 desa)","Jenuh (≤1 desa)","Kritis (>3 desa atau belum ada catatan petugas di K/0)"),
+    legenda_teks=c("Optimal (1\u20133 desa)","Jenuh (\u22641 desa)","Kritis (>3 desa atau belum ada catatan petugas di K/0)"),
     legenda_zona=c("Optimal","Jenuh","Kritis"))
 }
 analisis_server <- function(id,ctx) moduleServer(id,function(input,output,session) {
   output$layanan <- renderUI({
     x <- ctx$lok()
     kumpulan(
-      kpi("Pasangan usia subur (PUS)",angka(sum(x$pus)),paste(angka(nrow(x)),"kecamatan · Nov 2026"),"people",tone="biru"),
-      kpi(label_layanan[["modern"]],persen(sum(x$modern),sum(x$pus),2),"dari PUS · Nov 2026","percent",
+      kpi("Pasangan usia subur (PUS)",angka(sum(x$pus)),paste(angka(nrow(x)),"kecamatan \u00b7 Nov 2026"),"people",tone="biru"),
+      kpi(label_layanan[["modern"]],persen(sum(x$modern),sum(x$pus),2),"dari PUS \u00b7 Nov 2026","percent",
           hint="Persentase PUS yang menggunakan kontrasepsi modern.",tone="hijau"),
-      kpi("KB baru",angka(sum(x$baru)),"fasilitas kesehatan · Jan–Nov 2026","hospital",
+      kpi("KB baru",angka(sum(x$baru)),"fasilitas kesehatan \u00b7 Jan\u2013Nov 2026","hospital",
           hint="Jumlah peserta menurut lokasi fasilitas kesehatan. Nilai nol tidak membuktikan tidak adanya layanan.",tone="emas"),
-      kpi(label_layanan[["kbpp"]],angka(sum(x$kbpp)),"fasilitas kesehatan · Jan–Nov 2026","heart-pulse",
+      kpi(label_layanan[["kbpp"]],angka(sum(x$kbpp)),"fasilitas kesehatan \u00b7 Jan\u2013Nov 2026","heart-pulse",
           hint="Peserta KB pascapersalinan dihitung menurut lokasi fasilitas kesehatan. Rujukan rumah sakit dapat melintasi wilayah asal peserta.",tone="hijau"))
   })
   cakupan_provinsi <- reactive({
     w <- ctx$w()
     area <- if(w$prov=="*") "Seluruh Sulawesi" else paste("Provinsi",judul(w$prov))
     if(w$kab!="*" || w$kode!="*") {
-      area <- paste0(area," · Rincian kabupaten/kota dan kecamatan belum tersedia.")
+      area <- paste0(area," \u00b7 Rincian kabupaten/kota dan kecamatan belum tersedia.")
     }
     ket(area)
   })
@@ -67,7 +67,7 @@ analisis_server <- function(id,ctx) moduleServer(id,function(input,output,sessio
     if(nrow(d)>1) x <- rbind(x,c(list(Provinsi="Total Sulawesi"),lapply(x[,-1],sum)))
     tagList(cakupan_provinsi(),tabel(x,baris_total=which(x$Provinsi=="Total Sulawesi")),
       ket("Formasi CPNS 2026 belum diperhitungkan sebagai pengurang angka kekurangan menurut Peta Jabatan."),
-      ket("Peta Jabatan 2026 · SSCASN 28 Des 2026"))
+      ket("Peta Jabatan 2026 \u00b7 SSCASN 28 Des 2026"))
   })
   output$cpns <- renderUI({
     z <- saring(konteks$cpns,ctx$w())
@@ -82,8 +82,8 @@ analisis_server <- function(id,ctx) moduleServer(id,function(input,output,sessio
     rekap <- function(label, data) c(list(kelompok=label),lapply(data[,-1],sum))
     x <- rbind(x[1:2],rekap("Total PKB/PLKB",x[1:2]),x[3],rekap("Total CPNS 2026",x))
     setnames(x,"kelompok","Jabatan")
-    dasar <- if(ctx$w()$prov=="*") "SSCASN · Kemendukbangga/BKKBN · 28 Des 2026" else
-      "SSCASN · Formasi dikelompokkan berdasarkan lokasi provinsi/unit kerja · 28 Des 2026"
+    dasar <- if(ctx$w()$prov=="*") "SSCASN \u00b7 Kemendukbangga/BKKBN \u00b7 28 Des 2026" else
+      "SSCASN \u00b7 Formasi dikelompokkan berdasarkan lokasi provinsi/unit kerja \u00b7 28 Des 2026"
     tagList(cakupan_provinsi(),tabel(x,baris_total=which(x$Jabatan %in% c("Total PKB/PLKB","Total CPNS 2026"))),ket(dasar))
   })
   domisili <- reactive(saring(konteks$domisili,ctx$w()))
@@ -102,8 +102,8 @@ analisis_server <- function(id,ctx) moduleServer(id,function(input,output,sessio
     d <- domisili()
     w <- ctx$w()
     area <- if(w$kode!="*") ctx$lok()$kec[1] else if(w$kab!="*") w$kab else w$prov
-    ket(if(area=="*") "Sulawesi" else judul(area)," · ",
-        if(nrow(d)) paste(angka(sum(d$n)),"petugas ·",angka(uniqueN(d$kode)),"kecamatan · K/0 Desember 2026")
+    ket(if(area=="*") "Sulawesi" else judul(area)," \u00b7 ",
+        if(nrow(d)) paste(angka(sum(d$n)),"petugas \u00b7",angka(uniqueN(d$kode)),"kecamatan \u00b7 K/0 Desember 2026")
         else "Wilayah tidak tercakup dalam analisis domisili K/0 Desember 2026.")
   })
   output$model <- renderUI({
@@ -112,18 +112,18 @@ analisis_server <- function(id,ctx) moduleServer(id,function(input,output,sessio
     indikator <- c(unname(label_layanan[c("baru","modern","unmet")]),
                    "KB pascapersalinan di luar rumah sakit per 1.000 PUS")
     wilayah <- if(nrow(d)) {
-      lokal <- if(sum(d$asn)>0) persen(sum(d$local_asn*d$asn),sum(d$asn),2) else "—"
+      lokal <- if(sum(d$asn)>0) persen(sum(d$local_asn*d$asn),sum(d$asn),2) else "\u2014"
       nilai <- vapply(c("kb","mc","un","ppn"),function(kolom) weighted.mean(d[[kolom]],d$pus),numeric(1))
       tagList(
         tabel(data.table(Indikator=c("ASN beralamat di kecamatan tugas",indikator),
                          Nilai=c(lokal,angka(nilai[1],2),paste0(angka(nilai[2:3],2),"%"),angka(nilai[4],2)))),
-        ket(paste0("Cakupan ringkasan wilayah · ",angka(nrow(d))," dari ",
+        ket(paste0("Cakupan ringkasan wilayah \u00b7 ",angka(nrow(d))," dari ",
                    angka(nrow(ctx$lok()))," kecamatan terpilih dengan analisis domisili."))
       )
     } else kosong("Wilayah terpilih tidak tercakup dalam analisis domisili.")
     model <- tags$details(
-      tags$summary("Model hubungan domisili dan capaian KB · Sulawesi"),
-      ket(paste(angka(x$n[1]),"kecamatan dengan minimal dua ASN ·",angka(x$kluster[1]),"kabupaten/kota")),
+      tags$summary("Model hubungan domisili dan capaian KB \u00b7 Sulawesi"),
+      ket(paste(angka(x$n[1]),"kecamatan dengan minimal dua ASN \u00b7",angka(x$kluster[1]),"kabupaten/kota")),
       ket("Koefisien: perubahan capaian per +10 poin persentase ASN beralamat di kecamatan tugas."),
       tabel(x[,.(Indikator=indikator,Koefisien=efek_10pp,
                   `Interval kepercayaan 95%`=paste(angka(lo_10pp,2),"s.d.",angka(hi_10pp,2)))],2),
@@ -175,10 +175,10 @@ analisis_server <- function(id,ctx) moduleServer(id,function(input,output,sessio
     tagList(
       ket("1 FTE = satu petugas penuh waktu; desa binaan dibagi menurut waktu tugas."),
       div(class="policy-box",
-        tags$p("Di seluruh Sulawesi, KB baru per 1.000 PUS pada kelompok >6 desa per FTE 39,5% lebih rendah daripada kelompok >2–3 desa per FTE (102,5 vs 169,4). Perbandingan tetap mengacu pada seluruh Sulawesi saat filter berubah."),
+        tags$p("Di seluruh Sulawesi, KB baru per 1.000 PUS pada kelompok >6 desa per FTE 39,5% lebih rendah daripada kelompok >2\u20133 desa per FTE (102,5 vs 169,4). Perbandingan tetap mengacu pada seluruh Sulawesi saat filter berubah."),
         tags$p("Di wilayah kekurangan petugas, tambahan 1 FTE per 1.000 PUS berkaitan dengan kenaikan KB baru 27,9 dan MKJP 2,1 poin (p=0,037)."),
         tags$p(tags$strong("Implikasi kebijakan untuk Sulawesi."),
-          " Batas yang disarankan 3 desa dan 667–800 PUS per petugas; jangan menambah formasi di 106 kecamatan yang sudah kelebihan petugas."))
+          " Batas yang disarankan 3 desa dan 667\u2013800 PUS per petugas; jangan menambah formasi di 106 kecamatan yang sudah kelebihan petugas."))
     )
   })
 
