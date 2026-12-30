@@ -6,7 +6,7 @@ Dasbor Penataan Formasi Kosong karena Pensiun PKB/PLKB
 
 Aplikasi R Shiny ini membandingkan usulan lokasi formasi kosong karena pensiun ASN PKB/PLKB di enam provinsi Sulawesi. Formasi kosong karena pensiun adalah formasi yang terbuka saat ASN mencapai BUP, bukan tambahan formasi baru. Penempatan mengikuti kebutuhan kecamatan dan lingkup penempatan yang dipilih. Pegawai aktif tetap di tempat tugasnya.
 
-Penjelasan lengkap seluruh grafik, tabel, sumber angka, dan cara membacanya, dilengkapi tangkapan layar setiap grafik dan tabel, tersedia di [INTERPRETASI_DATA_DASHBOARD.pdf](INTERPRETASI_DATA_DASHBOARD.pdf).
+Penjelasan lengkap seluruh grafik, tabel, sumber angka, dan cara membacanya disusun dalam dokumen `INTERPRETASI_DATA_DASHBOARD.pdf` di folder kerja proyek. Dokumen tersebut dan gambar `interpretasi-fig/` tidak disertakan di repositori ini agar repo berisi kode dan data dasbor saja.
 
 ## Menjalankan dasbor
 
@@ -160,13 +160,13 @@ git remote add origin https://github.com/<akun>/<repo>.git
 git push -u origin main
 ```
 
-`.gitignore` mencegah berkas lokal R/RStudio, log, dan kredensial deploy (`rsconnect/`) ikut ter-commit. Jangan menambahkan token/`.Renviron` atau data mentah ke repositori.
+`.gitignore` mencegah berkas lokal R/RStudio, log, dan kredensial deploy (`rsconnect/`) ikut ter-commit, serta mengecualikan dokumen interpretasi lokal (`INTERPRETASI_DATA_DASHBOARD.*` dan `interpretasi-fig/`). Jangan menambahkan token/`.Renviron` atau data mentah ke repositori.
 
-**Deploy aplikasi Shiny** (shinyapps.io atau Posit Connect) dapat dilakukan dari folder ini melalui RStudio atau:
+**Deploy aplikasi Shiny** (shinyapps.io, Posit Connect, atau Posit Connect Cloud):
 
-```r
-install.packages("rsconnect")
-rsconnect::deployApp(appDir = ".", appName = "lopi-pkb")
-```
+- `manifest.json` di akar folder ini mencatat 29 berkas runtime (`app.R`, `R/`, `www/`, tiga RDS `data/`) dan 95 paket R untuk Posit Connect Cloud. Berkas ini dibuat dengan `rsconnect::writeManifest()`; perbarui bila dependensi atau berkas runtime berubah.
+- Untuk penggantian manifest: jalankan dari folder ini `Rscript -e "rsconnect::writeManifest(appDir='.', appMode='shiny')"` lalu periksa kembali daftar berkasnya.
+- Deploy langsung dari folder: `rsconnect::deployApp(appDir = ".", appName = "lopi-pkb")` (perlu login shinyapps.io/Posit Connect).
+- Di Posit Connect Cloud: pilih **New content** → hubungkan repositori GitHub publik ini → pilih `app.R` sebagai primary file → deploy. `manifest.json` sudah tersedia sehingga tidak ada peringatan manifest/renv.lock.
 
-Paket R yang dibutuhkan sama dengan daftar di bagian **Menjalankan dasbor**. Data runtime di `data/*.rds` ikut ter-deploy; CSV, GeoJSON, `interpretasi-fig/`, dan `pratinjau/` tidak diperlukan aplikasi saat berjalan, tetapi aman disertakan di repositori.
+Paket R yang dibutuhkan sama dengan daftar di bagian **Menjalankan dasbor**. Data runtime di `data/*.rds` ikut ter-deploy; CSV, GeoJSON, dan `pratinjau/` tidak diperlukan aplikasi saat berjalan, tetapi aman disertakan di repositori.

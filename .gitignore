@@ -17,3 +17,9 @@ shinyapps/
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# Dokumen interpretasi lokal (tidak dipublikasikan di repo)
+INTERPRETASI_DATA_DASHBOARD.md
+INTERPRETASI_DATA_DASHBOARD.html
+INTERPRETASI_DATA_DASHBOARD.pdf
+interpretasi-fig/
