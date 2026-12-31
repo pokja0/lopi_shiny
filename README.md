@@ -18,16 +18,16 @@ Rscript --vanilla -e 'shiny::runApp(".", host="127.0.0.1", port=8787)'
 
 Buka [dasbor lokal](http://127.0.0.1:8787). Jika aplikasi sudah berjalan di port 8787, buka alamat tersebut. Hentikan proses yang dijalankan di terminal dengan Ctrl+C. Jika pratinjau dijalankan sebagai layanan lokal sementara `dasbor-pkb-ide04.service`, hentikan dengan `systemctl --user stop dasbor-pkb-ide04.service`. Untuk RStudio, buka `app.R` dan pilih **Run App**.
 
-Paket yang dibutuhkan dapat dipasang dari konsol R. Versi pengujian memakai R 4.6, Shiny 1.14, bslib 0.12 dan echarts4r 0.5.
+Paket yang dibutuhkan dapat dipasang dari konsol R. Versi pengujian memakai R 4.6, Shiny 1.14, bslib 0.12, echarts4r 0.5, shinychat 0.4, dan ellmer 0.4.
 
 ```r
 paket <- c("shiny","bslib","bsicons","data.table","echarts4r","htmlwidgets",
-           "reactable","jsonlite")
+           "reactable","jsonlite","shinychat","ellmer")
 kurang <- setdiff(paket, rownames(installed.packages()))
 if (length(kurang)) install.packages(kurang, repos = "https://cloud.r-project.org")
 ```
 
-Kelima menu memakai grafik echarts4r, tabel reactable/HTML, dan peta Leaflet luring dengan JS/CSS lokal di `www/leaflet/` serta GeoJSON di `data/geojson/` (tanpa paket R sf, leaflet, atau gt).
+Keenam menu memakai grafik echarts4r, tabel reactable/HTML, dan peta Leaflet luring dengan JS/CSS lokal di `www/leaflet/` serta GeoJSON di `data/geojson/` (tanpa paket R sf, leaflet, atau gt). Menu **Tanya Data** memakai `shinychat` dan `ellmer` untuk asisten AI; petunjuk kunci API ada di bagian [Tanya Data (asisten AI)](#tanya-data-asisten-ai).
 
 Kartu indikator memakai warna semantik yang seragam: biru untuk data/fokus utama, emas untuk proses/aliran dan Non-ASN, hijau untuk capaian positif, serta jingga untuk hal yang perlu perhatian. Semua kartu memakai latar tint lembut, garis aksen atas, ikon berwarna, dan angka utama navy agar konsisten.
 
@@ -38,8 +38,9 @@ Kartu indikator memakai warna semantik yang seragam: biru untuk data/fokus utama
 3. **Desa dan Petugas** menampilkan desa yang memerlukan petugas pengganti untuk periode terbitan TAPIS, desa yang hanya dibina Non-ASN, pensiun menurut jenjang jabatan, pelatihan, perlengkapan, dan data yang perlu verifikasi. Semua panel mengikuti filter hingga kecamatan. Grafik desa mencakup 2027, 2027–2029 dan 2027–2031.
 4. **Layanan dan Data** menampilkan layanan dan sebaran domisili menurut wilayah terpilih, ringkasan capaian KB dalam cakupan domisili hingga kecamatan, serta rincian CPNS dan Peta Jabatan menurut provinsi. Jika kabupaten/kota atau kecamatan dipilih, tabel formasi tetap menyebut provinsi sumbernya. Angka kekurangan Peta Jabatan belum memperhitungkan formasi CPNS 2026. Model hubungan domisili tersedia sebagai rujukan se-Sulawesi dalam bagian yang dapat dibuka. Model memakai 858 kecamatan dengan minimal dua ASN dan efek tetap kabupaten/kota. Sebaran domisili memakai kelas alamat terhadap wilayah tugas untuk 5.390 petugas di 1.007 kecamatan analisis K/0. CPNS 2026 dan Peta Jabatan belum direkonsiliasi ke stok simulasi. KB baru dan KB pascapersalinan dicatat menurut lokasi fasilitas kesehatan. Angka nol memerlukan penelusuran lebih lanjut.
 5. **Non-ASN** membandingkan capaian layanan menurut komposisi petugas, usia, pendidikan, dan pelatihan. Tabel **Non-ASN menurut wilayah** menampilkan jumlah dan persentase Non-ASN, total petugas, desa yang hanya dibina Non-ASN, PUS di desa tersebut, serta kepemilikan sepeda motor dan Android yang tercatat. Pilih **Tingkat wilayah** untuk melihat provinsi, kabupaten/kota, atau kecamatan. Seluruh panel mengikuti filter wilayah. Rincian indikator tersedia di bagian **Cakupan Non-ASN**.
+6. **Tanya Data** adalah asisten AI yang menjawab pertanyaan tentang angka, wilayah, istilah, layanan KB, Non-ASN, CPNS, dan Peta Jabatan memakai data agregat Non-PII di server. Asisten mengikuti filter wilayah, parameter simulasi, dan lingkup penempatan yang sedang aktif. Jawaban AI dapat keliru dan perlu diverifikasi pada tampilan dasbor.
 
-Tiga menu terakhir memakai data terbitan sesuai cakupannya. Pengaturan simulasi hanya muncul di dua menu pertama.
+Tiga menu pendukung (**Desa dan Petugas**, **Layanan dan Data**, **Non-ASN**) memakai data terbitan sesuai cakupannya. Pengaturan simulasi hanya muncul di dua menu pertama, sedangkan **Tanya Data** dapat menjawab untuk wilayah dan parameter yang sedang aktif.
 
 ### Istilah pada Ringkasan Formasi
 
@@ -107,6 +108,17 @@ Dalam menu **Layanan dan Data**, grafik **KB baru menurut beban petugas** menamp
 
 Di Sulawesi, jumlah peserta KB baru per 1.000 PUS pada kelompok dengan beban lebih dari 6 desa per FTE lebih rendah 39,5% daripada kelompok dengan beban lebih dari 2 hingga 3 desa per FTE (102,5 dibanding 169,4). Perbandingan ini tetap mengacu pada seluruh Sulawesi saat filter berubah. Kelompok gabungan di atas 3 desa mencatat 116,4 peserta per 1.000 PUS. Ini perbandingan deskriptif. Titik patah model AGV dan ambang yang dipakai dalam simulasi memiliki fungsi berbeda. Skrip 08 mencocokkan grafik dengan dua tabel 08 dari olahan AGV sebelum menyimpan agregat aplikasi.
 
+## Tanya Data (asisten AI)
+
+Menu **Tanya Data** memakai `shinychat` 0.4 (`chat_mod_ui()` dan `chat_mod_server()`) serta `ellmer` 0.4 dengan penyedia OpenCode Go. Model bawaan `deepseek-v4.1-flash`; model lain dapat dipilih melalui `CHAT_MODEL`, misalnya `deepseek-v4-pro`.
+
+- **Kunci API** dibaca dari environment variable `OPENCODE_API_KEY` dan tidak disimpan di repositori. Di Posit Connect Cloud, tambahkan kunci sebagai environment variable/secret pada konten. Untuk lokal, isi `OPENCODE_API_KEY=...` di `.Renviron` (sudah diabaikan `.gitignore`), lalu mulai ulang sesi R. Variabel opsional: `CHAT_MODEL` (bawaan `deepseek-v4.1-flash`) dan `OPENCODE_GO_BASE_URL` (bawaan `https://opencode.ai/inference/go/openai/v1`).
+- Bila `OPENCODE_API_KEY` belum diatur, menu **Tanya Data** menampilkan pemberitahuan konfigurasi dan kelima menu lain tetap berfungsi normal.
+- Setiap sesi pengguna membuat satu klien `ellmer` dengan header `x-opencode-session` yang stabil per percakapan dan `User-Agent: lopi-pkb/1.0`. Kunci dikirim sebagai bearer token. Percakapan tidak disimpan di server.
+- Sembilan tool baca-saja tersedia di `R/mod_asisten.R`: `konteks_dashboard`, `ringkasan_simulasi`, `cari_kecamatan`, `detail_kecamatan`, `bandingkan_wilayah`, `layanan_kb`, `data_non_asn`, `cpns_peta_jabatan`, dan `glosarium`. Tool hanya membaca `data/kecamatan.rds` dan `data/konteks.rds` (agregat Non-PII) serta memakai mesin simulasi `R/data.R`. Tanpa argumen wilayah, tool mengikuti filter aktif; argumen wilayah eksplisit menjangkau seluruh Sulawesi.
+- Perintah sistem menegaskan istilah resmi, larangan mengarang angka, larangan menampilkan data pribadi, serta kewajiban menyebut filter dan parameter. Jawaban AI tetap perlu diverifikasi pada tampilan dasbor.
+- Uji `tests/uji_asisten.R` tidak memanggil API LLM: ia memeriksa angka acuan, filter aktif, validasi argumen, glosarium, pendaftaran tool, dan tampilan UI. Panggilan streaming ke OpenCode Go hanya terjadi saat pengguna mengirim pesan.
+
 ## Sumber dan privasi
 
 SIGA K/0 tanggal 23 Desember 2026 merupakan sumber komposisi. Data layanan Januari–November 2026 mencakup 1.026 kecamatan. Peta menggunakan [batas wilayah dengan lisensi MIT](data/sumber/SUMBER_BATAS_WILAYAH.md). Data [pengadaan CPNS 2026](data/sumber/CPNS_2026.md) berasal dari SSCASN per 28 Desember. Peta Jabatan 2026 merujuk pada 203/KEP/B2/2026.
@@ -131,13 +143,14 @@ Jalankan dari folder `dashboard-shiny/` (folder ini dapat menjadi akar repositor
 
 ```bash
 Rscript --vanilla tests/uji_simulasi.R
+Rscript --vanilla tests/uji_asisten.R
 Rscript --vanilla tests/uji_shiny.R
 Rscript --vanilla tools/ekspor_csv.R
 ```
 
-Uji pertama memeriksa perhitungan dan tabel acuan. Uji kedua menggunakan `shiny::testServer()` untuk memeriksa perubahan pada kelima menu, termasuk pencarian, wilayah yang perlu verifikasi dan rincian kecamatan dengan 1–2 ASN. Paket `testthat` diperlukan untuk pengujian reaktivitas.
+Uji pertama memeriksa perhitungan dan tabel acuan. Uji kedua memeriksa sembilan tool asisten AI, angka acuan, filter aktif, validasi argumen, glosarium, dan UI tanpa memanggil API. Uji ketiga menggunakan `shiny::testServer()` untuk memeriksa perubahan pada keenam menu, termasuk pencarian, wilayah yang perlu verifikasi dan rincian kecamatan dengan 1–2 ASN. Paket `testthat` diperlukan untuk pengujian reaktivitas.
 
-`app.R` mengatur navigasi dan filter. `R/data.R` berisi mesin simulasi dan pengelompokan BUP per tahun. Lima berkas `R/mod_*.R` memisahkan menu. `R/tema.R` dan `www/app.css` mengatur tampilan; `www/tema-visual.css` dimuat setelahnya dan berisi warna, tipografi, kartu, serta bilah navigasi LOPI PKB. `www/tampilan.js` menyesuaikan jarak label grafik dengan lebar layar agar tidak terpotong. Logo aplikasi berada di `www/logo/lopi.svg`. Font Rubik disertakan beserta lisensi SIL OFL. `www/app.js` mengatur penutupan panel ambang, navigasi ponsel dan perpindahan ke tabel.
+`app.R` mengatur navigasi dan filter. `R/data.R` berisi mesin simulasi dan pengelompokan BUP per tahun. Enam berkas `R/mod_*.R` memisahkan menu; `R/mod_asisten.R` mengatur menu **Tanya Data**, prompt sistem, dan sembilan tool baca-saja. `R/tema.R` dan `www/app.css` mengatur tampilan; `www/tema-visual.css` dimuat setelahnya dan berisi warna, tipografi, kartu, bilah navigasi LOPI PKB, serta gaya panel chat. `www/tampilan.js` menyesuaikan jarak label grafik dengan lebar layar agar tidak terpotong. Logo aplikasi berada di `www/logo/lopi.svg`. Font Rubik disertakan beserta lisensi SIL OFL. `www/app.js` mengatur penutupan panel ambang, navigasi ponsel dan perpindahan ke tabel.
 
 Aplikasi dapat berjalan dari folder ini dengan berkas RDS yang sudah disiapkan. Pembentukan ulang RDS dari data mentah dilakukan di proyek induk dengan `skrip/08_siapkan_data_shiny.R`; skrip itu tidak disertakan karena membutuhkan data pribadi. Setelah RDS diperbarui, jalankan ulang `tools/ekspor_csv.R` agar salinan CSV/GeoJSON ikut sinkron. Pembaruan berlaku setelah aplikasi dimulai ulang.
 
@@ -160,8 +173,9 @@ git push -u origin main
 
 **Deploy aplikasi Shiny** (shinyapps.io, Posit Connect, atau Posit Connect Cloud):
 
-- `manifest.json` di akar folder ini mencatat 30 berkas runtime (`app.R`, `R/`, `www/`, tiga RDS `data/`, dan dua GeoJSON `data/geojson/`) dan 66 paket R untuk Posit Connect Cloud. Berkas ini dibuat dengan `rsconnect::writeManifest()`; perbarui bila dependensi atau berkas runtime berubah. Paket berat seperti `sf`, `leaflet`, `raster`, `terra`, dan `gt` sudah dikeluarkan dari dependensi aplikasi; peta tetap memakai Leaflet JS luring dari aset `www/leaflet/` agar bisa diperbesar dan digeser tanpa kompilasi paket berat.
-- Untuk penggantian manifest: jalankan dari folder ini `Rscript -e "rsconnect::writeManifest(appDir='.', appMode='shiny')"` lalu periksa kembali daftar berkasnya.
+- `manifest.json` di akar folder ini mencatat 31 berkas runtime (`app.R`, sembilan berkas `R/`, `www/`, tiga RDS `data/`, dan dua GeoJSON `data/geojson/`) dan 75 paket R untuk Posit Connect Cloud, termasuk `shinychat` dan `ellmer`. Berkas ini dibuat dengan `rsconnect::writeManifest()` hanya untuk berkas runtime; perbarui bila dependensi atau berkas runtime berubah. Paket berat seperti `sf`, `leaflet`, `raster`, `terra`, dan `gt` sudah dikeluarkan dari dependensi aplikasi; peta tetap memakai Leaflet JS luring dari aset `www/leaflet/` agar bisa diperbesar dan digeser tanpa kompilasi paket berat.
+- Untuk mengganti manifest: jalankan dari folder ini `Rscript --vanilla tools/buat_manifest.R` lalu periksa kembali jumlah berkas dan paketnya. Skrip itu hanya menyertakan `app.R`, `R/*.R`, `www/`, `data/*.rds`, dan `data/geojson/*.geojson`, sehingga dokumen interpretasi, CSV, sumber, dan tes tidak ikut masuk manifest. Jangan memakai `writeManifest(appDir='.', appMode='shiny')` tanpa `appFiles` karena seluruh berkas di folder akan ikut tercatat.
+- Di Posit Connect Cloud, atur `OPENCODE_API_KEY` sebagai environment variable/secret konten agar menu **Tanya Data** aktif; `CHAT_MODEL` dan `OPENCODE_GO_BASE_URL` bersifat opsional. Jangan menaruh kunci di repositori atau di kode klien.
 - Deploy langsung dari folder: `rsconnect::deployApp(appDir = ".", appName = "lopi-pkb")` (perlu login shinyapps.io/Posit Connect).
 - Di Posit Connect Cloud: pilih **New content** → hubungkan repositori GitHub publik ini → pilih `app.R` sebagai primary file → deploy. `manifest.json` sudah tersedia sehingga tidak ada peringatan manifest/renv.lock.
 

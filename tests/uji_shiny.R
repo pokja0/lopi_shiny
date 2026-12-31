@@ -9,7 +9,8 @@ stopifnot(grepl("KB baru menurut beban petugas",
           grepl("Capaian layanan menurut komposisi petugas",as.character(ui),fixed=TRUE),
           grepl("Usia petugas Non-ASN dan ASN",as.character(ui),fixed=TRUE),
           grepl("Pendidikan dan pelatihan Non-ASN dan ASN",as.character(ui),fixed=TRUE),
-          grepl("Desa yang memerlukan petugas pengganti",as.character(ui),fixed=TRUE))
+          grepl("Desa yang memerlukan petugas pengganti",as.character(ui),fixed=TRUE),
+          grepl("Tanya Data",as.character(ui),fixed=TRUE))
 shiny::testServer(server, {
   session$setInputs(menu="utama",prov="*",kab="*",kec="*",periode="2031",
       pus=beban_awal$pus,desa=beban_awal$desa,lingkup="3",`peta-mode`="sisa",`peta-jenis`="kab",`peta-cari`="")
@@ -275,5 +276,9 @@ shiny::testServer(server, {
   invisible(as.character(output[["nonasn-catatan_usia"]]))
   invisible(as.character(output[["nonasn-keahlian"]]))
   invisible(as.character(output[["nonasn-catatan_keahlian"]]))
+  # Menu keenam: judul dan cakupan tetap mengikuti filter aktif.
+  session$setInputs(menu="asisten",prov="*",kab="*",kec="*")
+  memuat("judul_menu","Tanya Data")
+  memuat("cakupan","1.007 kecamatan dalam simulasi")
 })
-cat("Lulus untuk kelima menu, filter wilayah, skenario, pencarian, verifikasi, serta jumlah ASN dan BUP.\n")
+cat("Lulus untuk keenam menu, filter wilayah, skenario, pencarian, verifikasi, serta jumlah ASN dan BUP.\n")

@@ -25,14 +25,14 @@ nav.navbar{background:var(--paper)!important;box-shadow:0 2px 6px #14244e04}
 #menu .nav-link.active{font-weight:570}
 #menu .nav-link svg{font-size:16px}
 @media(min-width:992px){
-  #menu{gap:clamp(16px,2vw,44px)}
-  #menu .nav-link{padding-block:27px}
+  #menu{gap:clamp(10px,1.25vw,30px)}
+  #menu .nav-link{padding-block:27px;font-size:14.5px}
   #menu .nav-link.active:after{content:"";position:absolute;inset:auto 0 -1px;height:3px;background:var(--biru);border-radius:3px 3px 0 0}
 }
 @media(min-width:992px) and (max-width:1299px){
   .merek-panjang{display:none}
   .logo-lopi{width:40px;height:40px}
-  #menu{gap:16px}
+  #menu{gap:14px}
   #menu .nav-link{font-size:14px;padding-block:24px}
 }
 @media(max-width:991px){
@@ -375,4 +375,50 @@ body.modal-open .popover:has(.ambang){visibility:hidden}
   .tab-pane.active>.penuh{grid-column:span 2}
   .tab-pane.active:has(#nonasn-ringkas)>.blok{grid-column:span 2}
   .tab-pane.active:has(#nonasn-ringkas)>.blok:last-child{grid-column:1/-1}
+}
+/* Menu Tanya Data: panel asisten AI dan kartu pemberitahuan bila kunci belum diatur. */
+.asisten-wadah{display:flex;flex-direction:column;gap:14px;min-width:0}
+.asisten-catatan p{margin:0;font-size:14px;line-height:1.55}
+.asisten-info .card-body{gap:8px}
+.asisten-info h2{font-size:19px;font-weight:590;color:var(--deep);margin:0;letter-spacing:-.35px}
+.asisten-info p{margin:0;color:var(--muted);font-size:15px;line-height:1.6;max-width:78ch}
+.asisten-wadah shiny-chat-container{
+  width:100%!important;max-width:none!important;height:min(70vh,720px)!important;min-height:500px;
+  margin:0;padding:14px var(--tepi) 16px;background:var(--paper);
+  border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--lift);
+  --_chat-container-padding:.25rem;
+  --shiny-chat-user-message-bg:var(--pale);
+  --shiny-chat-border:1px solid var(--line);
+  --shiny-chat-greeting-color:var(--muted);
+  --bs-primary:var(--biru);--bs-primary-rgb:21,90,232;
+  --bs-link-color:var(--brand);--bs-link-color-rgb:20,86,214;
+  --bs-body-color:var(--ink);--bs-body-bg:#fff;
+  --bs-border-color:var(--line);--bs-secondary-color:var(--muted);--bs-tertiary-bg:var(--latar)
+}
+.asisten-wadah shiny-chat-container .shiny-chat-message{font-size:15px;line-height:1.62;gap:.75rem}
+.asisten-wadah shiny-chat-container .shiny-chat-messages-content{gap:1.25rem;padding-bottom:2rem}
+.asisten-wadah shiny-chat-container .shiny-chat-greeting{padding:1rem .25rem;font-size:15px;line-height:1.65}
+.asisten-wadah shiny-chat-container .shiny-chat-greeting :is(h1,h2,h3){font-size:18px;font-weight:600;color:var(--deep);margin-bottom:6px}
+.asisten-wadah shiny-chat-container .shiny-chat-user-message{padding:10px 14px;border:1px solid #d6e5ff;border-radius:10px;font-size:14.5px}
+.asisten-wadah shiny-chat-container .message-icon{background:var(--latar);color:var(--brand);border-color:#d6e5ff}
+.asisten-wadah shiny-chat-container .shiny-chat-message-content :is(h1,h2,h3,h4){font-size:16.5px;font-weight:600;color:var(--deep);margin:.6em 0 .3em}
+.asisten-wadah shiny-chat-container .shiny-chat-message-content :is(ul,ol){padding-left:1.25rem;margin-bottom:.6rem}
+.asisten-wadah shiny-chat-container .shiny-chat-message-content li{margin-bottom:.2rem}
+.asisten-wadah shiny-chat-container .shiny-chat-message-content table{width:auto;max-width:100%;font-size:13.5px;border-collapse:collapse;margin:.5rem 0}
+.asisten-wadah shiny-chat-container .shiny-chat-message-content :is(th,td){padding:6px 9px;border:1px solid var(--line);vertical-align:top}
+.asisten-wadah shiny-chat-container .shiny-chat-message-content th{background:var(--latar);color:#394e70;font-weight:550}
+.asisten-wadah shiny-chat-container .shiny-chat-message-content :is(code,pre){font-size:13px}
+.asisten-wadah shiny-chat-container .shiny-tool-card,.asisten-wadah shiny-chat-container .shiny-tool-result,.asisten-wadah shiny-chat-container .shiny-tool-request{font-size:.82em}
+.asisten-wadah shiny-chat-container .shiny-chat-input textarea{
+  border-radius:24px!important;border-color:#cfd9e8;font-size:15px;padding:10px 40px 10px 15px;
+  background:var(--paper);color:var(--ink);box-shadow:none
+}
+.asisten-wadah shiny-chat-container .shiny-chat-input textarea:focus{border-color:var(--biru);box-shadow:var(--fokus);outline:none}
+.asisten-wadah shiny-chat-container .shiny-chat-btn-send{color:var(--biru)}
+.asisten-wadah shiny-chat-container .shiny-chat-btn-send:disabled{color:#9db0c8}
+.asisten-wadah shiny-chat-container .shiny-chat-footer{color:var(--muted)}
+@media(max-width:650px){
+  .asisten-wadah shiny-chat-container{height:74vh!important;min-height:440px;padding:12px 14px 14px}
+  .asisten-wadah shiny-chat-container .shiny-chat-message{font-size:14.5px}
+  .asisten-catatan{padding:12px 13px}
 }

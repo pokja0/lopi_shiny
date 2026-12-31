@@ -7,15 +7,15 @@ suppressPackageStartupMessages({
 })
 setDTthreads(min(4L,getDTthreads()))
 options(shiny.sanitize.errors=TRUE)
-for(f in c("tema","data","mod_ikhtisar","mod_peta","mod_pengaman","mod_analisis","mod_nonasn")) {
+for(f in c("tema","data","mod_ikhtisar","mod_peta","mod_pengaman","mod_analisis","mod_nonasn","mod_asisten")) {
   source(file.path("R",paste0(f,".R")),local=TRUE,encoding="UTF-8")
 }
 # Sajikan batas wilayah GeoJSON luring untuk peta Leaflet (tanpa paket R sf/leaflet).
 addResourcePath("geodata", normalizePath(file.path("data","geojson"), winslash="/", mustWork=TRUE))
 menu <- c(utama="Ringkasan Formasi",peta="Peta dan Rincian",
           aman="Desa dan Petugas",analisis="Layanan dan Data",
-          nonasn="Non-ASN")
-ikon <- c("grid","map","house-door","bar-chart-line","people")
+          nonasn="Non-ASN",asisten="Tanya Data")
+ikon <- c("grid","map","house-door","bar-chart-line","people","chat-dots")
 halaman <- function(i,isi) {
   nav_panel(title=unname(menu[i]),value=names(menu)[i],icon=ico(ikon[i]),isi)
 }
@@ -68,7 +68,7 @@ ui <- page_navbar(
   header=toolbar,
   halaman(1,ikhtisar_ui("utama")),halaman(2,peta_ui("peta")),
   halaman(3,pengaman_ui("aman")),halaman(4,analisis_ui("analisis")),
-  halaman(5,nonasn_ui("nonasn")),
+  halaman(5,nonasn_ui("nonasn")),halaman(6,asisten_ui("asisten")),
   nav_spacer(),nav_item(actionButton("panduan","Panduan",icon=ico("book"),class="bantuan")),
   footer=div(class="kaki",span("SIGA \u00b7 K/0 23 Desember 2026 \u00b7 Layanan Januari\u2013November 2026"),
              span(class="penyusun","Cakupan: enam provinsi Sulawesi \u00b7 Disusun oleh Perwakilan BKKBN Provinsi Sulawesi Barat \u00b7 Datathon BKN 2026"))
@@ -152,5 +152,6 @@ server <- function(input,output,session) {
   pengaman_server("aman",ctx)
   analisis_server("analisis",ctx)
   nonasn_server("nonasn",ctx)
+  asisten_server("asisten",ctx)
 }
 shinyApp(ui,server)
