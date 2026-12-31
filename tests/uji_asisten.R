@@ -56,7 +56,42 @@ layanan <- baca("layanan_kb")
 stopifnot(layanan$jumlah_kecamatan == 1026,
           layanan$pus == 2788194,
           layanan$kb_baru == 426185,
-          layanan$kb_pascapersalinan == 206544)
+          layanan$kb_pascapersalinan == 206544,
+          layanan$peserta_kb_aktif == 1861357,
+          layanan$mkjp == 562368,
+          abs(layanan$indikator$peserta_kb_aktif_per_100_pus - 66.76) < 0.05,
+          abs(layanan$indikator$mkjp_per_100_pus - 20.17) < 0.05)
+
+# Peringkat layanan KB tingkat kecamatan, kabupaten/kota, dan provinsi.
+unmet_pct <- baca("peringkat_layanan_kb", list(indikator = "unmet_need_persen", n = 3))
+stopifnot(length(unmet_pct$hasil) == 3,
+          unmet_pct$satuan == "persen",
+          unmet_pct$hasil[[1]]$kode == "71.02.24",
+          unmet_pct$hasil[[1]]$kecamatan == "Tombariri Timur",
+          abs(unmet_pct$hasil[[1]]$nilai - 25.52) < 0.01,
+          unmet_pct$hasil[[1]]$unmet_need == 317,
+          unmet_pct$hasil[[1]]$pus == 1242)
+unmet_jml <- baca("peringkat_layanan_kb", list(indikator = "unmet_need_jumlah", n = 2))
+stopifnot(length(unmet_jml$hasil) == 2,
+          unmet_jml$hasil[[1]]$kode == "76.02.01",
+          unmet_jml$hasil[[1]]$kecamatan == "Mamuju",
+          unmet_jml$hasil[[1]]$nilai == 1671)
+prov_unmet <- baca("peringkat_layanan_kb", list(indikator = "unmet_need_persen", tingkat = "provinsi", n = 6))
+nilai_prov_unmet <- vapply(prov_unmet$hasil, function(x) x$nilai, numeric(1))
+stopifnot(length(prov_unmet$hasil) == 6, !is.unsorted(rev(nilai_prov_unmet)),
+          prov_unmet$hasil[[1]]$wilayah == "Sulawesi Barat")
+kab_terendah <- baca("peringkat_layanan_kb", list(indikator = "kb_modern_persen",
+  tingkat = "kabupaten/kota", urutan = "terendah", n = 3))
+nilai_kab <- vapply(kab_terendah$hasil, function(x) x$nilai, numeric(1))
+stopifnot(length(kab_terendah$hasil) == 3, !is.unsorted(nilai_kab))
+utara_unmet <- baca("peringkat_layanan_kb", list(indikator = "unmet_need_persen", n = 3,
+  prov = "SULAWESI UTARA"))
+stopifnot(all(vapply(utara_unmet$hasil, function(x) x$provinsi == "Sulawesi Utara", logical(1))),
+          utara_unmet$hasil[[1]]$kecamatan == "Tombariri Timur")
+kb_baru_top <- baca("peringkat_layanan_kb", list(indikator = "kb_baru_jumlah", n = 1))
+stopifnot(kb_baru_top$satuan == "orang", kb_baru_top$hasil[[1]]$nilai > 0)
+salah_indikator <- baca("peringkat_layanan_kb", list(indikator = "tidak_ada"))
+stopifnot(grepl("Indikator tidak dikenal", salah_indikator$pesan, fixed = TRUE))
 
 non <- baca("data_non_asn")
 stopifnot(non$kecamatan_seimbang_tidak_disertakan == 80,
@@ -108,7 +143,7 @@ stopifnot(!is.null(tanpa$pesan))
 salah_lingkup <- baca("ringkasan_simulasi", list(lingkup = 9))
 stopifnot(!is.null(salah_lingkup$pesan))
 f_tool <- buat_tools_ellmer(status)
-stopifnot(length(f_tool) == 9)
+stopifnot(length(f_tool) == 10)
 
 # UI: pemberitahuan saat kunci belum diatur, dan chat saat kunci tersedia.
 kunci_lama <- Sys.getenv("OPENCODE_API_KEY", unset = NA_character_)
@@ -121,4 +156,4 @@ stopifnot(grepl("shiny-chat-container", ui_dengan, fixed = TRUE),
           grepl("asisten-chat", ui_dengan, fixed = TRUE))
 if (is.na(kunci_lama)) Sys.unsetenv("OPENCODE_API_KEY") else Sys.setenv(OPENCODE_API_KEY = kunci_lama)
 
-cat("Lulus: 9 tool asisten AI, angka acuan, filter aktif, validasi argumen, glosarium, dan UI.\n")
+cat("Lulus: 10 tool asisten AI, angka acuan, peringkat layanan KB, filter aktif, validasi argumen, glosarium, dan UI.\n")

@@ -105,6 +105,14 @@ ringkasan_d <- function(d) {
 }
 
 buat_tools <- function(status) {
+  data_layanan <- function() {
+    x <- copy(as.data.table(wilayah))
+    ck <- as.data.table(konteks$capaian_kec)
+    idx <- match(x$kode, ck$kode)
+    x[, `:=`(pa = ck$pa[idx], mkjp = ck$mkjp[idx])]
+    x
+  }
+
   konteks_dashboard <- function() {
     if (is.null(status$model) || is.null(status$w))
       return(json_hasil(list(pesan = "Data dashboard belum selesai dimuat.")))
@@ -300,23 +308,140 @@ buat_tools <- function(status) {
   layanan_kb <- function(prov = NULL, kab = NULL, kec = NULL) {
     fw <- filter_wilayah(status, prov, kab, kec)
     if (!isTRUE(fw$ok)) return(json_hasil(list(pesan = fw$pesan)))
-    x <- saring(as.data.table(wilayah), fw$w)
+    x <- saring(data_layanan(), fw$w)
     if (!nrow(x)) return(json_hasil(list(pesan = "Tidak ada kecamatan untuk filter tersebut.")))
     pus <- sum(x$pus); modern <- sum(x$modern); baru <- sum(x$baru); kbpp <- sum(x$kbpp); unmet <- sum(x$unmet)
+    pa <- sum(x$pa); mkjp <- sum(x$mkjp)
     json_hasil(list(
       wilayah = list(provinsi = if (fw$w$prov == "*") "Seluruh Sulawesi" else judul(fw$w$prov),
         kabupaten_kota = if (fw$w$kab == "*") "Semua kabupaten/kota" else judul(fw$w$kab),
         kecamatan = if (fw$w$kode == "*") "Semua kecamatan" else fw$w$kode),
       jumlah_kecamatan = nrow(x), pus = pus, kb_modern = modern,
       kb_baru = baru, kb_pascapersalinan = kbpp, unmet_need = unmet,
+      peserta_kb_aktif = pa, mkjp = mkjp,
       indikator = list(
         pus = pus,
         penggunaan_kb_modern_persen = if (pus > 0) 100 * modern / pus else NA_real_,
         kb_baru_per_1000_pus = if (pus > 0) 1000 * baru / pus else NA_real_,
         kb_pascapersalinan_per_1000_pus = if (pus > 0) 1000 * kbpp / pus else NA_real_,
-        unmet_need_persen = if (pus > 0) 100 * unmet / pus else NA_real_
+        unmet_need_persen = if (pus > 0) 100 * unmet / pus else NA_real_,
+        peserta_kb_aktif_per_100_pus = if (pus > 0) 100 * pa / pus else NA_real_,
+        mkjp_per_100_pus = if (pus > 0) 100 * mkjp / pus else NA_real_
       ),
       catatan = "KB baru dan KB pascapersalinan dicatat menurut lokasi fasilitas kesehatan; data layanan Januari-November 2026 dan masih sementara."
+    ))
+  }
+
+  peringkat_layanan_kb <- function(indikator = "unmet_need_persen", tingkat = "kecamatan",
+                                   urutan = "tertinggi", n = 10, prov = NULL, kab = NULL) {
+    pilihan <- c(
+      "unmet_need_persen", "unmet_need_jumlah",
+      "kb_baru_per_1000_pus", "kb_baru_jumlah",
+      "kb_pascapersalinan_per_1000_pus", "kb_pascapersalinan_jumlah",
+      "kb_modern_persen", "kb_modern_jumlah",
+      "peserta_kb_aktif_persen", "peserta_kb_aktif_jumlah",
+      "mkjp_per_100_pus", "mkjp_jumlah"
+    )
+    alias <- c(
+      unmet_need = "unmet_need_persen", unmet = "unmet_need_persen",
+      kb_baru = "kb_baru_per_1000_pus", kb = "kb_baru_per_1000_pus",
+      kb_pascapersalinan = "kb_pascapersalinan_per_1000_pus",
+      kbpp = "kb_pascapersalinan_per_1000_pus",
+      kb_modern = "kb_modern_persen", mcp = "kb_modern_persen", mcpr = "kb_modern_persen",
+      peserta_kb_aktif = "peserta_kb_aktif_persen", pa = "peserta_kb_aktif_persen",
+      mkjp = "mkjp_per_100_pus"
+    )
+    ind <- tolower(trimws(as.character(indikator)[1L]))
+    if (ind %in% names(alias)) ind <- unname(alias[[ind]])
+    if (!(ind %in% pilihan)) {
+      return(json_hasil(list(pesan = paste0(
+        "Indikator tidak dikenal. Pilihan: ", paste(pilihan, collapse = ", "), "."))))
+    }
+    lv <- tolower(trimws(as.character(tingkat)[1L]))
+    kol <- switch(lv,
+      provinsi = "prov", prov = "prov",
+      `kabupaten/kota` = "kab", kabupaten = "kab", kab = "kab",
+      kecamatan = "kec", kec = "kec", NULL)
+    if (is.null(kol)) return(json_hasil(list(pesan = "Tingkat harus provinsi, kabupaten/kota, atau kecamatan.")))
+    ur <- tolower(trimws(as.character(urutan)[1L]))
+    if (!(ur %in% c("tertinggi", "terendah"))) {
+      return(json_hasil(list(pesan = "Urutan harus tertinggi atau terendah.")))
+    }
+    n <- suppressWarnings(as.integer(n)[1L])
+    if (is.na(n) || n < 1L || n > 25L) n <- 10L
+    fw <- filter_wilayah(status, prov = prov, kab = kab)
+    if (!isTRUE(fw$ok)) return(json_hasil(list(pesan = fw$pesan)))
+    x <- copy(saring(data_layanan(), fw$w))
+    if (!nrow(x)) return(json_hasil(list(pesan = "Tidak ada data layanan untuk filter tersebut.")))
+    x[, `:=`(prov_lbl = judul(prov), kab_lbl = judul(kab), kec_lbl = judul(kec))]
+    if (kol == "prov") {
+      z <- x[, .(jumlah_kecamatan = .N, pus = sum(pus), unmet_need = sum(unmet),
+        kb_pascapersalinan = sum(kbpp), kb_baru = sum(baru), kb_modern = sum(modern),
+        peserta_kb_aktif = sum(pa), mkjp = sum(mkjp),
+        wilayah = prov_lbl[1L], provinsi = prov_lbl[1L],
+        kabupaten_kota = "", kecamatan = "", kode = ""), by = prov]
+    } else if (kol == "kab") {
+      z <- x[, .(jumlah_kecamatan = .N, pus = sum(pus), unmet_need = sum(unmet),
+        kb_pascapersalinan = sum(kbpp), kb_baru = sum(baru), kb_modern = sum(modern),
+        peserta_kb_aktif = sum(pa), mkjp = sum(mkjp),
+        wilayah = kab_lbl[1L], provinsi = prov_lbl[1L],
+        kabupaten_kota = kab_lbl[1L], kecamatan = "", kode = ""), by = .(prov, kab)]
+    } else {
+      z <- x[, .(jumlah_kecamatan = 1L, pus = sum(pus), unmet_need = sum(unmet),
+        kb_pascapersalinan = sum(kbpp), kb_baru = sum(baru), kb_modern = sum(modern),
+        peserta_kb_aktif = sum(pa), mkjp = sum(mkjp),
+        wilayah = kec_lbl[1L], provinsi = prov_lbl[1L], kabupaten_kota = kab_lbl[1L],
+        kecamatan = kec_lbl[1L]), by = kode]
+    }
+    z[, `:=`(
+      unmet_need_persen = ifelse(pus > 0, 100 * unmet_need / pus, NA_real_),
+      kb_baru_per_1000_pus = ifelse(pus > 0, 1000 * kb_baru / pus, NA_real_),
+      kb_pascapersalinan_per_1000_pus = ifelse(pus > 0, 1000 * kb_pascapersalinan / pus, NA_real_),
+      kb_modern_persen = ifelse(pus > 0, 100 * kb_modern / pus, NA_real_),
+      peserta_kb_aktif_persen = ifelse(pus > 0, 100 * peserta_kb_aktif / pus, NA_real_),
+      mkjp_per_100_pus = ifelse(pus > 0, 100 * mkjp / pus, NA_real_)
+    )]
+    kol_nilai <- switch(ind,
+      unmet_need_persen = "unmet_need_persen", unmet_need_jumlah = "unmet_need",
+      kb_baru_per_1000_pus = "kb_baru_per_1000_pus", kb_baru_jumlah = "kb_baru",
+      kb_pascapersalinan_per_1000_pus = "kb_pascapersalinan_per_1000_pus",
+      kb_pascapersalinan_jumlah = "kb_pascapersalinan",
+      kb_modern_persen = "kb_modern_persen", kb_modern_jumlah = "kb_modern",
+      peserta_kb_aktif_persen = "peserta_kb_aktif_persen", peserta_kb_aktif_jumlah = "peserta_kb_aktif",
+      mkjp_per_100_pus = "mkjp_per_100_pus", mkjp_jumlah = "mkjp")
+    z[, nilai := round(get(kol_nilai), 2)]
+    if (ur == "tertinggi") setorderv(z, c("nilai", "pus"), c(-1L, -1L))
+    else setorderv(z, c("nilai", "pus"), c(1L, -1L))
+    jumlah_tersedia <- nrow(z)
+    z[, peringkat := seq_len(.N)]
+    ambil <- head(z[, .(peringkat, kode, wilayah, provinsi, kabupaten_kota, kecamatan,
+                        jumlah_kecamatan, nilai, pus, unmet_need, kb_pascapersalinan,
+                        kb_baru, kb_modern, peserta_kb_aktif, mkjp)], n)
+    label_ind <- c(
+      unmet_need_persen = "Unmet need (persen dari PUS)", unmet_need_jumlah = "Jumlah unmet need (orang)",
+      kb_baru_per_1000_pus = "KB baru per 1.000 PUS", kb_baru_jumlah = "Jumlah KB baru",
+      kb_pascapersalinan_per_1000_pus = "KB pascapersalinan per 1.000 PUS",
+      kb_pascapersalinan_jumlah = "Jumlah KB pascapersalinan",
+      kb_modern_persen = "Penggunaan KB modern (persen dari PUS)", kb_modern_jumlah = "Jumlah pengguna KB modern",
+      peserta_kb_aktif_persen = "Peserta KB aktif per 100 PUS (persen)", peserta_kb_aktif_jumlah = "Jumlah peserta KB aktif",
+      mkjp_per_100_pus = "MKJP per 100 PUS", mkjp_jumlah = "Jumlah peserta MKJP")
+    satuan <- if (grepl("_jumlah$", ind)) "orang" else if (grepl("_persen$|_per_100_pus$", ind)) "persen" else "per 1.000 PUS"
+    if (ind == "mkjp_per_100_pus") satuan <- "per 100 PUS"
+    json_hasil(list(
+      indikator = unname(label_ind[ind]), metrik = ind, satuan = satuan, urutan = ur,
+      tingkat = switch(kol, prov = "Provinsi", kab = "Kabupaten/kota", kec = "Kecamatan"),
+      filter = list(
+        provinsi = if (fw$w$prov == "*") "Seluruh Sulawesi" else judul(fw$w$prov),
+        kabupaten_kota = if (fw$w$kab == "*") "Semua kabupaten/kota" else judul(fw$w$kab),
+        kecamatan = if (fw$w$kode == "*") "Semua kecamatan" else fw$w$kode),
+      jumlah_wilayah_tersedia = jumlah_tersedia,
+      hasil = ambil,
+      catatan = paste(
+        "Data layanan KB Januari-November 2026 mencakup 1.026 kecamatan dan masih sementara.",
+        "Persentase/angka per PUS dihitung dari penjumlahan pembilang dan PUS wilayah.",
+        "KB baru dan KB pascapersalinan dicatat menurut lokasi fasilitas kesehatan.",
+        "Angka nol bukan bukti tidak ada layanan; hubungan antarvariabel adalah asosiasi, bukan sebab-akibat."
+      )
     ))
   }
 
@@ -377,9 +502,11 @@ buat_tools <- function(status) {
       "PUS" = "Pasangan usia subur.",
       "FTE" = "Full-time equivalent; satu petugas penuh waktu.",
       "KB pascapersalinan" = "Pelayanan KB setelah persalinan, dicatat menurut lokasi fasilitas kesehatan.",
+      "KB baru" = "Peserta KB baru, dicatat menurut lokasi fasilitas kesehatan.",
+      "Peserta KB aktif" = "Peserta KB aktif (PA), termasuk pengguna KB modern.",
       "mCPR" = "Penggunaan KB modern: persentase PUS yang menggunakan kontrasepsi modern.",
       "MKJP" = "Metode kontrasepsi jangka panjang.",
-      "Unmet need" = "Kebutuhan KB yang belum terpenuhi.",
+      "Unmet need" = "Kebutuhan KB yang belum terpenuhi; persentase dihitung dari jumlah unmet need dibagi PUS.",
       "Perlu verifikasi" = "Wilayah atau data yang perlu dikonfirmasi; 19 kecamatan dan 4 formasi kosong karena pensiun hingga 2031 berada di luar simulasi.",
       "Non-ASN" = "Petugas non-ASN pada catatan K/0; data pendukung usulan prioritas PPPK dan bukan pengurang kebutuhan formasi ASN."
     )
@@ -403,6 +530,7 @@ buat_tools <- function(status) {
     detail_kecamatan = detail_kecamatan,
     bandingkan_wilayah = bandingkan_wilayah,
     layanan_kb = layanan_kb,
+    peringkat_layanan_kb = peringkat_layanan_kb,
     data_non_asn = data_non_asn,
     cpns_peta_jabatan = cpns_peta_jabatan,
     glosarium = glosarium
@@ -443,12 +571,31 @@ buat_tools_ellmer <- function(status) {
         prov = ellmer::type_string("Batasi ke provinsi tertentu; * untuk seluruh Sulawesi.", required = FALSE)
       ), name = "bandingkan_wilayah"),
     ellmer::tool(f$layanan_kb,
-      "Ringkasan layanan KB (PUS, KB modern, KB baru, KB pascapersalinan, unmet need) untuk wilayah tertentu.",
+      "Ringkasan layanan KB (PUS, KB modern/mCPR, KB baru, KB pascapersalinan, unmet need, peserta KB aktif, MKJP) untuk wilayah tertentu.",
       arguments = list(
         prov = ellmer::type_string("Nama provinsi atau * untuk seluruh Sulawesi.", required = FALSE),
         kab = ellmer::type_string("Nama kabupaten/kota atau * untuk semua.", required = FALSE),
         kec = ellmer::type_string("Kode atau nama kecamatan atau * untuk semua.", required = FALSE)
       ), name = "layanan_kb"),
+    ellmer::tool(f$peringkat_layanan_kb,
+      "Memeringkat provinsi, kabupaten/kota, atau kecamatan menurut indikator layanan KB: unmet need, KB pascapersalinan, KB baru, KB modern (mCPR), peserta KB aktif, atau MKJP, dalam persen, per 1.000 PUS, per 100 PUS, atau jumlah. Gunakan untuk pertanyaan seperti 'di mana unmet need tertinggi di kecamatan?' atau 'kabupaten dengan KB baru terendah'. Tanpa prov/kab mengikuti filter aktif; isi prov='*' untuk seluruh Sulawesi.",
+      arguments = list(
+        indikator = ellmer::type_enum(
+          c("unmet_need_persen", "unmet_need_jumlah",
+            "kb_baru_per_1000_pus", "kb_baru_jumlah",
+            "kb_pascapersalinan_per_1000_pus", "kb_pascapersalinan_jumlah",
+            "kb_modern_persen", "kb_modern_jumlah",
+            "peserta_kb_aktif_persen", "peserta_kb_aktif_jumlah",
+            "mkjp_per_100_pus", "mkjp_jumlah"),
+          "Indikator layanan KB yang diperingkat. Bawaan unmet_need_persen.", required = FALSE),
+        tingkat = ellmer::type_enum(c("provinsi", "kabupaten/kota", "kecamatan"),
+          "Tingkat wilayah. Bawaan kecamatan.", required = FALSE),
+        urutan = ellmer::type_enum(c("tertinggi", "terendah"),
+          "Urutan peringkat. Bawaan tertinggi.", required = FALSE),
+        n = ellmer::type_integer("Jumlah wilayah teratas yang ditampilkan, 1 sampai 25. Bawaan 10.", required = FALSE),
+        prov = ellmer::type_string("Batasi ke provinsi tertentu, mis. SULAWESI UTARA. Isi * untuk seluruh Sulawesi.", required = FALSE),
+        kab = ellmer::type_string("Batasi ke kabupaten/kota tertentu, mis. BANGGAI. Isi * untuk semua.", required = FALSE)
+      ), name = "peringkat_layanan_kb"),
     ellmer::tool(f$data_non_asn,
       "Perbandingan capaian layanan KB antara kecamatan Non-ASN dominan dan ASN dominan untuk wilayah tertentu.",
       arguments = list(
@@ -478,6 +625,8 @@ prompt_asisten <- paste(
   "Jangan mengubah data atau menjalankan aksi; semua tool bersifat baca-saja.",
   "Jika data yang ditanyakan tidak tersedia, katakan demikian dengan jujur dan sarankan pertanyaan yang bisa dijawab.",
   "Sebutkan filter atau parameter yang dipakai saat memberi angka, dan ingatkan bahwa jawaban AI perlu diverifikasi di tampilan dasbor.",
+  "Untuk pertanyaan peringkat atau wilayah dengan indikator layanan KB (unmet need, KB pascapersalinan, KB baru, KB modern/mCPR, peserta KB aktif, MKJP), gunakan peringkat_layanan_kb; jangan menjawab tidak tersedia.",
+  "Bila 'tertinggi/terendah' dapat berarti jumlah absolut atau persentase/angka per PUS, sebutkan ukurannya dan tampilkan kedua sudut pandang bila relevan (misalnya unmet_need_persen dan unmet_need_jumlah).",
   sep = "\n"
 )
 
