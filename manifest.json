@@ -2391,7 +2391,7 @@
   },
   "files": {
     "app.R": {
-      "checksum": "9da7dab0fc5f54b85ba9eef0dedfc666"
+      "checksum": "985d752067b1b78c340a4bb7d5768f54"
     },
     "data/batas.rds": {
       "checksum": "7d868c44ea7a6d689c215f4841c4469a"
@@ -2412,13 +2412,13 @@
       "checksum": "4895c8181473359623a12a8e401fdc37"
     },
     "R/data.R": {
-      "checksum": "a76f4016c958156b454ee2b706efe7fe"
+      "checksum": "c895507dd0421fc45fc13eeb90c4335f"
     },
     "R/mod_analisis.R": {
       "checksum": "20ccc6851bba60516fad61421995c9cd"
     },
     "R/mod_asisten.R": {
-      "checksum": "fb89bf87f35862e3b85efa94f4d95652"
+      "checksum": "f9929114e0804beb982839afacd6dcf8"
     },
     "R/mod_ikhtisar.R": {
       "checksum": "7b07f0db6c24ed7bdd7abd0ff8b11b66"
@@ -2430,7 +2430,7 @@
       "checksum": "694ecfe132c6fc3a2577c0bff60b79e0"
     },
     "R/mod_peta.R": {
-      "checksum": "7f958d1cc9bdb3855c781d14501e7701"
+      "checksum": "a7807d6a3d26db797281351a065c30f3"
     },
     "R/tema.R": {
       "checksum": "1d45d9922b710464fb3485cd44b267f2"
@@ -2439,7 +2439,7 @@
       "checksum": "fdbfa558262d75e0357736449d30b357"
     },
     "www/app.js": {
-      "checksum": "bb06026ff1fcb902d57ff13306209462"
+      "checksum": "3bcd7038b9802c0a2a5ef1e449fb8bca"
     },
     "www/fonts/OFL.txt": {
       "checksum": "2b56bdae7c1d9345d678696c3def6e12"
@@ -2475,13 +2475,16 @@
       "checksum": "5ba3135df05574f1a03844f22cade924"
     },
     "www/peta.js": {
-      "checksum": "dfbf5a00c3f3bb609b9cb50403ff26f7"
+      "checksum": "7506ea72582f1cbf5da47b2d62c12053"
     },
     "www/tampilan.js": {
       "checksum": "83a2b98737ec456d39181a461d87510b"
     },
     "www/tema-visual.css": {
       "checksum": "01d03f6d25b2a675649ce43e6eeb67a4"
+    },
+    "www/wilayah-filter.js": {
+      "checksum": "bf33efef404f4682c24298066c3a644b"
     }
   },
   "users": null

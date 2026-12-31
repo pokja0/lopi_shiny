@@ -17,7 +17,8 @@ $(document).on("shiny:connected", () => {
 });
 // Perbarui pilihan sebelum pengguna membuka filter berikutnya.
 $(document).one("shiny:connected", () => {
-  const wilayah = JSON.parse(document.getElementById("wilayah-filter").textContent);
+  const wilayah = window.LOPI_WILAYAH || [];
+  if (!wilayah.length) return;
   const prov = document.getElementById("prov").selectize;
   const kab = document.getElementById("kab").selectize;
   const kec = document.getElementById("kec").selectize;

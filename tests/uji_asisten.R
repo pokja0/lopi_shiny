@@ -164,8 +164,11 @@ ui_tanpa <- as.character(asisten_ui("asisten"))
 stopifnot(grepl("belum dikonfigurasi", ui_tanpa, fixed = TRUE))
 Sys.setenv(OPENCODE_API_KEY = "kunci-uji")
 ui_dengan <- as.character(asisten_ui("asisten"))
-stopifnot(grepl("shiny-chat-container", ui_dengan, fixed = TRUE),
-          grepl("asisten-chat", ui_dengan, fixed = TRUE))
+stopifnot(grepl("asisten-catatan", ui_dengan, fixed = TRUE),
+          grepl("asisten-wadah", ui_dengan, fixed = TRUE))
+konten_chat <- as.character(asisten_konten("asisten"))
+stopifnot(grepl("shiny-chat-container", konten_chat, fixed = TRUE),
+          grepl("asisten-chat", konten_chat, fixed = TRUE))
 if (is.na(kunci_lama)) Sys.unsetenv("OPENCODE_API_KEY") else Sys.setenv(OPENCODE_API_KEY = kunci_lama)
 
 cat("Lulus: 10 tool asisten AI, angka acuan, peringkat layanan KB, filter aktif, validasi argumen, glosarium, dan UI.\n")

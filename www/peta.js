@@ -2,6 +2,24 @@
 (function () {
   const cache = {};
   const state = new Map();
+  let leafletPromise = null;
+  function muatLeaflet() {
+    if (window.L) return Promise.resolve();
+    if (!leafletPromise) {
+      leafletPromise = new Promise((resolve, reject) => {
+        const css = document.createElement("link");
+        css.rel = "stylesheet";
+        css.href = "leaflet/leaflet.css";
+        document.head.appendChild(css);
+        const js = document.createElement("script");
+        js.src = "leaflet/leaflet.js";
+        js.onload = () => resolve();
+        js.onerror = () => reject(new Error("Gagal memuat Leaflet"));
+        document.head.appendChild(js);
+      });
+    }
+    return leafletPromise;
+  }
   function loadGeo(url) {
     if (!cache[url]) {
       cache[url] = fetch(url).then(r => {
@@ -83,12 +101,21 @@
       }
     });
   }
-  function pesan(msg) {
+  function tampilkanPeta(msg) {
     const el = document.getElementById(msg.id);
-    if (!el || !window.L) return;
+    if (!el) return;
     let st = state.get(msg.id);
     if (!st) st = initPeta(el);
     terapkan(st, msg);
+  }
+  function pesan(msg) {
+    if (!document.getElementById(msg.id)) return;
+    if (window.L) {
+      tampilkanPeta(msg);
+      return;
+    }
+    muatLeaflet().then(() => tampilkanPeta(msg))
+      .catch(err => console.error(err));
   }
   function daftar() {
     if (window.__petaTerdaftar) return;

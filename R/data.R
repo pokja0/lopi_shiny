@@ -17,7 +17,12 @@ angka <- function(x, des=0) {
 persen <- function(n, d, des=1) {
   ifelse(is.na(d) | d == 0, "\u2014", paste0(angka(100*n/d, des), "%"))
 }
-judul <- function(x) tools::toTitleCase(tolower(x))
+# Title case cepat; hasil identik dengan tools::toTitleCase(tolower(x))
+# untuk seluruh nama wilayah, tetapi jauh lebih cepat saat dipanggil per ribuan baris.
+judul <- function(x) {
+  x <- as.character(x)
+  gsub("(^|[\\(\\)[:space:]-])([[:alpha:]])", "\\1\\U\\2", tolower(x), perl = TRUE)
+}
 nama_pilihan <- function(x, semua) {
   nilai <- sort(unique(x))
   setNames(c("*",nilai), c(semua,judul(nilai)))

@@ -633,6 +633,16 @@ prompt_asisten <- paste(
   sep = "\n"
 )
 
+asisten_konten <- function(id) {
+  shinychat::chat_mod_ui(id,
+    greeting = paste(
+      "Halo. Saya asisten data **LOPI PKB**.",
+      "Tanyakan angka simulasi, wilayah, istilah, layanan KB, Non-ASN, atau CPNS dan Peta Jabatan.",
+      "Contoh: *Bagaimana sisa kekurangan 715 formasi dihitung?* atau *Kecamatan mana yang kekurangan terbesar di Sulawesi Tengah?*"
+    ),
+    placeholder = "Tanya tentang data LOPI PKB...")
+}
+
 asisten_ui <- function(id) {
   if (!nzchar(trimws(Sys.getenv("OPENCODE_API_KEY", "")))) {
     return(div(class = "blok card asisten-info",
@@ -646,13 +656,7 @@ asisten_ui <- function(id) {
     div(class = "catatan-pppk asisten-catatan",
       tags$p(tags$strong("Tanya Data."),
         " Asisten AI menjawab berdasarkan data agregat Non-PII dan simulasi dasbor. Jawaban AI dapat keliru; verifikasi angka penting di tampilan dasbor.")),
-    shinychat::chat_mod_ui(id,
-      greeting = paste(
-        "Halo. Saya asisten data **LOPI PKB**.",
-        "Tanyakan angka simulasi, wilayah, istilah, layanan KB, Non-ASN, atau CPNS dan Peta Jabatan.",
-        "Contoh: *Bagaimana sisa kekurangan 715 formasi dihitung?* atau *Kecamatan mana yang kekurangan terbesar di Sulawesi Tengah?*"
-      ),
-      placeholder = "Tanya tentang data LOPI PKB..."))
+    uiOutput(NS(id, "wadah")))
 }
 
 asisten_server <- function(id, ctx) {
@@ -664,7 +668,14 @@ asisten_server <- function(id, ctx) {
   status$lingkup <- 3L
   status$model <- NULL
   status$lok <- NULL
+  moduleServer(id, function(input, output, session) {
+    output$wadah <- renderUI({
+      req(identical(ctx$menu(), "asisten"))
+      asisten_konten(id)
+    })
+  })
   observe({
+    req(identical(ctx$menu(), "asisten"))
     w <- ctx$w(); p <- ctx$param(); l <- ctx$lingkup()
     status$w <- w; status$param <- p; status$lingkup <- l
     status$model <- ctx$model()

@@ -11,6 +11,15 @@ dir.create("data/csv", recursive = TRUE, showWarnings = FALSE)
 kec <- readRDS("data/kecamatan.rds")
 setDT(kec)
 fwrite(kec, "data/csv/kecamatan_1026.csv")
+# Pilihan filter wilayah untuk www/ (dipisah dari HTML agar halaman awal ringan).
+judul_cepat <- function(x) {
+  x <- as.character(x)
+  gsub("(^|[\\(\\)[:space:]-])([[:alpha:]])", "\\1\\U\\2", tolower(x), perl = TRUE)
+}
+wf <- kec[order(kec, kab), .(kode, prov, kab, kec = judul_cepat(kec), nama_kab = judul_cepat(kab))]
+dir.create("www", showWarnings = FALSE)
+writeLines(paste0("window.LOPI_WILAYAH=", jsonlite::toJSON(wf, auto_unbox = TRUE), ";"),
+           "www/wilayah-filter.js", useBytes = TRUE)
 
 konteks <- readRDS("data/konteks.rds")
 peta_csv <- c(

@@ -24,22 +24,20 @@ pilih <- function(id,label,opsi,awal=NULL) {
      options=list(maxOptions=1100,
                   closeAfterSelect=TRUE,allowEmptyOption=FALSE))
 }
-# Kirim hanya kode dan nama wilayah agar pilihan turunan dapat diganti langsung.
-wilayah_filter <- wilayah[order(kec, kab), .(kode, prov, kab, kec = judul(kec), nama_kab = judul(kab))]
+# Pilihan wilayah dimuat dari www/wilayah-filter.js agar HTML awal lebih ringan.
 beban_awal <- list(pus=1250,desa=3)
+# Cache hasil simulasi antarsesi dalam proses yang sama, dibatasi 64 MB.
+cache_simulasi <- cachem::cache_mem(max_size = 64 * 1024^2, evict = "lru")
 # Sisipkan mtime aset agar pembaruan CSS/JS langsung terbaca tanpa cache lama.
 versi_aset <- function(nama) {
   f <- file.path("www",nama)
   if(file.exists(f)) paste0("?v=",as.integer(file.info(f)$mtime)) else ""
 }
 toolbar <- tagList(
-  tags$script(id="wilayah-filter",type="application/json",
-              HTML(jsonlite::toJSON(wilayah_filter))),
   tags$head(tags$link(rel="icon",type="image/svg+xml",href="logo/lopi.svg"),tags$meta(name="theme-color",content=tua),
-            tags$link(rel="stylesheet",href=paste0("leaflet/leaflet.css",versi_aset("leaflet/leaflet.css"))),
             tags$link(rel="stylesheet",href=paste0("app.css",versi_aset("app.css"))),
             tags$link(rel="stylesheet",href=paste0("tema-visual.css",versi_aset("tema-visual.css"))),
-            tags$script(src=paste0("leaflet/leaflet.js",versi_aset("leaflet/leaflet.js"))),
+            tags$script(src=paste0("wilayah-filter.js",versi_aset("wilayah-filter.js"))),
             tags$script(src=paste0("peta.js",versi_aset("peta.js"))),
             tags$script(src=paste0("app.js",versi_aset("app.js"))),
             tags$script(src=paste0("tampilan.js",versi_aset("tampilan.js")))),
@@ -128,7 +126,7 @@ server <- function(input,output,session) {
   semua <- reactive({
     p <- param()
     lapply(0:3,function(i) hitung(basis,p$pus,p$desa,i,p$tahun))
-  }) |> bindCache(param(),cache="session")
+  }) |> bindCache(param(),cache=cache_simulasi)
   lingkup <- reactive({i <- as.integer(req(input$lingkup));req(i %in% 0:3); i})
   model <- reactive(semua()[[lingkup()+1L]])
   lok <- reactive(saring(wilayah,w()))
@@ -144,6 +142,7 @@ server <- function(input,output,session) {
        if(pendukung) span(ico("calendar4-week","14px"),periode_txt) else span(ico("people","15px"),paste(angka(p$pus),"PUS dan",p$desa,"desa/kelurahan per ASN")))
   })
   ctx <- list(w=w,lok=lok,hasil=hasil,model=model,semua=semua,lingkup=lingkup,param=param,
+    menu=reactive(input$menu),
     pilih=function(i) updateSelectizeInput(session,"lingkup",selected=as.character(i)),
     buka=function() nav_select("menu","peta",session=session),
     reset=reactive(input$reset))

@@ -56,6 +56,8 @@ bir <- d_def[kec=="BIRINGKANAYA"]
 stopifnot(nrow(bir)==1, bir$perlu==11, bir$butuh_pus==22, bir$awal==1,
           bir$masuk==1, bir$sisa==0, isTRUE(bir$prioritas))
 stopifnot(isTRUE(all.equal(as.data.frame(asal),as.data.frame(basis),check.attributes=FALSE)))
+nama_wilayah <- unique(c(wilayah$prov, wilayah$kab, wilayah$kec))
+stopifnot(identical(judul(nama_wilayah), tools::toTitleCase(tolower(nama_wilayah))))
 for (pus in rentang_pus) {
   for (desa in rentang_desa) {
     hasil <- hitung(basis,pus,desa,3,2031)$d

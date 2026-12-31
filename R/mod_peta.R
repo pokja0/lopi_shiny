@@ -31,6 +31,7 @@ peta_server <- function(id,ctx) moduleServer(id,function(input,output,session) {
     x
   })
   observe({
+    req(identical(ctx$menu(), "peta"))
     z <- data_peta()
     v <- z[[req(input$mode)]]
     warna <- warna_peta[ifelse(is.na(v),6,pmin(4,v)+1)]
