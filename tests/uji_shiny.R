@@ -19,8 +19,9 @@ shiny::testServer(server, {
   teks <- function(id) as.character(output[[id]]$html)
   memuat <- function(id,nilai) stopifnot(any(grepl(nilai,teks(id),fixed=TRUE)))
   # Istilah harus konsisten pada kartu, grafik, tabel, dan CSV.
-  for (istilah in c("Kekurangan awal","Formasi dialihkan","Sisa kekurangan",
-                "Kekurangan yang teratasi","29,5%","299 dari 1.014 formasi"))
+  for (istilah in c("Kekurangan awal","Diusulkan ke kecamatan lain","Sisa kekurangan",
+                "Kekurangan yang teratasi","29,5%","299 dari 1.014 formasi",
+                "Diterima dari kecamatan lain"))
     memuat("utama-angka",istilah)
   stopifnot(all(vapply(lingkup_nama, function(istilah)
     grepl(istilah,as.character(output[["utama-banding"]]),fixed=TRUE), logical(1))))
@@ -61,7 +62,7 @@ shiny::testServer(server, {
   memuat("utama-catatan_divergen","Kelebihan ASN 101 orang")
   memuat("utama-catatan_sankey","39 dari 299")
   memuat("utama-angka","11 dari 11 formasi")
-  memuat("utama-jalur","11 formasi masuk")
+  memuat("utama-jalur","11 formasi diterima dari kecamatan lain")
   session$setInputs(`utama-sankey_level`="kab")
   memuat("utama-catatan_sankey","Tingkat Kabupaten/kota")
   stopifnot(grepl("Asal \u00b7 ",as.character(output[["utama-sankey"]]),fixed=TRUE))
@@ -87,7 +88,7 @@ shiny::testServer(server, {
   session$setInputs(`utama-sankey_level`="prov",prov="*",pus=1000,desa=5)
   memuat("utama-angka","58,7%")
   memuat("peta-halaman","81 baris")
-  kolom_formasi <- c("ASN tercatat","Kebutuhan minimum","Formasi masuk","Kekurangan awal","Sisa kekurangan")
+  kolom_formasi <- c("ASN tercatat","Kebutuhan minimum","Diterima dari kecamatan lain","Kekurangan awal","Sisa kekurangan")
   for (label in kolom_formasi) {
     memuat("utama-sebar",label)
     memuat("peta-isi",label)
@@ -192,6 +193,8 @@ shiny::testServer(server, {
     session$setInputs(menu="utama",kec=sasaran$kode)
     memuat("utama-angka",paste("dari",hasil()$bup,"formasi kosong karena pensiun"))
     memuat("utama-jalur","Formasi kosong karena pensiun di wilayah asal")
+    memuat("utama-jalur","Diisi oleh ASN di kecamatan asal")
+    memuat("utama-jalur","Diusulkan ke kecamatan lain menurut jalur")
     memuat("utama-jalur","tidak menambah kekurangan di kecamatan asal")
     memuat("utama-sebar",paste(jumlah,"ASN"))
     memuat("peta-detail",paste0("ASN tercatat</span>\n  <strong>",jumlah))

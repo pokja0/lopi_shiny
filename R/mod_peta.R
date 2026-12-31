@@ -19,7 +19,7 @@ peta_ui <- function(id) {
       uiOutput(ns("isi")),
       uiOutput(ns("catatan")),
       action=downloadButton(ns("unduh"),"Unduh CSV",class="unduh"),
-      hint="CSV mengikuti tampilan dan pencarian. Pengalihan hanya memakai kelebihan ASN di atas kebutuhan minimum asal."),
+      hint="CSV mengikuti tampilan dan pencarian. Formasi yang diusulkan ke kecamatan lain hanya memakai kelebihan ASN di atas kebutuhan minimum asal."),
     ket("Batas 2026 \u00b7 cahyadsn/wilayah_boundaries dan ardian28/GeoJson-Indonesia-38-Provinsi (MIT). Toili Jaya dan Sombori Kepulauan belum tercakup di K/0."))
 }
 warna_peta <- c("#C9DDF0","#FED8A3","#F7A85D","#DA682C","#923617","#ADB6BE")
@@ -170,7 +170,7 @@ peta_server <- function(id,ctx) moduleServer(id,function(input,output,session) {
   output$catatan <- renderUI({
     ket(switch(req(input$jenis),kab="Total dari kecamatan dalam simulasi di kabupaten/kota terpilih.",
       kec="ASN dan formasi kosong karena pensiun mengikuti K/0. Kebutuhan minimum dibatasi jumlah desa/kelurahan; kecamatan diprioritaskan jika kebutuhan PUS melebihi batas. Tanda \u2014 berarti hasil simulasi tidak tersedia untuk kecamatan perlu verifikasi.",
-      arus="Formasi dari atau menuju kabupaten/kota terpilih; tahun 2027 mencakup BUP hingga 2026. Pengalihan hanya dari kelebihan ASN dan tidak menambah kekurangan di asal.",
+      arus="Formasi yang diusulkan ke atau dari kabupaten/kota terpilih; tahun 2027 mencakup BUP hingga 2026. Usulan hanya dari kelebihan ASN dan tidak menambah kekurangan di asal.",
       cek="Empat formasi kosong karena pensiun hingga 2031 di Sulawesi perlu verifikasi; lokasi setiap formasi belum dapat dipastikan."))
   })
   output$unduh <- downloadHandler(

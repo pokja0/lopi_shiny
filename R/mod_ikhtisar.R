@@ -7,14 +7,14 @@ ikhtisar_ui <- function(id) {
             action=tag_kecil("Formasi"),hint="Pilih batang untuk mengganti lingkup penempatan. Batang lebih pendek berarti sisa kekurangan lebih kecil."),
       panel("Sisa kekurangan per tahun",
             grafik(ns("tren"),201),uiOutput(ns("kunci")),
-            hint="2026 adalah kekurangan awal. Garis putus-putus: hasil jika semua formasi tetap di kecamatan asal."),
+            hint="2026 adalah kekurangan awal. Garis putus-putus: hasil lingkup tanpa pengalihan, yaitu semua formasi diisi oleh ASN di kecamatan asal."),
       "atas"),
     dua(
       panel("Kebutuhan minimum dan kekurangan menurut wilayah",uiOutput(ns("sebar")),
         action=actionButton(ns("buka"),"Buka peta",icon=ico("map"),class="tautan"),
         hint="Klik judul kolom untuk mengurutkan. Pencarian mencakup semua halaman."),
       panel("Penempatan formasi kosong karena pensiun",uiOutput(ns("jalur")),
-            hint="Formasi tetap dan formasi dialihkan dihitung di kecamatan asal."),
+            hint="Formasi kosong karena pensiun di kecamatan asal dibagi menjadi yang diisi oleh ASN di kecamatan asal dan yang diusulkan ke kecamatan lain."),
       "bawah"),
     panel("Kekurangan dan kelebihan menurut wilayah",
       conditionalPanel(
@@ -52,7 +52,7 @@ ikhtisar_ui <- function(id) {
         selectInput(ns("sankey_level"),"Tingkat wilayah",
           pilihan_tingkat,
           selected="prov",selectize=FALSE,width="170px")),
-      hint="Lebar pita menunjukkan jumlah formasi yang dialihkan dari wilayah asal ke wilayah tujuan.",
+      hint="Lebar pita menunjukkan jumlah formasi yang diusulkan dari wilayah asal ke wilayah tujuan.",
       cls="penuh")
   )
 }
@@ -81,17 +81,17 @@ ikhtisar_server <- function(id,ctx) moduleServer(id,function(input,output,sessio
         div(class="keputusan-pendukung",
           div(class="keputusan-alur",
             span("Kekurangan awal",strong(angka(awal))),ico("arrow-right"),
-            span("Formasi masuk",strong(angka(masuk))),ico("arrow-right"),
+            span("Diterima dari kecamatan lain",strong(angka(masuk))),ico("arrow-right"),
             span("Sisa kekurangan",strong(angka(sisa)))),
           div(class="kumpulan keputusan-tiga",
             kpi(label_formasi[["awal"]],angka(awal),paste(angka(sum(d$awal>0)),"kecamatan"),"people",
                 hint="Formasi yang diperlukan agar setiap kecamatan mencapai kebutuhan minimum sebelum simulasi.",tone="biru"),
             kpi(label_formasi[["alih"]],angka(alih),
                 paste("dari",angka(bup),"formasi kosong karena pensiun"),
-                "arrow-left-right",hint="Formasi kosong karena pensiun yang dialihkan ke kecamatan lain, dihitung di kecamatan asal.",tone="emas"),
+                "arrow-left-right",hint="Formasi kosong karena pensiun yang diusulkan ke kecamatan lain, dihitung di kecamatan asal.",tone="emas"),
             kpi(label_teratasi,persen(awal-sisa,awal),
                 if(awal>0) paste(angka(awal-sisa),"dari",angka(awal),"formasi") else "Tidak ada kekurangan awal",
-                "graph-down-arrow",hint="Persentase kekurangan awal yang dipenuhi formasi masuk; \u2014 bila kekurangan awal nol.",tone="hijau")
+                "graph-down-arrow",hint="Persentase kekurangan awal yang dipenuhi formasi yang diterima dari kecamatan lain; \u2014 bila kekurangan awal nol.",tone="hijau")
           )
         )
       )
@@ -178,10 +178,10 @@ ikhtisar_server <- function(id,ctx) moduleServer(id,function(input,output,sessio
       div(class="isi-bar",lapply(1:2,function(i) tags$div(
         style=sprintf("width:%.4f%%;background:%s",100*c(t,b-t)[i]/max(1,b),c(abu,biru)[i])))),
       div(class="duo",bar(label_formasi[["tetap"]],t,abu),bar(label_formasi[["alih"]],b-t,biru)),
-      tags$h3("Formasi dialihkan menurut jalur"),
+      tags$h3("Diusulkan ke kecamatan lain menurut jalur"),
       lapply(1:3,function(j) div(class="lintasan",span(jalur[j],info(pihak[j])),strong(angka(n[j])))),
-      ket(ico("arrow-down-left"),paste(angka(sum(d$masuk)),"formasi masuk")),
-      ket(ico("info-circle"),"Pengalihan hanya memakai kelebihan ASN sehingga tidak menambah kekurangan di kecamatan asal. Sisa kekurangan menjadi dasar usulan formasi baru."))
+      ket(ico("arrow-down-left"),paste(angka(sum(d$masuk)),"formasi diterima dari kecamatan lain")),
+      ket(ico("info-circle"),"Formasi yang diusulkan ke kecamatan lain hanya memakai kelebihan ASN sehingga tidak menambah kekurangan di kecamatan asal. Sisa kekurangan menjadi dasar usulan formasi baru."))
   })
 
   data_divergen <- reactive({
@@ -363,7 +363,7 @@ ikhtisar_server <- function(id,ctx) moduleServer(id,function(input,output,sessio
     if(is.null(x)) return(ket(pesan_tanpa_aliran))
     ket(paste0("Tingkat ",x$nama_tingkat," \u00b7 ",if(identical(view,"tabel")) "Tabel lengkap" else "Sankey",
                " \u00b7 ",angka(x$formasi)," dari ",angka(x$total),
-               " formasi dialihkan di Sulawesi berasal dari atau menuju wilayah ini. Formasi tetap di asal (",
+               " formasi yang diusulkan ke kecamatan lain di Sulawesi berasal dari atau menuju wilayah ini. Formasi yang diisi oleh ASN di kecamatan asal (",
                angka(sum(ctx$model()$d$tetap)),") tidak ditampilkan.",
                if(!identical(view,"tabel") && x$n_link > 35) " Gulir di dalam diagram untuk melihat seluruh wilayah." else ""))
   })
@@ -385,7 +385,7 @@ ikhtisar_server <- function(id,ctx) moduleServer(id,function(input,output,sessio
     x <- data_sankey()
     if(is.null(x)) {
       return(bagan(list(title=list(
-        text="Tidak ada pengalihan formasi pada wilayah ini",left="center",top="middle",
+        text="Tidak ada formasi yang diusulkan ke kecamatan lain pada wilayah ini",left="center",top="middle",
         textStyle=list(fontSize=16,fontWeight=400,color=redup)))))
     }
     lv <- x$level

@@ -2391,7 +2391,7 @@
   },
   "files": {
     "app.R": {
-      "checksum": "a92c2282dccd429759805014c45ad14b"
+      "checksum": "9da7dab0fc5f54b85ba9eef0dedfc666"
     },
     "data/batas.rds": {
       "checksum": "7d868c44ea7a6d689c215f4841c4469a"
@@ -2412,16 +2412,16 @@
       "checksum": "4895c8181473359623a12a8e401fdc37"
     },
     "R/data.R": {
-      "checksum": "831f5bb95f062deaab9ee124d1ce4863"
+      "checksum": "a76f4016c958156b454ee2b706efe7fe"
     },
     "R/mod_analisis.R": {
       "checksum": "20ccc6851bba60516fad61421995c9cd"
     },
     "R/mod_asisten.R": {
-      "checksum": "0fd3778a797301d26afa047343087876"
+      "checksum": "fb89bf87f35862e3b85efa94f4d95652"
     },
     "R/mod_ikhtisar.R": {
-      "checksum": "36f052d6b5cc3f6ac8ea8f971b5866ed"
+      "checksum": "7b07f0db6c24ed7bdd7abd0ff8b11b66"
     },
     "R/mod_nonasn.R": {
       "checksum": "7ccf1bf16790bf67092b7d69baa8aada"
@@ -2430,10 +2430,10 @@
       "checksum": "694ecfe132c6fc3a2577c0bff60b79e0"
     },
     "R/mod_peta.R": {
-      "checksum": "bfe87d800c7431aa1c07e200b82d37fa"
+      "checksum": "7f958d1cc9bdb3855c781d14501e7701"
     },
     "R/tema.R": {
-      "checksum": "05b714ecd39075251099ac37e7a43544"
+      "checksum": "1d45d9922b710464fb3485cd44b267f2"
     },
     "www/app.css": {
       "checksum": "fdbfa558262d75e0357736449d30b357"

@@ -7,7 +7,7 @@ stopifnot(nrow(basis) == 1007L, identical(wilayah$kode, batas$kec$kode))
 rentang_pus <- c(700L,2000L)
 # Rentang ambang desa/kelurahan per ASN pada panel simulasi.
 rentang_desa <- c(1L,10L)
-lingkup_nama <- c("Tetap di asal", "Dalam kabupaten/kota", "Dalam provinsi", "Antarprovinsi")
+lingkup_nama <- c("Tanpa pengalihan", "Dalam kabupaten/kota", "Dalam provinsi", "Antarprovinsi")
 jalur <- c("Satu kabupaten/kota", "Lintas kabupaten/kota", "Lintas provinsi")
 pihak <- c("Pemda dan OPD", "Perwakilan BKKBN provinsi dan Pemda",
            "Dua eselon II, koordinasi BKN dan KemenPANRB")
@@ -128,7 +128,9 @@ bup_tahunan <- function(d, tahun) {
 }
 label_formasi <- c(
   asn="ASN tercatat", perlu="Kebutuhan minimum", bup="Formasi kosong karena pensiun",
-  tetap="Formasi tetap di asal", alih="Formasi dialihkan", masuk="Formasi masuk",
+  tetap="Diisi oleh ASN di kecamatan asal",
+  alih="Diusulkan ke kecamatan lain",
+  masuk="Diterima dari kecamatan lain",
   awal="Kekurangan awal", sisa="Sisa kekurangan"
 )
 

@@ -27,8 +27,13 @@ stopifnot(k$filter_aktif$provinsi == "Seluruh Sulawesi",
           k$ringkasan_wilayah$asn_tercatat == 3747,
           k$ringkasan_wilayah$kebutuhan_minimum == 4136,
           k$ringkasan_wilayah$kekurangan_awal == 1014,
+          k$ringkasan_wilayah$formasi_kosong_karena_pensiun == 736,
+          k$ringkasan_wilayah$diisi_oleh_asn_di_kecamatan_asal == 437,
+          k$ringkasan_wilayah$diusulkan_ke_kecamatan_lain == 299,
+          k$ringkasan_wilayah$diterima_dari_kecamatan_lain == 299,
           k$ringkasan_wilayah$sisa_kekurangan == 715,
-          k$ringkasan_wilayah$kecamatan_masih_kurang == 301)
+          k$ringkasan_wilayah$kecamatan_masih_kurang == 301,
+          k$parameter_simulasi$lingkup_penempatan == "Antarprovinsi")
 
 s_utara <- baca("ringkasan_simulasi", list(prov = "SULAWESI UTARA"))
 stopifnot(s_utara$ringkasan$sisa_kekurangan == 417,
@@ -45,7 +50,10 @@ stopifnot(s_skenario$ringkasan$kebutuhan_minimum == 3490,
 cari <- baca("cari_kecamatan", list(nama = "Pagimana"))
 stopifnot(cari$jumlah_kecocokan == 1, cari$hasil[[1]]$kode == "72.01.07")
 det <- baca("detail_kecamatan", list(kode_atau_nama = "Pagimana"))
-stopifnot(det$kecamatan == "Pagimana", det$simulasi$sisa_kekurangan == 9)
+stopifnot(det$kecamatan == "Pagimana", det$simulasi$sisa_kekurangan == 9,
+          det$simulasi$diterima_dari_kecamatan_lain == 0,
+          det$simulasi$diisi_oleh_asn_di_kecamatan_asal == 0,
+          det$simulasi$diusulkan_ke_kecamatan_lain == 0)
 
 banding <- baca("bandingkan_wilayah", list(tingkat = "kecamatan", mode = "sisa", n = 3))
 stopifnot(length(banding$hasil) == 3,
@@ -103,6 +111,10 @@ stopifnot(unlist(cpns$total[[1]]$peta_selisih) == 2588,
 
 glos <- baca("glosarium", list(istilah = "sisa"))
 stopifnot(glos$istilah[[1]] == "Sisa kekurangan")
+glos_baru <- baca("glosarium", list(istilah = "diisi oleh asn"))
+stopifnot(glos_baru$istilah[[1]] == "Diisi oleh ASN di kecamatan asal")
+glos_tanpa <- baca("glosarium", list(istilah = "tanpa pengalihan"))
+stopifnot(glos_tanpa$istilah[[1]] == "Tanpa pengalihan")
 
 # Tanpa argumen wilayah, tools mengikuti filter aktif dashboard.
 status$w <- list(prov = "SULAWESI UTARA", kab = "*", kode = "*")

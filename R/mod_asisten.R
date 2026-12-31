@@ -95,9 +95,9 @@ ringkasan_d <- function(d) {
     kebutuhan_minimum = sum(d$perlu),
     kekurangan_awal = sum(d$awal),
     formasi_kosong_karena_pensiun = sum(d$bup),
-    formasi_tetap_di_asal = sum(d$tetap),
-    formasi_dialihkan = sum(d$alih),
-    formasi_masuk = sum(d$masuk),
+    diisi_oleh_asn_di_kecamatan_asal = sum(d$tetap),
+    diusulkan_ke_kecamatan_lain = sum(d$alih),
+    diterima_dari_kecamatan_lain = sum(d$masuk),
     sisa_kekurangan = sum(d$sisa),
     kecamatan_masih_kurang = sum(d$sisa > 0),
     kecamatan_prioritas_pengisian = sum(d$prioritas)
@@ -150,7 +150,7 @@ buat_tools <- function(status) {
     if (!is.null(lingkup)) {
       l2 <- suppressWarnings(as.integer(lingkup))
       if (length(l2) != 1L || is.na(l2) || !(l2 %in% 0:3))
-        return(json_hasil(list(pesan = "Lingkup harus 0 (tetap di asal), 1 (dalam kabupaten/kota), 2 (dalam provinsi), atau 3 (antarprovinsi).")))
+        return(json_hasil(list(pesan = "Lingkup harus 0 (tanpa pengalihan), 1 (dalam kabupaten/kota), 2 (dalam provinsi), atau 3 (antarprovinsi).")))
       if (l2 != l) sama <- FALSE
       l <- l2
     }
@@ -183,8 +183,8 @@ buat_tools <- function(status) {
       r <- ringkasan_d(d)
       by_prov <- d[, .(
         asn_tercatat = sum(asn), kebutuhan_minimum = sum(perlu),
-        kekurangan_awal = sum(awal), formasi_dialihkan = sum(alih),
-        formasi_masuk = sum(masuk), sisa_kekurangan = sum(sisa),
+        kekurangan_awal = sum(awal), diusulkan_ke_kecamatan_lain = sum(alih),
+        diterima_dari_kecamatan_lain = sum(masuk), sisa_kekurangan = sum(sisa),
         kecamatan_masih_kurang = sum(sisa > 0)
       ), by = prov][order(-sisa_kekurangan)]
       by_prov[, provinsi := judul(prov)]
@@ -192,7 +192,7 @@ buat_tools <- function(status) {
     } else {
       r <- ringkasan_d(d)
       kecil <- if (fw$w$kab == "*") d[, .(sisa_kekurangan = sum(sisa), kecamatan_masih_kurang = sum(sisa > 0)), by = .(wilayah = judul(kab))][order(-sisa_kekurangan)] else
-        d[order(-sisa)][seq_len(min(nrow(d), 10L)), .(kecamatan = judul(kec), kabupaten_kota = judul(kab), asn_tercatat = asn, kebutuhan_minimum = perlu, kekurangan_awal = awal, formasi_masuk = masuk, sisa_kekurangan = sisa)]
+        d[order(-sisa)][seq_len(min(nrow(d), 10L)), .(kecamatan = judul(kec), kabupaten_kota = judul(kab), asn_tercatat = asn, kebutuhan_minimum = perlu, kekurangan_awal = awal, diterima_dari_kecamatan_lain = masuk, sisa_kekurangan = sisa)]
       kelompok$rincian <- kecil
     }
     json_hasil(list(
@@ -258,8 +258,9 @@ buat_tools <- function(status) {
         butuh_pus = baris$butuh_pus, prioritas_pengisian = baris$prioritas,
         kebutuhan_minimum = baris$perlu, kekurangan_awal = baris$awal,
         formasi_kosong_karena_pensiun = baris$bup,
-        formasi_tetap_di_asal = baris$tetap, formasi_dialihkan = baris$alih,
-        formasi_masuk = baris$masuk, sisa_kekurangan = baris$sisa
+        diisi_oleh_asn_di_kecamatan_asal = baris$tetap,
+        diusulkan_ke_kecamatan_lain = baris$alih,
+        diterima_dari_kecamatan_lain = baris$masuk, sisa_kekurangan = baris$sisa
       )
       hasil$catatan <- "Angka simulasi mengikuti parameter dan lingkup penempatan aktif dashboard."
     } else {
@@ -490,13 +491,14 @@ buat_tools <- function(status) {
     kamus <- list(
       "Kebutuhan minimum" = "Nilai terbesar dari 1, pembulatan ke atas PUS/ambang PUS, dan pembulatan ke atas desa/ambang desa, lalu dibatasi jumlah desa/kelurahan per kecamatan.",
       "Prioritas pengisian" = "Kecamatan yang kebutuhan ASN berdasarkan PUS melebihi jumlah desa/kelurahan; didahulukan dalam pengisian formasi.",
-      "Kekurangan awal" = "Jumlah max(0, kebutuhan minimum - ASN tercatat) per kecamatan sebelum simulasi pengalihan.",
+      "Kekurangan awal" = "Jumlah max(0, kebutuhan minimum - ASN tercatat) per kecamatan sebelum simulasi penempatan formasi.",
       "Formasi kosong karena pensiun" = "Formasi yang terbuka saat ASN mencapai batas usia pensiun (BUP) sampai tahun yang dipilih; bukan tambahan formasi baru.",
-      "Formasi dialihkan" = "Formasi kosong karena pensiun yang dialihkan ke kecamatan lain; dihitung di kecamatan asal.",
-      "Formasi masuk" = "Formasi dari kecamatan lain yang diterima suatu kecamatan; dihitung di kecamatan tujuan.",
-      "Formasi tetap di asal" = "Formasi kosong karena pensiun yang tidak dialihkan.",
-      "Sisa kekurangan" = "Kekurangan awal dikurangi formasi masuk; menjadi dasar usulan formasi baru.",
-      "Kekurangan yang teratasi" = "Persentase kekurangan awal yang dapat dipenuhi oleh formasi masuk; tanda - bila kekurangan awal nol.",
+      "Tanpa pengalihan" = "Lingkup penempatan 0: seluruh formasi kosong karena pensiun diisi oleh ASN di kecamatan asal dan tidak diusulkan ke kecamatan lain.",
+      "Diisi oleh ASN di kecamatan asal" = "Formasi kosong karena pensiun yang tidak diusulkan ke kecamatan lain dan diisi oleh ASN di kecamatan asal; dihitung di kecamatan asal.",
+      "Diusulkan ke kecamatan lain" = "Formasi kosong karena pensiun yang diusulkan ke kecamatan lain yang lebih membutuhkan; dihitung di kecamatan asal.",
+      "Diterima dari kecamatan lain" = "Formasi kosong karena pensiun dari kecamatan lain yang diterima suatu kecamatan; dihitung di kecamatan tujuan.",
+      "Sisa kekurangan" = "Kekurangan awal dikurangi formasi yang diterima dari kecamatan lain; menjadi dasar usulan formasi baru.",
+      "Kekurangan yang teratasi" = "Persentase kekurangan awal yang dapat dipenuhi oleh formasi yang diterima dari kecamatan lain; tanda - bila kekurangan awal nol.",
       "BUP" = "Batas usia pensiun: Ahli Madya 60 tahun, Ahli Utama 65 tahun, jenjang lain 58 tahun.",
       "K/0" = "Data dasar kepegawaian PKB/PLKB per 23 Desember 2026 (agregat Non-PII).",
       "PUS" = "Pasangan usia subur.",
@@ -544,12 +546,12 @@ buat_tools_ellmer <- function(status) {
       "Mengembalikan filter wilayah, parameter simulasi, dan ringkasan angka yang sedang aktif di dashboard. Panggil ini lebih dulu bila pengguna menyebut dashboard ini atau wilayah yang sedang dipilih.",
       arguments = list(), name = "konteks_dashboard"),
     ellmer::tool(f$ringkasan_simulasi,
-      "Ringkasan simulasi formasi untuk wilayah dan parameter tertentu: ASN, kebutuhan minimum, kekurangan awal, formasi kosong karena pensiun, formasi dialihkan/masuk, dan sisa kekurangan. Tanpa argumen memakai filter dan parameter aktif.",
+      "Ringkasan simulasi formasi untuk wilayah dan parameter tertentu: ASN, kebutuhan minimum, kekurangan awal, formasi kosong karena pensiun, formasi yang diisi oleh ASN di kecamatan asal, yang diusulkan ke kecamatan lain, yang diterima dari kecamatan lain, dan sisa kekurangan. Tanpa argumen memakai filter dan parameter aktif.",
       arguments = list(
         prov = ellmer::type_string("Nama provinsi, mis. SULAWESI UTARA. Isi * untuk seluruh Sulawesi.", required = FALSE),
         kab = ellmer::type_string("Nama kabupaten/kota, mis. GORONTALO. Isi * untuk semua.", required = FALSE),
         kec = ellmer::type_string("Kode atau nama kecamatan. Isi * untuk semua.", required = FALSE),
-        lingkup = ellmer::type_integer("Lingkup penempatan: 0 tetap di asal, 1 dalam kabupaten/kota, 2 dalam provinsi, 3 antarprovinsi.", required = FALSE),
+        lingkup = ellmer::type_integer("Lingkup penempatan: 0 tanpa pengalihan, 1 dalam kabupaten/kota, 2 dalam provinsi, 3 antarprovinsi.", required = FALSE),
         tahun = ellmer::type_integer("Tahun akhir simulasi 2027 sampai 2031.", required = FALSE),
         pus = ellmer::type_integer("Ambang PUS per ASN 700 sampai 2000 kelipatan 50.", required = FALSE),
         desa = ellmer::type_integer("Ambang desa/kelurahan per ASN 1 sampai 10.", required = FALSE)
@@ -620,7 +622,8 @@ prompt_asisten <- paste(
   "Gunakan tool yang tersedia untuk mengambil angka; jangan mengarang angka atau mengutip angka di luar hasil tool.",
   "Bila pengguna menyebut dashboard ini, wilayah ini, atau filter aktif, panggil konteks_dashboard lebih dulu.",
   "Semua angka formasi adalah hasil simulasi aturan, bukan proyeksi; hubungan antarvariabel adalah asosiasi, bukan sebab-akibat.",
-  "Istilah resmi: 'formasi kosong karena pensiun' (bukan formasi pengganti), 'kebutuhan minimum', 'kekurangan awal', 'formasi dialihkan', 'formasi masuk', 'sisa kekurangan', 'kekurangan yang teratasi'.",
+  "Istilah resmi: 'formasi kosong karena pensiun' (bukan formasi pengganti), 'kebutuhan minimum', 'kekurangan awal', 'diisi oleh ASN di kecamatan asal', 'diusulkan ke kecamatan lain', 'diterima dari kecamatan lain', 'tanpa pengalihan', 'sisa kekurangan', 'kekurangan yang teratasi'.",
+  "Selalu gunakan istilah resmi di atas; jangan memakai sinonim lama yang tidak konsisten.",
   "Data yang tersedia hanya agregat wilayah Non-PII; jangan pernah meminta atau menampilkan nama, NIP, NIK, tanggal lahir, atau data pribadi lain.",
   "Jangan mengubah data atau menjalankan aksi; semua tool bersifat baca-saja.",
   "Jika data yang ditanyakan tidak tersedia, katakan demikian dengan jujur dan sarankan pertanyaan yang bisa dijawab.",
